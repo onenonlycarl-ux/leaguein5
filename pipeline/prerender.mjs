@@ -209,6 +209,21 @@ if (SCHEDULES?.teams) {
   }
 }
 
+// Playoff bracket (only if standings exist)
+if (readJson("data/standings.json")?.teams) {
+  const r = await render("/playoffs");
+  if (!r.h1.includes("Playoff Bracket")) throw new Error("Playoff page did not render as expected");
+  write("playoffs.html", buildPage({
+    title: r.title,
+    description: clip("NFL playoff bracket with current seeds for the AFC and NFC: wild card matchups, the 1 seed bye, and the road to the Super Bowl. Updated with the standings."),
+    canonical: `${SITE}/playoffs`,
+    image: SITE + "/og/default.png",
+    imageAlt: "NFL playoff bracket from League In 5",
+    jsonLd: [crumbs([["League In 5", SITE + "/"], ["Playoff Bracket", `${SITE}/playoffs`]])],
+  }, r.html));
+  sitemap.push({ loc: `${SITE}/playoffs`, lastmod: dataDay });
+}
+
 // sitemap.xml + robots.txt
 const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
   sitemap.map(u => `  <url><loc>${u.loc}</loc><lastmod>${u.lastmod}</lastmod></url>`).join("\n") + `\n</urlset>\n`;

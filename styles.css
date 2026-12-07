@@ -231,3 +231,21 @@ table.stand,table.sched{width:100%;border-collapse:collapse;font-size:15px;font-
   .signup select{flex:none;width:100%;border-radius:14px;padding:12px}
   .signup-lead{padding-left:4px}
 }
+
+/* playoff bracket */
+.bracket{padding-bottom:40px}
+.b-rounds{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:center}
+.b-round{display:flex;flex-direction:column;gap:14px}
+.b-match{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+.b-label{display:block;padding:8px 14px 0;font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.b-slot{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line);font-weight:600}
+.b-slot:last-child{border-bottom:0}
+a.b-slot:hover .b-name{color:var(--orange-dk)}
+.b-seed{width:18px;text-align:center;font-weight:800;color:var(--muted)}
+.b-name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.b-rec{color:var(--muted);font-size:14px}
+.b-slot.tbd{color:var(--muted);font-weight:500}
+.b-bye{font-size:14px;color:var(--muted)}
+.b-final{max-width:420px}
+.bracket .note{margin-top:24px;color:var(--muted);font-size:14px}
+@media (max-width:760px){.b-rounds{grid-template-columns:1fr}}

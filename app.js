@@ -271,6 +271,55 @@ function renderTeam(abbr) {
   window.scrollTo(0, 0);
 }
 
+
+// ---- playoff bracket (seeds come from data/standings.json) ----
+function confSeeds(conf) {
+  const abbrs = DATA.divisions.filter(d => d.conf === conf).flatMap(d => d.teams.map(t => t.abbr));
+  const rows = abbrs.filter(a => STANDINGS.teams[a]).map(a => [a, STANDINGS.teams[a]]);
+  if (rows.length && rows.every(r => r[1].seed)) rows.sort((a, b) => a[1].seed - b[1].seed); else rows.sort(byRank);
+  return rows.slice(0, 7).map(r => r[0]);
+}
+function bracketSlot(abbr, seed) {
+  if (!abbr) return `<div class="b-slot tbd"><span class="b-seed">${seed || ""}</span><span class="b-name">${seed ? "Seed " + seed : "TBD"}</span></div>`;
+  return `<a class="b-slot" href="/team/${slug(abbr)}" data-link style="${colorVars(abbr)}"><span class="b-seed">${seed || ""}</span><i class="dot-c"></i><span class="b-name">${esc(nick(abbr))}</span><span class="b-rec">${esc(recStr(STANDINGS.teams[abbr]))}</span></a>`;
+}
+const bracketMatch = (a, sa, b, sb, label) => `<div class="b-match">${label ? `<span class="b-label">${esc(label)}</span>` : ""}${bracketSlot(a, sa)}${bracketSlot(b, sb)}</div>`;
+function confBracket(conf, name) {
+  const s = confSeeds(conf);
+  const at = n => s[n - 1] || "";
+  return `<section class="b-conf"><h2 class="day-h">${name}</h2>
+    <div class="b-rounds">
+      <div class="b-round"><h3 class="sub-h">Wild Card</h3>
+        ${bracketMatch(at(2), 2, at(7), 7)}${bracketMatch(at(3), 3, at(6), 6)}${bracketMatch(at(4), 4, at(5), 5)}
+        <p class="b-bye">First-round bye: ${at(1) ? `<a href="/team/${slug(at(1))}" data-link>${esc(teamName(at(1)))}</a> (seed 1)` : "seed 1"}</p></div>
+      <div class="b-round"><h3 class="sub-h">Divisional</h3>
+        ${bracketMatch(at(1), 1, "", "", "Seed 1 vs lowest remaining")}${bracketMatch("", "", "", "", "Other two winners")}</div>
+      <div class="b-round"><h3 class="sub-h">${name} Championship</h3>
+        ${bracketMatch("", "", "", "")}</div>
+    </div></section>`;
+}
+function renderPlayoffs() {
+  document.title = "NFL Playoff Bracket 2026: Seeds & Matchups | League In 5";
+  if (!STANDINGS) return renderNotFound();
+  app.innerHTML = `
+  <section class="team-hero week-hero" style="--c1:#0c0e11;--c2:#15181d">
+    <div class="wrap">
+      <a class="back" href="/" data-link>← All 32 teams</a>
+      <div class="crumb">${esc(DATA.week || "NFL")}</div>
+      <h1>Playoff Bracket</h1>
+      <div class="sub"><span class="pill">If the season ended today</span><span>Seven teams per conference</span></div>
+    </div>
+  </section>
+  <div class="wrap bracket">
+    ${confBracket("American Football Conference", "AFC")}
+    ${confBracket("National Football Conference", "NFC")}
+    <section class="b-conf"><h2 class="day-h">Super Bowl</h2><div class="b-match b-final"><span class="b-label">AFC champion vs NFC champion</span>${bracketSlot("", "")}${bracketSlot("", "")}</div></section>
+    <p class="note">Seeds update with the standings. Seeds 1 to 4 are division leaders; 5 to 7 are wild cards. The 1 seed gets a bye, and the divisional round re-seeds so the 1 seed plays the lowest remaining seed.</p>
+    ${updatedNote()}
+  </div>`;
+  window.scrollTo(0, 0);
+}
+
 function renderNotFound() {
   app.innerHTML = `<section class="block"><div class="wrap"><h2 class="conf-title">Team not found</h2><p style="margin-top:16px"><a class="see-all" href="/" data-link>← Back to all 32 teams</a></p></div></section>`;
 }
@@ -314,6 +363,7 @@ function renderWelcome() {
 
 function route() {
   if (/^\/welcome\/?$/.test(location.pathname)) return renderWelcome();
+  if (/^\/playoffs\/?$/.test(location.pathname)) return renderPlayoffs();
   const w = location.pathname.match(/^\/week(?:\/(\d+))?\/?$/);
   if (w) return renderWeek(w[1] ? +w[1] : 0);
   const m = location.pathname.match(/^\/team\/([a-z]+)\/?$/);
