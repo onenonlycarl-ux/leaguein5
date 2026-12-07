@@ -1,9 +1,9 @@
 /* League In 5 styles v6 */
 :root{
-  --ink:#1c1a17; --muted:#6b6459; --line:#e7dfd1; --cream:#f7f1e6; --card:#fffdf8;
-  --night:#0c0e11; --night-2:#15181d; --orange:#ff6a1a; --orange-dk:#e2540a;
+  --ink:#1c1f24; --muted:#5d6670; --line:#dcdfe4; --cream:#eef0f3; --card:#ffffff;
+  --night:#0c0e11; --night-2:#15181d; --orange:#ff6a1a; --orange-dk:#b84a00;
   --serif:"Playfair Display",Georgia,serif; --sans:Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;
-  --radius:16px; --shadow:0 1px 2px rgba(28,26,23,.05),0 8px 24px rgba(28,26,23,.06);
+  --radius:16px; --shadow:0 1px 2px rgba(28,31,36,.05),0 8px 24px rgba(28,31,36,.06);
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:88px}
@@ -78,7 +78,7 @@ section.block{padding:72px 0 8px}
 /* team cards */
 .row{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
 .team-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column;transition:transform .18s,box-shadow .18s}
-.team-card:hover{transform:translateY(-3px);box-shadow:0 2px 4px rgba(28,26,23,.06),0 16px 36px rgba(28,26,23,.12)}
+.team-card:hover{transform:translateY(-3px);box-shadow:0 2px 4px rgba(28,31,36,.06),0 16px 36px rgba(28,31,36,.12)}
 .team-band{height:118px;position:relative;padding:18px;display:flex;align-items:flex-end;justify-content:space-between;color:#fff;
   background:linear-gradient(135deg,var(--c1),var(--c2))}
 .team-band::after{content:"";position:absolute;inset:0;background:radial-gradient(200px 120px at 100% 0%,rgba(255,255,255,.18),transparent 70%)}
