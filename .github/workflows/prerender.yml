@@ -36,13 +36,15 @@ jobs:
         run: npm --prefix pipeline ci
       - name: Archive today's edition
         run: python3 pipeline/archive.py
+      - name: Build the daily email
+        run: python3 pipeline/make_email.py
       - name: Pre-render pages
         run: node pipeline/prerender.mjs
       - name: Commit if changed
         run: |
           git config user.name "league-in-5-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add index.html team/ week.html week/ playoffs.html archive.html archive/ sitemap.xml robots.txt
+          git add index.html team/ week.html week/ playoffs.html archive.html archive/ email/ sitemap.xml robots.txt
           if git diff --cached --quiet; then
             echo "No changes"
           else

@@ -39,3 +39,10 @@ per-page titles, descriptions, share-card tags and canonical links.
 `stories.json` push, so the daily story run still only changes `stories.json`. Pages: `/archive` and
 `/archive/YYYY-MM-DD` (pre-rendered to `archive.html` and `archive/*.html`; generated, never edit by hand).
 `playoffs.html` is the pre-rendered `/playoffs` bracket page.
+
+## Daily email
+
+`pipeline/make_email.py` turns `stories.json` into the daily email: `email/YYYY-MM-DD.html`, `.txt` and `.json`
+(subject and preheader), plus `email/latest.*`. The prerender workflow runs it after each `stories.json` push.
+It only builds the files; nothing sends them yet. The unsubscribe link and mailing address are merge tags
+(`{{unsubscribe_url}}`, `{{address}}`) until a sending service is chosen. Generated, never edit by hand.
