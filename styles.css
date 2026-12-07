@@ -249,3 +249,15 @@ a.b-slot:hover .b-name{color:var(--orange-dk)}
 .b-final{max-width:420px}
 .bracket .note{margin-top:24px;color:var(--muted);font-size:14px}
 @media (max-width:760px){.b-rounds{grid-template-columns:1fr}}
+
+/* archive */
+.arch-list{display:grid;gap:16px;padding-top:32px;padding-bottom:48px}
+.arch-item{display:block;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px 24px}
+.arch-item:hover{border-color:var(--orange)}
+.arch-date{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px;font-family:var(--serif);font-size:20px}
+.arch-item ul{list-style:none;display:grid;gap:6px;margin-bottom:12px}
+.arch-item li{color:var(--ink);font-size:15px}
+.arch-lab{display:inline-block;min-width:116px;margin-right:8px;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--orange-dk)}
+.arch-team{margin-bottom:36px}
+.arch-team h3{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-size:24px;margin-bottom:14px}
+@media (max-width:640px){.arch-lab{display:block;min-width:0}}

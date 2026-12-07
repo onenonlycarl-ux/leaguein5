@@ -31,3 +31,11 @@ per-page titles, descriptions, share-card tags and canonical links.
   the look changes).
 - Keep the `<!--seo:start-->` / `<!--seo:end-->` markers and the `<main id="app" ...>` tag in
   `index.html`; the script stops with an error if they are missing.
+
+## Archive of past editions
+
+`pipeline/archive.py` saves every edition as `archive/YYYY-MM-DD.json` and rebuilds `archive/index.json`
+(`--backfill` recovers older ones from git history). The prerender workflow runs it automatically after each
+`stories.json` push, so the daily story run still only changes `stories.json`. Pages: `/archive` and
+`/archive/YYYY-MM-DD` (pre-rendered to `archive.html` and `archive/*.html`; generated, never edit by hand).
+`playoffs.html` is the pre-rendered `/playoffs` bracket page.

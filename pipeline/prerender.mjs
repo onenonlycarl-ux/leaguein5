@@ -224,6 +224,36 @@ if (readJson("data/standings.json")?.teams) {
   sitemap.push({ loc: `${SITE}/playoffs`, lastmod: dataDay });
 }
 
+// Archive index and one page per past edition
+const archIndex = readJson("archive/index.json");
+if (archIndex?.editions?.length) {
+  const r = await render("/archive");
+  if (r.h1 !== "Archive") throw new Error("Archive page did not render as expected");
+  write("archive.html", buildPage({
+    title: r.title,
+    description: clip(`Every past League In 5 edition: five stories for all 32 NFL teams, ${archIndex.editions.length} days and counting.`),
+    canonical: `${SITE}/archive`,
+    image: SITE + "/og/default.png",
+    imageAlt: "League In 5 archive of past NFL editions",
+    jsonLd: [crumbs([["League In 5", SITE + "/"], ["Archive", `${SITE}/archive`]])],
+  }, r.html));
+  sitemap.push({ loc: `${SITE}/archive`, lastmod: archIndex.editions[0].date });
+  for (const e of archIndex.editions) {
+    const er = await render(`/archive/${e.date}`);
+    if (!er.storyCount || er.storyCount !== 160) throw new Error(`Archive page ${e.date} did not render as expected`);
+    const lead = e.top?.[0]?.headline ? noEnd(e.top[0].headline) + ". " : "";
+    write(`archive/${e.date}.html`, buildPage({
+      title: er.title,
+      description: clip(`${e.week ? e.week + ": " : ""}${lead}NFL news for all 32 teams from the ${e.date} League In 5 edition.`),
+      canonical: `${SITE}/archive/${e.date}`,
+      image: SITE + "/og/default.png",
+      imageAlt: `League In 5 edition for ${e.date}`,
+      jsonLd: [crumbs([["League In 5", SITE + "/"], ["Archive", `${SITE}/archive`], [e.date, `${SITE}/archive/${e.date}`]])],
+    }, er.html));
+    sitemap.push({ loc: `${SITE}/archive/${e.date}`, lastmod: e.date });
+  }
+}
+
 // sitemap.xml + robots.txt
 const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
   sitemap.map(u => `  <url><loc>${u.loc}</loc><lastmod>${u.lastmod}</lastmod></url>`).join("\n") + `\n</urlset>\n`;

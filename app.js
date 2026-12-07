@@ -320,6 +320,65 @@ function renderPlayoffs() {
   window.scrollTo(0, 0);
 }
 
+// ---- archive of past editions (archive/*.json, written by pipeline/archive.py) ----
+const fmtEdition = iso => new Date(iso + "T12:00:00").toLocaleDateString("en-US", {weekday:"long", month:"long", day:"numeric", year:"numeric"});
+function renderArchive() {
+  document.title = "Archive: Past Daily NFL Editions | League In 5";
+  app.innerHTML = `<div class="loading">Loading the archive…</div>`;
+  optional("/archive/index.json").then(idx => {
+    const list = idx?.editions || [];
+    if (!list.length) return renderNotFound();
+    app.innerHTML = `
+    <section class="team-hero week-hero" style="--c1:#0c0e11;--c2:#15181d">
+      <div class="wrap">
+        <a class="back" href="/" data-link>← Today's edition</a>
+        <div class="crumb">Every past edition</div>
+        <h1>Archive</h1>
+        <div class="sub"><span class="pill">${list.length} editions</span><span>Five stories for all 32 teams, every day</span></div>
+      </div>
+    </section>
+    <div class="wrap arch-list">
+      ${list.map(e => `<a class="arch-item" href="/archive/${esc(e.date)}" data-link>
+        <div class="arch-date"><b>${esc(fmtEdition(e.date))}</b>${e.week ? `<span class="pill">${esc(e.week)}</span>` : ""}</div>
+        <ul>${(e.top || []).map(t => `<li><span class="arch-lab">${esc(t.label)}</span>${esc(t.headline)}</li>`).join("")}</ul>
+        <span class="go">Read this edition →</span>
+      </a>`).join("")}
+    </div>`;
+    window.scrollTo(0, 0);
+  });
+}
+function renderEdition(date) {
+  app.innerHTML = `<div class="loading">Loading ${esc(date)}…</div>`;
+  optional(`/archive/${date}.json`).then(ed => {
+    if (!ed || !ed.divisions) return renderNotFound();
+    const label = fmtEdition(ed.date) + (ed.week ? " · " + ed.week : "");
+    document.title = `NFL News ${fmtEdition(ed.date).replace(/^\w+, /, "")}: 5 Stories for All 32 Teams | League In 5`;
+    app.innerHTML = `
+    <section class="team-hero week-hero" style="--c1:#0c0e11;--c2:#15181d">
+      <div class="wrap">
+        <a class="back" href="/archive" data-link>← All editions</a>
+        <div class="crumb">Archive · ${esc(ed.week || "")}</div>
+        <h1>${esc(fmtEdition(ed.date))}</h1>
+        <div class="sub"><span>${esc(ed.intro || "")}</span></div>
+      </div>
+    </section>
+    ${(ed.top || []).length ? `<section class="block"><div class="wrap">
+      <div class="sec-head"><div><p class="eyebrow">Top stories</p><h2>${esc(label)}</h2></div></div>
+      <div class="top-grid">${ed.top.map((s, i) => `<article class="top-card${i === 0 ? " lead" : ""}">
+        <span class="tag">${esc(s.label)}</span><h3>${esc(s.headline)}</h3>${s.dek ? `<p>${esc(s.dek)}</p>` : ""}${sourceLink(s.source)}</article>`).join("")}</div>
+    </div></section>` : ""}
+    ${ed.divisions.map(d => `<section class="block"><div class="wrap">
+      <div class="sec-head"><div><p class="eyebrow">${esc(d.conf)}</p><h2>${esc(d.name)}</h2></div></div>
+      ${d.teams.map(t => `<div class="arch-team" style="${colorVars(t.abbr)}">
+        <h3><i class="dot-c"></i><a href="/team/${slug(t.abbr)}" data-link>${esc(title(t.name))}</a>${t.record ? `<span class="pill">${esc(t.record)}</span>` : ""}</h3>
+        <div class="stories">${t.stories.map((s, i) => `<article class="story"><div class="num">${i + 1}</div>
+          <div class="body"><span class="tag">${esc(s.cat)}</span><h2>${esc(s.text)}</h2>${s.summary ? `<p class="summary">${esc(s.summary)}</p>` : ""}${sourceLink(s.source)}</div></article>`).join("")}</div>
+      </div>`).join("")}
+    </div></section>`).join("")}`;
+    window.scrollTo(0, 0);
+  });
+}
+
 function renderNotFound() {
   app.innerHTML = `<section class="block"><div class="wrap"><h2 class="conf-title">Team not found</h2><p style="margin-top:16px"><a class="see-all" href="/" data-link>← Back to all 32 teams</a></p></div></section>`;
 }
@@ -363,6 +422,8 @@ function renderWelcome() {
 
 function route() {
   if (/^\/welcome\/?$/.test(location.pathname)) return renderWelcome();
+  const ar = location.pathname.match(/^\/archive(?:\/(\d{4}-\d{2}-\d{2}))?\/?$/);
+  if (ar) return ar[1] ? renderEdition(ar[1]) : renderArchive();
   if (/^\/playoffs\/?$/.test(location.pathname)) return renderPlayoffs();
   const w = location.pathname.match(/^\/week(?:\/(\d+))?\/?$/);
   if (w) return renderWeek(w[1] ? +w[1] : 0);
