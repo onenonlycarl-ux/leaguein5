@@ -27,6 +27,9 @@ const sourceLink = src => {
   if (!name) return "";
   return `<p class="source">Source: ${url ? `<a href="${esc(url)}" target="_blank" rel="noopener nofollow">${esc(name)} ↗</a>` : esc(name)}</p>`;
 };
+const storySlug = l => String(l).toLowerCase().replace(/['\u2019]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+const storyUrl = (date, label) => `/story/${date}/${storySlug(label)}`;
+const topHead = (date, s) => date ? `<h3><a href="${storyUrl(date, s.label)}" data-link>${esc(s.headline)}</a></h3>` : `<h3>${esc(s.headline)}</h3>`;
 const allTeams = () => DATA.divisions.flatMap(d => d.teams.map(t => ({...t, division:d.name, conf:d.conf})));
 
 function editionLabel() {
@@ -202,7 +205,7 @@ function renderHome() {
       <div class="top-grid">
         ${top.map((s,i) => `<article class="top-card${i===0?" lead":""}">
           <span class="tag">${esc(s.label)}</span>
-          <h3>${esc(s.headline)}</h3>
+          ${topHead(DATA.date, s)}
           ${s.dek ? `<p>${esc(s.dek)}</p>` : ""}
           ${sourceLink(s.source)}
         </article>`).join("")}
@@ -365,7 +368,7 @@ function renderEdition(date) {
     ${(ed.top || []).length ? `<section class="block"><div class="wrap">
       <div class="sec-head"><div><p class="eyebrow">Top stories</p><h2>${esc(label)}</h2></div></div>
       <div class="top-grid">${ed.top.map((s, i) => `<article class="top-card${i === 0 ? " lead" : ""}">
-        <span class="tag">${esc(s.label)}</span><h3>${esc(s.headline)}</h3>${s.dek ? `<p>${esc(s.dek)}</p>` : ""}${sourceLink(s.source)}</article>`).join("")}</div>
+        <span class="tag">${esc(s.label)}</span>${topHead(ed.date, s)}${s.dek ? `<p>${esc(s.dek)}</p>` : ""}${sourceLink(s.source)}</article>`).join("")}</div>
     </div></section>` : ""}
     ${ed.divisions.map(d => `<section class="block"><div class="wrap">
       <div class="sec-head"><div><p class="eyebrow">${esc(d.conf)}</p><h2>${esc(d.name)}</h2></div></div>
@@ -375,6 +378,42 @@ function renderEdition(date) {
           <div class="body"><span class="tag">${esc(s.cat)}</span><h2>${esc(s.text)}</h2>${s.summary ? `<p class="summary">${esc(s.summary)}</p>` : ""}${sourceLink(s.source)}</div></article>`).join("")}</div>
       </div>`).join("")}
     </div></section>`).join("")}`;
+    window.scrollTo(0, 0);
+  });
+}
+
+// ---- one page per top story (/story/YYYY-MM-DD/biggest-story) ----
+function renderStory(date, sl) {
+  app.innerHTML = `<div class="loading">Loading the story…</div>`;
+  optional(`/archive/${date}.json`).then(ed => {
+    const top = ed?.top || [];
+    const i = top.findIndex(s => storySlug(s.label) === sl);
+    if (!ed || i < 0) return renderNotFound();
+    const s = top[i], prev = top[i - 1], next = top[i + 1];
+    document.title = `${s.headline} | League In 5`;
+    const text = `${s.headline} ${s.dek || ""}`;
+    const mentioned = ed.divisions.flatMap(d => d.teams).filter(t => new RegExp(`\\b${title(t.name).split(" ").slice(-1)[0]}\\b`).test(text));
+    const url = safeUrl(s.source?.url);
+    app.innerHTML = `
+    <section class="team-hero week-hero" style="--c1:#0c0e11;--c2:#15181d">
+      <div class="wrap">
+        <a class="back" href="/archive/${esc(date)}" data-link>← ${esc(fmtEdition(date))}</a>
+        <div class="crumb">${esc(s.label)} · ${esc(ed.week || "")}</div>
+        <h1>${esc(s.headline)}</h1>
+      </div>
+    </section>
+    <div class="wrap story-page">
+      <p class="story-dek">${esc(s.dek || "")}</p>
+      ${url ? `<p><a class="btn" href="${esc(url)}" target="_blank" rel="noopener nofollow">Read the full story at ${esc(s.source.name)} ↗</a></p>` : ""}
+      ${mentioned.length ? `<h2 class="day-h">In this story</h2><div class="picker-row bye-row">${mentioned.map(t => `<a class="chip chip-dark" href="/team/${slug(t.abbr)}" data-link><i style="background:${(COLORS[t.abbr] || ["#333"])[0]}">${esc(t.abbr)}</i>${esc(title(t.name).split(" ").slice(-1)[0])}</a>`).join("")}</div>` : ""}
+      <h2 class="day-h">More top stories from this edition</h2>
+      <div class="arch-list story-more">${top.filter((_, k) => k !== i).map(t => `<a class="arch-item" href="${storyUrl(date, t.label)}" data-link><div class="arch-date"><span class="tag">${esc(t.label)}</span></div><b>${esc(t.headline)}</b></a>`).join("")}</div>
+      <div class="week-nav">
+        ${prev ? `<a class="btn btn-sm" href="${storyUrl(date, prev.label)}" data-link>← ${esc(prev.label)}</a>` : "<span></span>"}
+        ${next ? `<a class="btn btn-sm" href="${storyUrl(date, next.label)}" data-link>${esc(next.label)} →</a>` : "<span></span>"}
+      </div>
+      <p><a class="see-all" href="/archive/${esc(date)}" data-link>Read all 160 stories from this edition →</a></p>
+    </div>`;
     window.scrollTo(0, 0);
   });
 }
@@ -422,6 +461,8 @@ function renderWelcome() {
 
 function route() {
   if (/^\/welcome\/?$/.test(location.pathname)) return renderWelcome();
+  const st = location.pathname.match(/^\/story\/(\d{4}-\d{2}-\d{2})\/([a-z0-9-]+)\/?$/);
+  if (st) return renderStory(st[1], st[2]);
   const ar = location.pathname.match(/^\/archive(?:\/(\d{4}-\d{2}-\d{2}))?\/?$/);
   if (ar) return ar[1] ? renderEdition(ar[1]) : renderArchive();
   if (/^\/playoffs\/?$/.test(location.pathname)) return renderPlayoffs();

@@ -20,7 +20,7 @@ The site draws itself in the browser, so crawlers and social apps used to see an
 `pipeline/prerender.mjs` runs the real `app.js` in a fake browser and saves finished HTML plus
 per-page titles, descriptions, share-card tags and canonical links.
 
-- Generated files, never edit by hand: `team/*.html`, `week.html`, `week/*.html`, `sitemap.xml`,
+- Generated files, never edit by hand: `story/**/*.html`, `team/*.html`, `week.html`, `week/*.html`, `sitemap.xml`,
   `robots.txt`, and the text between `<main id="app">` and `</main>` and between the
   `<!--seo:start-->` and `<!--seo:end-->` markers in `index.html`.
 - The daily story run does NOT run it. Pushing `stories.json` triggers
@@ -46,3 +46,11 @@ per-page titles, descriptions, share-card tags and canonical links.
 (subject and preheader), plus `email/latest.*`. The prerender workflow runs it after each `stories.json` push.
 It only builds the files; nothing sends them yet. The unsubscribe link and mailing address are merge tags
 (`{{unsubscribe_url}}`, `{{address}}`) until a sending service is chosen. Generated, never edit by hand.
+
+## Top story pages
+
+Each edition's five top stories get their own page at `/story/YYYY-MM-DD/<label-slug>` (for example
+`/story/2026-12-07/biggest-story`; slugs are `biggest-story`, `injury-watch`, `player-spotlight`,
+`stat-of-the-day`, `whats-next`). They render from `archive/YYYY-MM-DD.json` and are pre-rendered to
+`story/*/*.html` by the same workflow (generated, never edit by hand). Top-story headlines on the home
+page, edition pages and the daily email link to them.

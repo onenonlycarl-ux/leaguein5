@@ -261,3 +261,10 @@ a.b-slot:hover .b-name{color:var(--orange-dk)}
 .arch-team{margin-bottom:36px}
 .arch-team h3{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-size:24px;margin-bottom:14px}
 @media (max-width:640px){.arch-lab{display:block;min-width:0}}
+
+/* story pages */
+.story-page{padding-top:32px;padding-bottom:48px;max-width:760px;margin-left:auto;margin-right:auto}
+.story-dek{font-family:var(--serif);font-size:clamp(20px,2.4vw,26px);line-height:1.5;margin-bottom:24px}
+.story-more{padding-top:8px;padding-bottom:24px}
+.top-card h3 a:hover,.story-more a:hover b{color:var(--orange-dk)}
+.arch-date .tag{font-family:var(--sans)}

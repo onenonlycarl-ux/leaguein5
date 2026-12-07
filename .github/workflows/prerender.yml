@@ -44,7 +44,7 @@ jobs:
         run: |
           git config user.name "league-in-5-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add index.html team/ week.html week/ playoffs.html archive.html archive/ email/ sitemap.xml robots.txt
+          git add index.html team/ week.html week/ playoffs.html archive.html archive/ story/ email/ sitemap.xml robots.txt
           if git diff --cached --quiet; then
             echo "No changes"
           else

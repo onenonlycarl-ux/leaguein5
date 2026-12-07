@@ -35,6 +35,8 @@ ed = json.load(open(os.path.join(ROOT, "stories.json"), encoding="utf-8"))
 date = ed["date"]
 e = lambda s: html.escape(str(s or ""), quote=True)
 safe = lambda u: u if str(u or "").startswith(("https://", "http://")) else ""
+import re
+slug_of = lambda l: re.sub(r"[^a-z0-9]+", "-", l.lower().replace("'", "").replace("\u2019", "")).strip("-")
 title = lambda s: " ".join(w.capitalize() if w.islower() or w.isupper() else w for w in s.split())
 edition_url = f"{SITE}/archive/{date}"
 
@@ -60,7 +62,7 @@ def top_block(i, s):
     src = source(s.get("source"), "#ffb27a" if lead else ORANGE_DK)
     return f"""<tr><td style="padding:0 0 14px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:{bg};border:1px solid {LINE if not lead else NIGHT};border-top:4px solid {ORANGE};border-radius:12px"><tr><td style="padding:20px 22px">
 <p style="margin:0 0 8px;font:800 11px {SANS};letter-spacing:.14em;text-transform:uppercase;color:{tagc}">{e(s.get('label'))}</p>
-<h2 style="margin:0 0 8px;font:700 {22 if lead else 19}px/1.25 {SERIF};color:{fg}">{e(s.get('headline'))}</h2>
+<h2 style="margin:0 0 8px;font:700 {22 if lead else 19}px/1.25 {SERIF};color:{fg}"><a href="{SITE}/story/{date}/{slug_of(s.get('label', ''))}" style="color:{fg};text-decoration:none">{e(s.get('headline'))}</a></h2>
 <p style="margin:0;font:15px/1.55 {SANS};color:{sub}">{e(s.get('dek'))}</p>{src}</td></tr></table></td></tr>"""
 
 

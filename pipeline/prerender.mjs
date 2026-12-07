@@ -251,6 +251,28 @@ if (archIndex?.editions?.length) {
       jsonLd: [crumbs([["League In 5", SITE + "/"], ["Archive", `${SITE}/archive`], [e.date, `${SITE}/archive/${e.date}`]])],
     }, er.html));
     sitemap.push({ loc: `${SITE}/archive/${e.date}`, lastmod: e.date });
+    // One page per top story
+    const slugOf = l => String(l).toLowerCase().replace(/['\u2019]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+    const ed = readJson(`archive/${e.date}.json`);
+    for (const s of ed?.top || []) {
+      const sl = slugOf(s.label);
+      const sr = await render(`/story/${e.date}/${sl}`);
+      if (sr.h1 !== s.headline.trim()) throw new Error(`Story page ${e.date}/${sl} did not render as expected (heading was "${sr.h1}")`);
+      const sUrl = `${SITE}/story/${e.date}/${sl}`;
+      write(`story/${e.date}/${sl}.html`, buildPage({
+        title: sr.title,
+        description: clip(s.dek || s.headline),
+        canonical: sUrl,
+        image: SITE + "/og/default.png",
+        imageAlt: `${s.headline}, from League In 5`,
+        jsonLd: [
+          crumbs([["League In 5", SITE + "/"], ["Archive", `${SITE}/archive`], [e.date, `${SITE}/archive/${e.date}`], [s.label, sUrl]]),
+          { "@context": "https://schema.org", "@type": "Article", headline: s.headline, description: s.dek || s.headline, datePublished: e.date, mainEntityOfPage: sUrl,
+            publisher: { "@type": "Organization", name: "League In 5", logo: { "@type": "ImageObject", url: SITE + "/logo-512.png" } } },
+        ],
+      }, sr.html));
+      sitemap.push({ loc: sUrl, lastmod: e.date });
+    }
   }
 }
 
