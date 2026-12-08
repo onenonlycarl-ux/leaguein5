@@ -47,6 +47,33 @@ const sourceLink = src => {
 const storySlug = l => String(l).toLowerCase().replace(/['\u2019]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 const storyUrl = (date, label) => `/story/${date}/${storySlug(label)}`;
 const topHead = (date, s) => date ? `<h3><a href="${storyUrl(date, s.label)}" data-link>${esc(s.headline)}</a></h3>` : `<h3>${esc(s.headline)}</h3>`;
+// ---- Share buttons (Share opens the phone's share sheet where there is one; otherwise it copies the link) ----
+const SITE_URL = "https://leaguein5.com";
+const ICON_SHARE = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"/><path d="M12 3v13"/><path d="M7 8l5-5 5 5"/></svg>`;
+const ICON_COPY = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="1"/><path d="M5 15V5a1 1 0 0 1 1-1h10"/></svg>`;
+const shareBar = (path, text) => `<div class="share-bar" data-share-url="${esc(SITE_URL + path)}" data-share-text="${esc(text)}"><button type="button" class="share-btn share-main" data-share>${ICON_SHARE}<span aria-live="polite">Share</span></button><button type="button" class="share-btn" data-copy>${ICON_COPY}<span aria-live="polite">Copy link</span></button></div>`;
+function copyText(text) {
+  if (navigator.clipboard?.writeText) return navigator.clipboard.writeText(text).then(() => true, () => false);
+  try {
+    const t = document.createElement("textarea");
+    t.value = text; t.setAttribute("readonly", ""); t.style.position = "fixed"; t.style.opacity = "0";
+    document.body.appendChild(t); t.select();
+    const ok = document.execCommand("copy"); t.remove();
+    return Promise.resolve(ok);
+  } catch (e) { return Promise.resolve(false); }
+}
+
+// ---- Team accent: the brighter team color, lightened until it reads on the dark cards (4.5:1) ----
+function accentOf(abbr) {
+  const [a, b] = COLORS[abbr] || ["#ff6a1a", "#ff6a1a"];
+  const ch = (h, i) => parseInt(h.slice(i, i + 2), 16);
+  const lum = h => [1, 3, 5].map(i => ch(h, i) / 255).map(c => c <= .03928 ? c / 12.92 : ((c + .055) / 1.055) ** 2.4).reduce((s, c, i) => s + c * [.2126, .7152, .0722][i], 0);
+  const mix = (h, t) => "#" + [1, 3, 5].map(i => Math.round(ch(h, i) + (255 - ch(h, i)) * t).toString(16).padStart(2, "0")).join("");
+  const base = lum(a) >= lum(b) ? a : b, bg = lum("#13171c");
+  for (let t = 0; t <= 1; t += .05) { const m = mix(base, t); if ((lum(m) + .05) / (bg + .05) >= 4.5) return m; }
+  return "#ffffff";
+}
+const accentVars = abbr => `${colorVars(abbr)};--acc:${accentOf(abbr)}`;
 const allTeams = () => DATA.divisions.flatMap(d => d.teams.map(t => ({...t, division:d.name, conf:d.conf})));
 
 function editionLabel() {
@@ -155,6 +182,18 @@ function gameCard(g) {
     <div class="g-foot">${g.done ? "Final" : esc(fmtTime(g.date)) + " ET"}${g.network ? `<span>${esc(g.network)}</span>` : ""}</div>
   </article>`;
 }
+// ---- Game day strip on the home page: today's games (ET) from data/schedules.json ----
+const etDate = d => d.toLocaleDateString("en-CA", {timeZone: "America/New_York"});
+function gameDayStrip() {
+  const today = etDate(new Date());
+  const list = leagueGames().filter(g => etDate(new Date(g.date)) === today).sort((a, b) => a.date.localeCompare(b.date));
+  if (!list.length) return "";
+  const wk = list[0].week;
+  return `<section class="gameday" aria-labelledby="gd-h"><div class="wrap">
+    <div class="gd-head"><h2 class="eyebrow" id="gd-h">Game day · Week ${wk}</h2><span class="gd-note">${list.length} game${list.length > 1 ? "s" : ""} today · times ET</span><a class="see-all" href="/week/${wk}" data-link>All Week ${wk} games →</a></div>
+    <div class="gd-row">${list.map(gameCard).join("")}</div>
+  </div></section>`;
+}
 function renderWeek(n) {
   const games = leagueGames();
   if (!games.length) return renderNotFound();
@@ -199,6 +238,7 @@ function renderHome() {
 
   app.innerHTML = `
   ${breakingStrip()}
+  ${SCHEDULES ? gameDayStrip() : ""}
   <section class="hero">
     <div class="wrap hero-inner">
       <div class="edition"><span class="dot"></span>${esc(editionLabel() || "Today's edition")}</div>
@@ -237,6 +277,7 @@ function renderHome() {
           ${topHead(DATA.date, s)}
           ${s.dek ? `<p>${esc(s.dek)}</p>` : ""}
           ${sourceLink(s.source)}
+          ${DATA.date ? shareBar(storyUrl(DATA.date, s.label), s.headline) : ""}
         </article>`).join("")}
       </div>
     </div>
@@ -276,15 +317,16 @@ function renderTeam(abbr) {
 
   app.innerHTML = `
   ${breakingStrip(t.abbr)}
-  <section class="team-hero" style="${colorVars(t.abbr)}">
+  <section class="team-hero team-accent" style="${accentVars(t.abbr)}">
     <div class="wrap">
       <a class="back" href="/" data-link>← All 32 teams</a>
       <div class="crumb">${esc(t.division)} · ${esc(editionLabel())}</div>
       <div class="hero-id">${badge(t.abbr, "badge-xl")}<h1>${esc(title(t.name))}</h1></div>
       <div class="sub">${t.record ? `<span class="pill">${esc(t.record)}</span>` : ""}<span>Today's 5 stories</span>${setTeamBtn(t.abbr)}<a class="rss" href="/feeds/${slug(t.abbr)}.xml">RSS</a></div>
+      ${shareBar(`/team/${slug(t.abbr)}`, `${title(t.name)}: today's 5 stories`)}
     </div>
   </section>
-  <div class="wrap" style="${colorVars(t.abbr)}">
+  <div class="wrap team-accent" style="${accentVars(t.abbr)}">
     <div class="stories">
       ${t.stories.map((s,i) => `<article class="story">
         <div class="num">${i+1}</div>
@@ -460,7 +502,7 @@ function renderEdition(date) {
     ${(ed.top || []).length ? `<section class="block"><div class="wrap">
       <div class="sec-head"><div><p class="eyebrow">Top stories</p><h2>${esc(label)}</h2></div></div>
       <div class="top-grid">${ed.top.map((s, i) => `<article class="top-card${i === 0 ? " lead" : ""}">
-        <span class="tag">${esc(s.label)}</span>${topHead(ed.date, s)}${s.dek ? `<p>${esc(s.dek)}</p>` : ""}${sourceLink(s.source)}</article>`).join("")}</div>
+        <span class="tag">${esc(s.label)}</span>${topHead(ed.date, s)}${s.dek ? `<p>${esc(s.dek)}</p>` : ""}${sourceLink(s.source)}${shareBar(storyUrl(ed.date, s.label), s.headline)}</article>`).join("")}</div>
     </div></section>` : ""}
     ${ed.divisions.map(d => `<section class="block"><div class="wrap">
       <div class="sec-head"><div><p class="eyebrow">${esc(d.conf)}</p><h2>${esc(d.name)}</h2></div></div>
@@ -497,6 +539,7 @@ function renderStory(date, sl) {
     <div class="wrap story-page">
       <p class="story-dek">${esc(s.dek || "")}</p>
       ${url ? `<p><a class="btn" href="${esc(url)}" target="_blank" rel="noopener nofollow">Read the full story at ${esc(s.source.name)} ↗</a></p>` : ""}
+      ${shareBar(storyUrl(date, s.label), s.headline)}
       ${mentioned.length ? `<h2 class="day-h">In this story</h2><div class="picker-row bye-row">${mentioned.map(t => `<a class="chip chip-dark" href="/team/${slug(t.abbr)}" data-link>${badge(t.abbr)}${esc(title(t.name).split(" ").slice(-1)[0])}</a>`).join("")}</div>` : ""}
       <h2 class="day-h">More top stories from this edition</h2>
       <div class="arch-list story-more">${top.filter((_, k) => k !== i).map(t => `<a class="arch-item" href="${storyUrl(date, t.label)}" data-link><div class="arch-date"><span class="tag">${esc(t.label)}</span></div><b>${esc(t.headline)}</b></a>`).join("")}</div>
@@ -634,6 +677,15 @@ document.addEventListener("click", e => {
 
 // Team picker buttons, and the conference filter on the league pages.
 document.addEventListener("click", e => {
+  const sb = e.target.closest(".share-bar button");
+  if (sb) {
+    const bar = sb.closest(".share-bar"), url = bar.dataset.shareUrl, text = bar.dataset.shareText;
+    const label = sb.querySelector("span"), was = label.textContent;
+    const flash = msg => { label.textContent = msg; setTimeout(() => { label.textContent = was; }, 1800); };
+    if (sb.hasAttribute("data-share") && navigator.share) { navigator.share({title: text, text, url}).catch(() => {}); return; }
+    copyText(url).then(ok => flash(ok ? "Link copied" : "Copy failed"));
+    return;
+  }
   const set = e.target.closest("[data-set-team]");
   if (set) {
     try { localStorage.setItem("li5team", set.dataset.setTeam); } catch (err) {}

@@ -372,3 +372,28 @@ h1,h2,.conf-title,.brand-word,.top-card h3,.team-body h3,.team-band .abbr{text-t
 .sc:hover{background:#0f1216}
 .btn{max-width:100%;white-space:normal;text-align:center}
 @media(max-width:600px){.btn{font-size:16px;padding:12px 22px}}
+
+/* ---- Share buttons ---- */
+.share-bar{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.share-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1px solid #2c353f;background:transparent;color:var(--ink);font:700 14px var(--sans);cursor:pointer;border-radius:2px}
+.share-btn:hover{border-color:var(--orange);color:#fff}
+.share-btn.share-main{background:var(--orange);border-color:var(--orange);color:#0c0e11}
+.share-btn.share-main:hover{background:var(--orange-dk)}
+.top-card.lead .share-btn:not(.share-main),.team-hero .share-btn:not(.share-main){color:#fff;border-color:rgba(255,255,255,.35)}
+.team-hero .share-bar{margin-top:18px}
+
+/* ---- Game day strip (home page, game days only) ---- */
+.gameday{background:#050607;border-bottom:1px solid var(--line);padding:18px 0 20px}
+.gd-head{display:flex;align-items:baseline;gap:8px 14px;flex-wrap:wrap;margin-bottom:12px}
+.gd-head .eyebrow{margin:0;font-family:var(--sans)}
+.gd-note{font-size:13px;color:var(--muted)}
+.gd-head .see-all{margin-left:auto}
+.gd-row{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(260px,300px);gap:12px;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}
+
+/* ---- Team color accents on team pages (--acc is set per team in app.js) ---- */
+.team-hero.team-accent{border-bottom-color:var(--acc)}
+.team-accent .story{border-top:3px solid var(--acc)}
+.team-accent .story .num{color:var(--acc)}
+.team-accent .story .tag{background:color-mix(in srgb,var(--acc) 16%,transparent);color:var(--acc)}
+.team-accent .source a{color:var(--acc);border-bottom-color:color-mix(in srgb,var(--acc) 40%,transparent)}
+.team-accent .source a:hover{border-bottom-color:var(--acc)}
