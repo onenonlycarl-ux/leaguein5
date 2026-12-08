@@ -25,10 +25,12 @@
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
   <link rel="icon" type="image/png" sizes="96x96" href="/logo-96.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/styles.css?v=20261207j">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0a0c0f">
+  <link rel="preload" href="/fonts/barlow-condensed-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/manrope-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/manrope-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles.css?v=20261208b">
 </head>
 <body>
 <a class="skip-link" href="#app">Skip to main content</a>
@@ -53,6 +55,7 @@
     <a class="btn btn-sm" href="/#newsletter" data-link>Subscribe</a>
   </div>
 </header>
+<div id="scorestrip" class="scorestrip" aria-live="off"></div>
 
 <main id="app" tabindex="-1">
 
@@ -176,6 +179,6 @@
   </div>
 </footer>
 
-<script src="/app.js?v=20261207j"></script>
+<script src="/app.js?v=20261208b"></script>
 </body>
 </html>

@@ -1,9 +1,16 @@
-/* League In 5 styles v6 */
+/* League In 5 styles v7: sports media dark */
+@font-face{font-family:"Barlow Condensed";font-weight:600;font-style:normal;font-display:swap;src:url(/fonts/barlow-condensed-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-weight:700;font-style:normal;font-display:swap;src:url(/fonts/barlow-condensed-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-weight:800;font-style:normal;font-display:swap;src:url(/fonts/barlow-condensed-latin-800-normal.woff2) format("woff2")}
+@font-face{font-family:Manrope;font-weight:400;font-style:normal;font-display:swap;src:url(/fonts/manrope-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Manrope;font-weight:600;font-style:normal;font-display:swap;src:url(/fonts/manrope-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:Manrope;font-weight:700;font-style:normal;font-display:swap;src:url(/fonts/manrope-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:Manrope;font-weight:800;font-style:normal;font-display:swap;src:url(/fonts/manrope-latin-800-normal.woff2) format("woff2")}
 :root{
-  --ink:#1c1f24; --muted:#5d6670; --line:#dcdfe4; --cream:#eef0f3; --card:#ffffff;
-  --night:#0c0e11; --night-2:#15181d; --orange:#ff6a1a; --orange-dk:#b84a00;
-  --serif:"Playfair Display",Georgia,serif; --sans:Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;
-  --radius:16px; --shadow:0 1px 2px rgba(28,31,36,.05),0 8px 24px rgba(28,31,36,.06);
+  --ink:#f1f3f5; --muted:#a3adb8; --line:#232b34; --cream:#0a0c0f; --card:#13171c;
+  --night:#050607; --night-2:#0f1216; --orange:#ff6a1a; --orange-dk:#ff8a4a;
+  --serif:"Barlow Condensed","Arial Narrow",Impact,sans-serif; --sans:Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --radius:4px; --shadow:none;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:88px}
@@ -306,3 +313,58 @@ a.b-slot:hover .b-name{color:var(--orange-dk)}
 .rss{color:rgba(255,255,255,.85);text-decoration:underline;font-size:14px;font-weight:700}
 @media (max-width:760px){.hub-grid{grid-template-columns:1fr}.my-actions{flex-wrap:wrap}}
 .my-team .sec-head{margin-bottom:28px}.my-team{padding-top:8px}
+
+/* ===== Sports media dark (direction A) ===== */
+:root{color-scheme:dark}
+body{background:#0a0c0f;background-image:radial-gradient(900px 400px at 85% -50px,rgba(255,106,26,.12),transparent 70%);background-repeat:no-repeat}
+h1,h2,.conf-title,.brand-word,.top-card h3,.team-body h3,.team-band .abbr{text-transform:uppercase;letter-spacing:.01em}
+.hero h1{font-size:clamp(52px,9vw,120px);line-height:.92;letter-spacing:0;font-weight:800}
+.hero h1 span{display:inline-block}
+.sec-head h2,.conf-title{font-weight:800;font-size:clamp(32px,4vw,52px);line-height:1}
+.sec-head h2::before,.conf-title::before{content:"";display:inline-block;width:12px;height:.78em;background:var(--orange);transform:skewX(-18deg);margin-right:14px;vertical-align:-2px}
+.top-card h3{font-size:26px;line-height:1.05;font-weight:700}
+.top-card.lead h3{font-size:clamp(34px,4.4vw,58px);line-height:.98;font-weight:800}
+.team-body h3{font-size:24px;font-weight:700}
+.team-band{clip-path:polygon(0 0,100% 0,100% 78%,0 100%);padding-bottom:26px}
+.team-band .abbr{font-size:56px;font-weight:800}
+.btn{border-radius:0;color:#0c0e11;text-transform:uppercase;letter-spacing:.08em;font-family:var(--serif);font-weight:800;font-size:18px;padding:13px 30px;clip-path:polygon(12px 0,100% 0,calc(100% - 12px) 100%,0 100%)}
+.btn:hover{background:var(--orange-dk)}
+.btn-sm{font-size:16px;padding:9px 24px}
+.btn-ghost{clip-path:none;border-radius:2px;color:#fff}
+.btn-soon{clip-path:none}
+.tag{border-radius:2px;letter-spacing:.16em;background:rgba(255,106,26,.16);color:#ff9a63}
+.chip{border-radius:2px;background:#13171c;color:#fff;border-color:#222a33}
+.top-card{border-top-width:4px}
+.team-hero{background:linear-gradient(180deg,rgba(5,6,7,.5),rgba(5,6,7,.88)),linear-gradient(135deg,var(--c1),var(--c2));border-bottom:4px solid var(--c1)}
+.team-hero h1{text-transform:uppercase;font-size:clamp(48px,8vw,96px);line-height:.92;font-weight:800}
+.story .num{font-size:44px;background:#0f1216;border-right-color:var(--line);color:color-mix(in srgb,var(--c1) 55%,#fff)}
+.story h2{text-transform:none;font-family:var(--sans);font-size:20px;letter-spacing:0;font-weight:800}
+.story .summary{color:var(--muted)}
+.nav-links a{text-transform:uppercase;letter-spacing:.08em;font-family:var(--serif);font-weight:700;font-size:18px}
+.brand-word{font-size:30px}
+.team-card,.top-card,.game,.story,.hub-card,.arch-item,.b-match,.table-wrap{border-color:var(--line);box-shadow:none}
+.team-body{background:var(--card)}
+.stand th,.sched th{color:#9aa5b1}
+.stand td,.sched td{border-color:var(--line)}
+.stand tr:nth-child(even) td{background:rgba(255,255,255,.02)}
+.stand tr.me td{background:rgba(255,106,26,.12)}
+.chip-dark:hover{background:#1b2128}
+.hub-filters .chip.on{background:var(--orange);color:#0c0e11;border-color:var(--orange)}
+.top-card h3 a:hover,.story-more a:hover b{color:var(--orange-dk)}
+.skip-link{border-radius:2px}
+.b-slot{border-bottom-color:var(--line)}
+.next-tag{color:#0c0e11}
+/* score strip */
+.scorestrip{background:#050607;border-bottom:1px solid #1c2127;color:#fff;min-height:93px}
+.scorestrip[hidden]{display:none}
+.scorestrip-in{display:flex;align-items:stretch;overflow-x:auto;scrollbar-width:none}
+.scorestrip-in::-webkit-scrollbar{display:none}
+.scorestrip-lab{flex:0 0 auto;background:var(--orange);color:#0c0e11;font-family:var(--serif);font-weight:800;font-size:18px;letter-spacing:.1em;text-transform:uppercase;padding:10px 26px 10px 18px;display:flex;align-items:center;clip-path:polygon(0 0,100% 0,calc(100% - 10px) 100%,0 100%)}
+.scorestrip-lab:hover{background:var(--orange-dk)}
+.sc{flex:0 0 auto;display:grid;grid-template-columns:auto auto;gap:2px 14px;padding:7px 18px;border-right:1px solid #1c2127;font-size:13px;font-weight:700;align-items:center;color:inherit}
+.sc small{grid-column:1/-1;font-size:10px;letter-spacing:.14em;color:#8b95a1;text-transform:uppercase}
+.sc b{font-family:var(--serif);font-size:19px;font-weight:700;text-align:right;min-width:24px}
+.sc .l{color:#8b95a1}
+.sc:hover{background:#0f1216}
+.btn{max-width:100%;white-space:normal;text-align:center}
+@media(max-width:600px){.btn{font-size:16px;padding:12px 22px}}

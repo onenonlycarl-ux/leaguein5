@@ -509,6 +509,23 @@ function renderStory(date, sl) {
   });
 }
 
+// ---- score strip under the nav: the latest completed week's finals (from data/schedules.json) ----
+function renderScoreStrip() {
+  const el = document.getElementById("scorestrip");
+  if (!el) return;
+  const games = [];
+  for (const [abbr, sc] of Object.entries(SCHEDULES?.teams || {})) {
+    for (const g of sc.games) if (g.done && g.home) games.push({week: g.week, date: g.date, home: abbr, away: g.opp, hs: g.us, as: g.them});
+  }
+  if (!games.length) { el.hidden = true; return; }
+  const wk = Math.max(...games.map(g => g.week));
+  const list = games.filter(g => g.week === wk).sort((x, y) => x.date.localeCompare(y.date));
+  const cls = (a, b) => a > b ? "" : "l";
+  el.innerHTML = `<div class="wrap scorestrip-in" style="padding:0" role="region" aria-label="Week ${wk} final scores" tabindex="0"><a class="scorestrip-lab" href="/week/${wk}" data-link>Week ${wk} Finals</a>${list.map(g => `<div class="sc"><small>Final</small>
+    <span class="${cls(g.as, g.hs)}">${esc(g.away)}</span><b class="${cls(g.as, g.hs)}">${g.as}</b>
+    <span class="${cls(g.hs, g.as)}">${esc(g.home)}</span><b class="${cls(g.hs, g.as)}">${g.hs}</b></div>`).join("")}</div>`;
+}
+
 function renderNotFound() {
   app.innerHTML = `<section class="block"><div class="wrap"><h2 class="conf-title">Team not found</h2><p style="margin-top:16px"><a class="see-all" href="/" data-link>← Back to all 32 teams</a></p></div></section>`;
 }
@@ -646,6 +663,7 @@ Promise.all([
 ])
   .then(([d, st, sc, br]) => {
     DATA = d; STANDINGS = st; SCHEDULES = sc; BREAKING = br;
+    renderScoreStrip();
     document.querySelectorAll("select.team-select[data-fill]").forEach(s => { s.innerHTML = teamOptions(); });
     route();
   })
