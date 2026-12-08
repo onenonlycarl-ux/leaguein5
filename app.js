@@ -225,6 +225,7 @@ function renderHome() {
     </div>
   </section>
 
+  ${myTeamBand()}
   ${top.length ? `
   <section class="block" id="top5">
     <div class="wrap">
@@ -239,6 +240,11 @@ function renderHome() {
       </div>
     </div>
   </section>` : ""}
+
+  <section class="block" id="league"><div class="wrap">
+    <div class="sec-head"><div><p class="eyebrow">Across the league</p><h2>Every team, one topic</h2></div></div>
+    ${hubStrip()}
+  </div></section>
 
   ${confs.map(conf => `
     <div class="wrap" id="${/american/i.test(conf) ? "afc" : "nfc"}"><h2 class="conf-title">${esc(title(conf))}</h2></div>
@@ -274,7 +280,7 @@ function renderTeam(abbr) {
       <a class="back" href="/" data-link>← All 32 teams</a>
       <div class="crumb">${esc(t.division)} · ${esc(editionLabel())}</div>
       <h1>${esc(title(t.name))}</h1>
-      <div class="sub">${t.record ? `<span class="pill">${esc(t.record)}</span>` : ""}<span>Today's 5 stories</span></div>
+      <div class="sub">${t.record ? `<span class="pill">${esc(t.record)}</span>` : ""}<span>Today's 5 stories</span>${setTeamBtn(t.abbr)}<a class="rss" href="/feeds/${slug(t.abbr)}.xml">RSS</a></div>
     </div>
   </section>
   <div class="wrap" style="${colorVars(t.abbr)}">
@@ -302,6 +308,63 @@ function renderTeam(abbr) {
   afterRender();
 }
 
+
+// ---- "Your team" band on the home page, and the team picker ----
+function myTeamBand() {
+  const a = savedTeam();
+  const t = allTeams().find(x => x.abbr === a);
+  if (!t) return "";
+  const next = SCHEDULES?.teams?.[a]?.games.find(g => !g.done);
+  return `<section class="block my-team" style="${colorVars(a)}"><div class="wrap">
+    <div class="sec-head"><div><p class="eyebrow">Your team${t.record ? " · " + esc(t.record) : ""}</p><h2>${esc(title(t.name))}</h2>
+      ${next ? `<p class="my-next">Next: ${next.home ? "vs" : "@"} ${esc(teamName(next.opp))}, ${esc(fmtDay(next.date))}, ${esc(fmtTime(next.date))} ET${next.network ? " on " + esc(next.network) : ""}</p>` : ""}</div>
+      <div class="my-actions"><a class="see-all" href="/team/${slug(a)}" data-link>Team page →</a><button type="button" class="linklike" data-clear-team>Change team</button></div></div>
+    <div class="stories">${t.stories.map((s, i) => `<article class="story"><div class="num">${i + 1}</div>
+      <div class="body"><span class="tag">${esc(s.cat)}</span><h2>${esc(s.text)}</h2>${s.summary ? `<p class="summary">${esc(s.summary)}</p>` : ""}${sourceLink(s.source)}</div></article>`).join("")}</div>
+  </div></section>`;
+}
+const setTeamBtn = abbr => savedTeam() === abbr
+  ? `<button type="button" class="btn btn-sm btn-ghost" data-clear-team>✓ Your team</button>`
+  : `<button type="button" class="btn btn-sm btn-ghost" data-set-team="${esc(abbr)}">Make this my team</button>`;
+
+// ---- league-wide hubs: one story category across all 32 teams (/league/injury-report) ----
+const HUBS = {
+  "biggest-story":    {cat: "Biggest Story",    h1: "Biggest story for every team",   blurb: "The most important thing happening with each of the 32 teams right now."},
+  "injury-report":    {cat: "Injury Report",    h1: "NFL injury report, every team",  blurb: "Injury designations, practice participation and returns for all 32 teams."},
+  "player-spotlight": {cat: "Player Spotlight", h1: "Player spotlight, every team",   blurb: "One player to know on each of the 32 teams, with the numbers."},
+  "stat-of-the-day":  {cat: "Stat of the Day",  h1: "Stat of the day, every team",    blurb: "The number that explains each team's week."},
+  "whats-next":       {cat: "What's Next",      h1: "What's next for every team",     blurb: "The next game for each team: opponent, day, time and what to watch."}
+};
+const hubStrip = () => `<div class="picker-row bye-row">${Object.entries(HUBS).map(([k, h]) => `<a class="chip chip-dark" href="/league/${k}" data-link>${esc(h.cat)}</a>`).join("")}</div>`;
+function renderHub(sl) {
+  const hub = HUBS[sl];
+  if (!hub) return renderNotFound();
+  document.title = `${hub.h1} | League In 5`;
+  const confOf = d => /american/i.test(d.conf) ? "afc" : "nfc";
+  app.innerHTML = `
+  <section class="team-hero week-hero" style="--c1:#0c0e11;--c2:#15181d">
+    <div class="wrap">
+      <a class="back" href="/" data-link>← All 32 teams</a>
+      <div class="crumb">${esc(editionLabel())}</div>
+      <h1>${esc(hub.h1)}</h1>
+      <div class="sub"><span>${esc(hub.blurb)}</span></div>
+    </div>
+  </section>
+  <div class="wrap hub">
+    <div class="hub-filters" role="group" aria-label="Filter by conference">
+      <button type="button" class="chip chip-dark on" data-hub-filter="all">All 32</button>
+      <button type="button" class="chip chip-dark" data-hub-filter="afc">AFC</button>
+      <button type="button" class="chip chip-dark" data-hub-filter="nfc">NFC</button>
+    </div>
+    ${hubStrip()}
+    ${DATA.divisions.map(d => `<section data-conf="${confOf(d)}"><h2 class="day-h">${esc(d.name)}</h2><div class="hub-grid">
+      ${d.teams.map(t => { const s = t.stories.find(x => x.cat === hub.cat); if (!s) return "";
+        return `<article class="hub-card" style="${colorVars(t.abbr)}"><a class="hub-team" href="/team/${slug(t.abbr)}" data-link><i class="dot-c"></i>${esc(title(t.name))}${t.record ? `<span class="pill">${esc(t.record)}</span>` : ""}</a>
+          <h3>${esc(s.text)}</h3>${s.summary ? `<p>${esc(s.summary)}</p>` : ""}${sourceLink(s.source)}</article>`; }).join("")}
+    </div></section>`).join("")}
+  </div>`;
+  afterRender();
+}
 
 // ---- playoff bracket (seeds come from data/standings.json) ----
 function confSeeds(conf) {
@@ -400,7 +463,7 @@ function renderEdition(date) {
     </div></section>` : ""}
     ${ed.divisions.map(d => `<section class="block"><div class="wrap">
       <div class="sec-head"><div><p class="eyebrow">${esc(d.conf)}</p><h2>${esc(d.name)}</h2></div></div>
-      ${d.teams.map(t => `<div class="arch-team" style="${colorVars(t.abbr)}">
+      ${d.teams.map(t => `<div class="arch-team" id="${slug(t.abbr)}" style="${colorVars(t.abbr)}">
         <h3><i class="dot-c"></i><a href="/team/${slug(t.abbr)}" data-link>${esc(title(t.name))}</a>${t.record ? `<span class="pill">${esc(t.record)}</span>` : ""}</h3>
         <div class="stories">${t.stories.map((s, i) => `<article class="story"><div class="num">${i + 1}</div>
           <div class="body"><span class="tag">${esc(s.cat)}</span><h2>${esc(s.text)}</h2>${s.summary ? `<p class="summary">${esc(s.summary)}</p>` : ""}${sourceLink(s.source)}</div></article>`).join("")}</div>
@@ -489,6 +552,8 @@ function renderWelcome() {
 
 function route() {
   if (/^\/welcome\/?$/.test(location.pathname)) return renderWelcome();
+  const lg = location.pathname.match(/^\/league\/([a-z-]+)\/?$/);
+  if (lg) return renderHub(lg[1]);
   const st = location.pathname.match(/^\/story\/(\d{4}-\d{2}-\d{2})\/([a-z0-9-]+)\/?$/);
   if (st) return renderStory(st[1], st[2]);
   const ar = location.pathname.match(/^\/archive(?:\/(\d{4}-\d{2}-\d{2}))?\/?$/);
@@ -547,6 +612,26 @@ document.addEventListener("click", e => {
   history.pushState(null, "", url.pathname + url.hash);
   NAVIGATED = true;
   route();
+});
+
+// Team picker buttons, and the conference filter on the league pages.
+document.addEventListener("click", e => {
+  const set = e.target.closest("[data-set-team]");
+  if (set) {
+    try { localStorage.setItem("li5team", set.dataset.setTeam); } catch (err) {}
+    set.outerHTML = setTeamBtn(set.dataset.setTeam);
+    return;
+  }
+  if (e.target.closest("[data-clear-team]")) {
+    try { localStorage.removeItem("li5team"); } catch (err) {}
+    route();
+    return;
+  }
+  const f = e.target.closest("[data-hub-filter]");
+  if (f) {
+    document.querySelectorAll("[data-hub-filter]").forEach(b => b.classList.toggle("on", b === f));
+    document.querySelectorAll(".hub [data-conf]").forEach(sec => { sec.hidden = f.dataset.hubFilter !== "all" && sec.dataset.conf !== f.dataset.hubFilter; });
+  }
 });
 window.addEventListener("popstate", () => { NAVIGATED = true; route(); });
 document.getElementById("yr").textContent = new Date().getFullYear();

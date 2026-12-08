@@ -287,3 +287,22 @@ a.b-slot:hover .b-name{color:var(--orange-dk)}
 #app:focus,h1[tabindex="-1"]:focus{outline:none}
 .skip-link{position:absolute;left:12px;top:-60px;z-index:100;background:var(--night);color:#fff;font-weight:700;padding:12px 18px;border-radius:999px;border:2px solid #ffb27a}
 .skip-link:focus{top:12px}
+
+/* my team, league hubs, rss */
+.linklike{background:none;border:0;padding:0;font:inherit;font-weight:700;color:var(--ink);cursor:pointer;text-decoration:underline}
+.my-team{background:linear-gradient(180deg,rgba(255,255,255,.0),rgba(255,255,255,.0));border-top:6px solid var(--c1);margin-top:0}
+.my-team .eyebrow{color:var(--c1)}
+.my-next{margin-top:6px;color:var(--muted);font-size:15px}
+.my-actions{display:flex;gap:18px;align-items:center}
+.hub{padding-bottom:48px}
+.hub-filters{display:flex;gap:10px;margin:28px 0 12px}
+.hub-filters .chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.hub-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.hub-card{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--c1);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px 20px;min-width:0}
+.hub-team{display:flex;align-items:center;gap:10px;font-weight:800;margin-bottom:8px}
+.hub-card h3{font-family:var(--serif);font-size:19px;line-height:1.25;margin-bottom:8px}
+.hub-card p{color:var(--muted);font-size:15px}
+.hub [hidden]{display:none}
+.rss{color:rgba(255,255,255,.85);text-decoration:underline;font-size:14px;font-weight:700}
+@media (max-width:760px){.hub-grid{grid-template-columns:1fr}.my-actions{flex-wrap:wrap}}
+.my-team .sec-head{margin-bottom:28px}.my-team{padding-top:8px}

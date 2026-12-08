@@ -88,7 +88,7 @@ async function render(urlPath) {
 }
 
 // ---------- head tags for one page ----------
-function seoBlock({ title, description, canonical, image, imageAlt, jsonLd }) {
+function seoBlock({ title, description, canonical, image, imageAlt, jsonLd, feed }) {
   return [
     SEO_START,
     `<title>${escAttr(title)}</title>`,
@@ -107,6 +107,7 @@ function seoBlock({ title, description, canonical, image, imageAlt, jsonLd }) {
     `<meta name="twitter:title" content="${escAttr(title)}">`,
     `<meta name="twitter:description" content="${escAttr(description)}">`,
     `<meta name="twitter:image" content="${escAttr(image)}">`,
+    ...(feed ? [`<link rel="alternate" type="application/rss+xml" title="${escAttr(feed.title)}" href="${escAttr(feed.href)}">`] : []),
     ...jsonLd.map(ld),
     SEO_END,
   ].join("\n  ");
@@ -151,6 +152,7 @@ const crumbs = items => ({
     canonical: SITE + "/",
     image: SITE + "/og/default.png",
     imageAlt: "League In 5: 32 Teams. 5 Stories. One League.",
+    feed: { title: "League In 5: top stories", href: SITE + "/feed.xml" },
     jsonLd: [
       { "@context": "https://schema.org", "@type": "WebSite", name: "League In 5", url: SITE + "/", description: "The daily NFL briefing: five stories for every one of the 32 teams, every morning." },
       { "@context": "https://schema.org", "@type": "Organization", name: "League In 5", url: SITE + "/", logo: SITE + "/logo-512.png" },
@@ -177,6 +179,7 @@ for (const t of teams) {
     canonical: `${SITE}/team/${abbr}`,
     image: `${SITE}/og/${abbr}.png`,
     imageAlt: `${t.name} news from League In 5`,
+    feed: { title: `${t.name} news from League In 5`, href: `${SITE}/feeds/${abbr}.xml` },
     jsonLd: [crumbs([["League In 5", SITE + "/"], [t.name, `${SITE}/team/${abbr}`]])],
   }, r.html));
   sitemap.push({ loc: `${SITE}/team/${abbr}`, lastmod: dataDay });
@@ -274,6 +277,64 @@ if (archIndex?.editions?.length) {
       }, sr.html));
       sitemap.push({ loc: sUrl, lastmod: e.date });
     }
+  }
+}
+
+// League-wide hub pages (one story category across all 32 teams)
+const HUBS = {
+  "biggest-story": ["Biggest Story", "Biggest story for every NFL team"],
+  "injury-report": ["Injury Report", "NFL injury report for every team"],
+  "player-spotlight": ["Player Spotlight", "Player spotlight for every NFL team"],
+  "stat-of-the-day": ["Stat of the Day", "Stat of the day for every NFL team"],
+  "whats-next": ["What's Next", "What's next for every NFL team"],
+};
+for (const [sl, [cat, h1]] of Object.entries(HUBS)) {
+  const r = await render(`/league/${sl}`);
+  if (!r.h1) throw new Error(`Hub /league/${sl} did not render`);
+  const cards = (r.html.match(/class="hub-card/g) || []).length;
+  if (cards !== 32) throw new Error(`Hub /league/${sl} showed ${cards} team cards instead of 32`);
+  write(`league/${sl}.html`, buildPage({
+    title: r.title,
+    description: clip(`${h1}, ${shortDate}: all 32 teams on one page, each with a short summary and a source link. Updated every morning.`),
+    canonical: `${SITE}/league/${sl}`,
+    image: SITE + "/og/default.png",
+    imageAlt: `${h1} from League In 5`,
+    jsonLd: [crumbs([["League In 5", SITE + "/"], [cat, `${SITE}/league/${sl}`]])],
+  }, r.html));
+  sitemap.push({ loc: `${SITE}/league/${sl}`, lastmod: dataDay });
+}
+
+// RSS feeds: one for the league's top stories, one per team (last 7 editions)
+{
+  const xe = s => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  const slugOf = l => String(l).toLowerCase().replace(/['\u2019]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  const eds = (readJson("archive/index.json")?.editions || []).slice(0, 7).map(e => readJson(`archive/${e.date}.json`)).filter(Boolean);
+  const feed = ({ title, link, self, description, items }) => {
+    const newest = items[0]?.date || dataDay;
+    return `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>\n` +
+      `<title>${xe(title)}</title><link>${xe(link)}</link><description>${xe(description)}</description><language>en-us</language>\n` +
+      `<lastBuildDate>${new Date(newest + "T11:00:00Z").toUTCString()}</lastBuildDate><atom:link href="${xe(self)}" rel="self" type="application/rss+xml"/>\n` +
+      items.map(i => `<item><title>${xe(i.title)}</title><link>${xe(i.link)}</link><guid isPermaLink="false">${xe(i.guid)}</guid>` +
+        `<pubDate>${new Date(i.date + "T11:00:00Z").toUTCString()}</pubDate><category>${xe(i.cat)}</category><description>${xe(i.desc)}</description></item>`).join("\n") +
+      `\n</channel></rss>\n`;
+  };
+  const league = eds.flatMap(ed => (ed.top || []).map(s => ({
+    title: s.headline, link: `${SITE}/story/${ed.date}/${slugOf(s.label)}`, guid: `top-${ed.date}-${slugOf(s.label)}`,
+    date: ed.date, cat: s.label, desc: `${s.dek || ""} Source: ${s.source?.name || ""}.`.trim(),
+  })));
+  write("feed.xml", feed({ title: "League In 5: top stories", link: SITE + "/", self: SITE + "/feed.xml",
+    description: "The five biggest NFL stories of the day from League In 5.", items: league }));
+  for (const t of teams) {
+    const a = t.abbr.toLowerCase();
+    const items = eds.flatMap(ed => {
+      const tt = ed.divisions.flatMap(d => d.teams).find(x => x.abbr === t.abbr);
+      return (tt?.stories || []).map((s, i) => ({
+        title: s.text, link: `${SITE}/archive/${ed.date}#${a}`, guid: `${a}-${ed.date}-${i + 1}`,
+        date: ed.date, cat: s.cat, desc: `${s.summary || ""} Source: ${s.source?.name || ""}.`.trim(),
+      }));
+    });
+    write(`feeds/${a}.xml`, feed({ title: `${t.name} news from League In 5`, link: `${SITE}/team/${a}`, self: `${SITE}/feeds/${a}.xml`,
+      description: `Five stories about the ${t.name} every morning.`, items }));
   }
 }
 

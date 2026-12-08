@@ -20,7 +20,7 @@ The site draws itself in the browser, so crawlers and social apps used to see an
 `pipeline/prerender.mjs` runs the real `app.js` in a fake browser and saves finished HTML plus
 per-page titles, descriptions, share-card tags and canonical links.
 
-- Generated files, never edit by hand: `story/**/*.html`, `team/*.html`, `week.html`, `week/*.html`, `sitemap.xml`,
+- Generated files, never edit by hand: `league/*.html`, `feeds/*.xml`, `feed.xml`, `story/**/*.html`, `team/*.html`, `week.html`, `week/*.html`, `sitemap.xml`,
   `robots.txt`, and the text between `<main id="app">` and `</main>` and between the
   `<!--seo:start-->` and `<!--seo:end-->` markers in `index.html`.
 - The daily story run does NOT run it. Pushing `stories.json` triggers
@@ -63,3 +63,12 @@ feed, keeps only trade, injury-reserve, suspension, release, coaching-change and
 line from a template (never ESPN's own wording) with a link to ESPN. Max 3 items, each expires after 24 hours.
 Kill switch: set `"enabled": false` in the file. The daily story run never edits it, and the prerender step ignores
 it (the browser loads it live). Each change is one commit to main, which triggers one Cloudflare Pages build.
+
+## My Team, league hubs and RSS
+
+- **My Team:** the browser remembers one team in `localStorage` (`li5team`, also set by the signup form and the
+  "Make this my team" button on team pages). The home page shows that team's five stories and next game at the top.
+- **League hubs:** `/league/biggest-story`, `/injury-report`, `/player-spotlight`, `/stat-of-the-day`, `/whats-next` show one
+  story category for all 32 teams (rendered from `stories.json`, pre-rendered to `league/*.html`).
+- **RSS:** `/feed.xml` (top stories) and `/feeds/<abbr>.xml` (each team), covering the last 7 editions. Built by
+  `pipeline/prerender.mjs` from `archive/*.json`; items link to `/story/...` or `/archive/DATE#abbr`.
