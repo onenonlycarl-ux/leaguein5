@@ -87,6 +87,55 @@ def team_rows():
     return "".join(out)
 
 
+def week_games():
+    """This week's games from data/schedules.json, grouped by ET day: [(day label, [(time, away, home, network)])]."""
+    from zoneinfo import ZoneInfo
+    m = re.search(r"\d+", str(ed.get("week", "")))
+    try:
+        sched = json.load(open(os.path.join(ROOT, "data", "schedules.json"), encoding="utf-8"))["teams"]
+    except (OSError, ValueError, KeyError):
+        return []
+    if not m:
+        return []
+    names = {t["abbr"]: title(t["name"]).split()[-1] for d in ed["divisions"] for t in d["teams"]}
+    games = []
+    for abbr, t in sched.items():
+        for g in t.get("games", []):
+            if g.get("week") == int(m.group()) and g.get("home") is False:
+                when = datetime.datetime.fromisoformat(g["date"].replace("Z", "+00:00")).astimezone(ZoneInfo("America/New_York"))
+                games.append((when, abbr, g["opp"], g.get("network") or ""))
+    games.sort()
+    days = []
+    for when, away, home, net in games:
+        label = f"{when.strftime('%A, %B')} {when.day}"
+        if not days or days[-1][0] != label:
+            days.append((label, []))
+        days[-1][1].append((f"{when.strftime('%I:%M %p').lstrip('0')} ET", names.get(away, away), names.get(home, home), net))
+    return days
+
+
+def games_block():
+    days = week_games()
+    if not days:
+        return ""
+    rows = ""
+    for label, gs in days:
+        rows += f'<tr><td colspan="2" style="padding:14px 0 4px;font:800 11px {SANS};letter-spacing:.14em;text-transform:uppercase;color:{ORANGE_DK}">{e(label)}</td></tr>'
+        for time, away, home, net in gs:
+            rows += (f'<tr><td style="padding:6px 0;border-bottom:1px solid {LINE};font:14px/1.4 {SANS};color:{INK}"><b>{e(away)}</b> at <b>{e(home)}</b></td>'
+                     f'<td align="right" style="padding:6px 0;border-bottom:1px solid {LINE};font:13px/1.4 {SANS};color:{MUTED};white-space:nowrap">{e(time)}{" · " + e(net) if net else ""}</td></tr>')
+    return (f'<tr><td style="background:{CARD};padding:8px 24px 16px;border-left:1px solid {LINE};border-right:1px solid {LINE}">'
+            f'<h3 style="margin:0;font:700 20px {SERIF};color:{INK}">This week\'s games</h3>'
+            f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0">{rows}</table></td></tr>')
+
+
+def games_text():
+    out = []
+    for label, gs in week_games():
+        out += ["", label.upper()] + [f"- {a} at {h}, {t}{', ' + n if n else ''}" for t, a, h, n in gs]
+    return (["", "THIS WEEK'S GAMES"] + out + [""]) if out else []
+
+
 lead_headline = ed["top"][0]["headline"].rstrip(".")
 subject = f"League In 5, {ed['week']}: {lead_headline}"
 preheader = f"{ed['top'][1]['headline']}. {ed['top'][2]['headline']}. Plus five stories for all 32 teams."
@@ -106,6 +155,7 @@ html_doc = f"""<!doctype html>
 <p style="margin:0;font:16px/1.6 {SANS};color:{INK}">{e(ed.get('intro'))}</p></td></tr>
 <tr><td style="background:{CARD};padding:16px 24px 8px;border-left:1px solid {LINE};border-right:1px solid {LINE}"><table role="presentation" width="100%" cellpadding="0" cellspacing="0">
 {''.join(top_block(i, s) for i, s in enumerate(ed['top']))}</table></td></tr>
+{games_block()}
 <tr><td align="center" style="background:{CARD};padding:8px 24px 24px;border-left:1px solid {LINE};border-right:1px solid {LINE}">
 <a href="{edition_url}" style="display:inline-block;background:{ORANGE};color:{INK};font:700 16px {SANS};text-decoration:none;padding:14px 28px;border-radius:999px">Read all 160 stories</a>
 <p style="margin:10px 0 0;font:13px {SANS};color:{MUTED}">Five stories for every team, with sources, on the web.</p></td></tr>
@@ -121,6 +171,7 @@ League In 5 is independent NFL coverage, not affiliated with the NFL or any team
 txt = [f"LEAGUE IN 5 | Your weekly kickoff | {pretty_date()} | {ed.get('week', '')}", "", ed.get("intro", ""), ""]
 for s in ed["top"]:
     txt += [f"{s['label'].upper()}: {s['headline']}", s.get("dek", ""), f"Source: {s['source']['name']} {s['source'].get('url', '')}", ""]
+txt += games_text()
 txt += [f"Read all 160 stories: {edition_url}", "", "FIND YOUR TEAM"]
 for d in ed["divisions"]:
     txt += ["", d["name"].upper()] + [f"- {title(t['name'])}: {t.get('headline', '')} {SITE}/team/{t['abbr'].lower()}" for t in d["teams"]]

@@ -42,7 +42,7 @@ per-page titles, descriptions, share-card tags and canonical links.
 
 ## Weekly email (Wednesdays)
 
-`pipeline/make_email.py` turns `stories.json` into the weekly email, built only when the edition date is a Wednesday (other days it exits quietly; `--force` overrides for testing). It gets readers ready for the week headed into the weekend: `email/YYYY-MM-DD.html`, `.txt` and `.json`
+`pipeline/make_email.py` turns `stories.json` into the weekly email, built only when the edition date is a Wednesday (other days it exits quietly; `--force` overrides for testing). It gets readers ready for the week headed into the weekend, with a "This week's games" list (Thursday to Monday, ET, from `data/schedules.json`): `email/YYYY-MM-DD.html`, `.txt` and `.json`
 (subject and preheader), plus `email/latest.*` (always the most recent Wednesday). The prerender workflow runs it after each `stories.json` push.
 It only builds the files; nothing sends them yet. The unsubscribe link and mailing address are merge tags
 (`{{unsubscribe_url}}`, `{{address}}`) until a sending service is chosen. Generated, never edit by hand.
