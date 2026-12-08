@@ -36,7 +36,7 @@ jobs:
         run: npm --prefix pipeline ci
       - name: Archive today's edition
         run: python3 pipeline/archive.py
-      - name: Build the daily email
+      - name: Build the weekly email (Wednesday editions only)
         run: python3 pipeline/make_email.py
       - name: Pre-render pages
         run: node pipeline/prerender.mjs

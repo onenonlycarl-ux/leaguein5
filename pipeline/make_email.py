@@ -1,7 +1,11 @@
 #!/usr/bin/env python3
-"""Turn the current edition (stories.json) into the daily email.
+"""Turn the current edition (stories.json) into the weekly Wednesday email.
 
-  python3 pipeline/make_email.py [--unsubscribe-url URL] [--address "Street, City, ST 00000"]
+  python3 pipeline/make_email.py [--force] [--unsubscribe-url URL] [--address "Street, City, ST 00000"]
+
+The email goes out on Wednesdays to get readers ready for the weekend. The script builds it only when the
+edition date is a Wednesday; on any other day it prints a note and exits without touching email/.
+Use --force to build from any edition (for testing).
 
 Writes, for the edition date YYYY-MM-DD:
   email/YYYY-MM-DD.html   inline-styled, table-based HTML (works in Gmail, Outlook, Apple Mail)
@@ -27,12 +31,17 @@ SERIF = "Georgia,'Times New Roman',serif"
 SANS = "-apple-system,'Segoe UI',Helvetica,Arial,sans-serif"
 
 p = argparse.ArgumentParser()
+p.add_argument("--force", action="store_true", help="build even if the edition is not a Wednesday")
 p.add_argument("--unsubscribe-url", default="{{unsubscribe_url}}")
 p.add_argument("--address", default="{{address}}")
 args = p.parse_args()
 
 ed = json.load(open(os.path.join(ROOT, "stories.json"), encoding="utf-8"))
 date = ed["date"]
+import datetime
+if datetime.date.fromisoformat(date).weekday() != 2 and not args.force:
+    print(f"Edition {date} is not a Wednesday: weekly email not built.")
+    raise SystemExit(0)
 e = lambda s: html.escape(str(s or ""), quote=True)
 safe = lambda u: u if str(u or "").startswith(("https://", "http://")) else ""
 import re
@@ -79,7 +88,7 @@ def team_rows():
 
 
 lead_headline = ed["top"][0]["headline"].rstrip(".")
-subject = f"League In 5: {lead_headline}"
+subject = f"League In 5, {ed['week']}: {lead_headline}"
 preheader = f"{ed['top'][1]['headline']}. {ed['top'][2]['headline']}. Plus five stories for all 32 teams."
 
 html_doc = f"""<!doctype html>
@@ -93,7 +102,7 @@ html_doc = f"""<!doctype html>
 <a href="{SITE}/" style="text-decoration:none"><span style="font:700 24px {SERIF};color:#fff">League In <span style="color:{ORANGE}">5</span></span></a>
 <p style="margin:4px 0 0;font:11px {SANS};letter-spacing:.14em;text-transform:uppercase;color:#9aa3ad">32 Teams · 5 Stories · One League</p></td></tr>
 <tr><td style="background:{CARD};padding:24px 24px 8px;border-left:1px solid {LINE};border-right:1px solid {LINE}">
-<p style="margin:0 0 6px;font:800 11px {SANS};letter-spacing:.14em;text-transform:uppercase;color:{ORANGE_DK}">{e(pretty_date())} · {e(ed.get('week'))}</p>
+<p style="margin:0 0 6px;font:800 11px {SANS};letter-spacing:.14em;text-transform:uppercase;color:{ORANGE_DK}">Your weekly kickoff · {e(pretty_date())} · {e(ed.get('week'))}</p>
 <p style="margin:0;font:16px/1.6 {SANS};color:{INK}">{e(ed.get('intro'))}</p></td></tr>
 <tr><td style="background:{CARD};padding:16px 24px 8px;border-left:1px solid {LINE};border-right:1px solid {LINE}"><table role="presentation" width="100%" cellpadding="0" cellspacing="0">
 {''.join(top_block(i, s) for i, s in enumerate(ed['top']))}</table></td></tr>
@@ -109,7 +118,7 @@ League In 5 is independent NFL coverage, not affiliated with the NFL or any team
 </table></td></tr></table></body></html>
 """
 
-txt = [f"LEAGUE IN 5 | {pretty_date()} | {ed.get('week', '')}", "", ed.get("intro", ""), ""]
+txt = [f"LEAGUE IN 5 | Your weekly kickoff | {pretty_date()} | {ed.get('week', '')}", "", ed.get("intro", ""), ""]
 for s in ed["top"]:
     txt += [f"{s['label'].upper()}: {s['headline']}", s.get("dek", ""), f"Source: {s['source']['name']} {s['source'].get('url', '')}", ""]
 txt += [f"Read all 160 stories: {edition_url}", "", "FIND YOUR TEAM"]
