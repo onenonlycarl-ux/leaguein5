@@ -54,3 +54,12 @@ Each edition's five top stories get their own page at `/story/YYYY-MM-DD/<label-
 `stat-of-the-day`, `whats-next`). They render from `archive/YYYY-MM-DD.json` and are pre-rendered to
 `story/*/*.html` by the same workflow (generated, never edit by hand). Top-story headlines on the home
 page, edition pages and the daily email link to them.
+
+## Breaking strip
+
+`data/breaking.json` drives the orange "Breaking" strip on the home page and matching team pages. It is written by
+`pipeline/fetch_breaking.py`, run every 15 minutes by `.github/workflows/breaking.yml` (no AI). It reads ESPN's NFL news
+feed, keeps only trade, injury-reserve, suspension, release, coaching-change and big-signing stories, and builds the
+line from a template (never ESPN's own wording) with a link to ESPN. Max 3 items, each expires after 24 hours.
+Kill switch: set `"enabled": false` in the file. The daily story run never edits it, and the prerender step ignores
+it (the browser loads it live). Each change is one commit to main, which triggers one Cloudflare Pages build.

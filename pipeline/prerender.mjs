@@ -59,7 +59,8 @@ async function render(urlPath) {
   w.Element.prototype.scrollIntoView = function () {};
   w.fetch = async p => {
     const file = path.join(ROOT, String(p).split("?")[0]);
-    if (!fs.existsSync(file)) return { ok: false, json: async () => null };
+    // The breaking strip is live data: never bake it into the static pages.
+    if (String(p).includes("breaking.json") || !fs.existsSync(file)) return { ok: false, json: async () => null };
     return { ok: true, json: async () => JSON.parse(fs.readFileSync(file, "utf8")) };
   };
   w.eval(APP_JS);

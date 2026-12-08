@@ -54,7 +54,17 @@ function teamCard(t) {
 }
 
 // ---- standings and schedules (data/*.json, refreshed by GitHub Actions) ----
-let STANDINGS = null, SCHEDULES = null;
+let STANDINGS = null, SCHEDULES = null, BREAKING = null;
+// Breaking strip (data/breaking.json, written by pipeline/fetch_breaking.py). Hidden when switched off, empty or expired.
+function breakingStrip(abbr) {
+  if (!BREAKING || BREAKING.enabled === false) return "";
+  const now = Date.now();
+  const items = (BREAKING.items || []).filter(i => i && i.headline && safeUrl(i.source?.url) && !(Date.parse(i.expires) < now)
+    && (!abbr || (i.teams || []).includes(abbr)));
+  if (!items.length) return "";
+  return `<aside class="breaking" aria-label="Breaking news"><div class="wrap breaking-in"><span class="breaking-pill">Breaking</span>
+    <ul>${items.map(i => `<li><a href="${esc(safeUrl(i.source.url))}" target="_blank" rel="noopener nofollow">${esc(i.headline)}<span class="breaking-src"> ${esc(i.source.name || "")} ↗</span></a></li>`).join("")}</ul></div></aside>`;
+}
 const recStr = s => `${s.w}-${s.l}${s.t ? "-" + s.t : ""}`;
 const pctOf = s => { const g = s.w + s.l + s.t; return g ? (s.w + s.t / 2) / g : 0; };
 const pctStr = s => { const p = pctOf(s); return p === 1 ? "1.000" : p.toFixed(3).replace(/^0/, ""); };
@@ -171,6 +181,7 @@ function renderHome() {
   const confs = [...new Set(DATA.divisions.map(d => d.conf))];
 
   app.innerHTML = `
+  ${breakingStrip()}
   <section class="hero">
     <div class="wrap hero-inner">
       <div class="edition"><span class="dot"></span>${esc(editionLabel() || "Today's edition")}</div>
@@ -241,6 +252,7 @@ function renderTeam(abbr) {
   const rivals = DATA.divisions.find(d => d.name === t.division).teams.filter(x => x.abbr !== t.abbr);
 
   app.innerHTML = `
+  ${breakingStrip(t.abbr)}
   <section class="team-hero" style="${colorVars(t.abbr)}">
     <div class="wrap">
       <a class="back" href="/" data-link>← All 32 teams</a>
@@ -527,10 +539,11 @@ const optional = path => fetch(path, {cache:"no-cache"}).then(r => r.ok ? r.json
 Promise.all([
   fetch("/stories.json", {cache:"no-cache"}).then(r => r.json()),
   optional("/data/standings.json"),
-  optional("/data/schedules.json")
+  optional("/data/schedules.json"),
+  optional("/data/breaking.json")
 ])
-  .then(([d, st, sc]) => {
-    DATA = d; STANDINGS = st; SCHEDULES = sc;
+  .then(([d, st, sc, br]) => {
+    DATA = d; STANDINGS = st; SCHEDULES = sc; BREAKING = br;
     document.querySelectorAll("select.team-select[data-fill]").forEach(s => { s.innerHTML = teamOptions(); });
     route();
   })

@@ -1,0 +1,40 @@
+name: Breaking news strip
+
+# Checks ESPN's NFL news feed every 15 minutes and updates data/breaking.json (the "Breaking" strip).
+# No AI involved. See pipeline/fetch_breaking.py for the rules. It never rebuilds the static pages:
+# the browser loads data/breaking.json directly. Kill switch: set "enabled": false in that file.
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: site-build        # shared with prerender.yml and refresh-data.yml so pushes never collide
+  cancel-in-progress: false
+
+jobs:
+  breaking:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check the ESPN news feed
+        run: python3 pipeline/fetch_breaking.py
+      - name: Commit if changed
+        run: |
+          git config user.name "league-in-5-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/breaking.json
+          if git diff --cached --quiet; then
+            echo "No changes"
+          else
+            git commit -m "Breaking news $(date -u +%Y-%m-%dT%H:%MZ)"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi

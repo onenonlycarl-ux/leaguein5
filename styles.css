@@ -268,3 +268,12 @@ a.b-slot:hover .b-name{color:var(--orange-dk)}
 .story-more{padding-top:8px;padding-bottom:24px}
 .top-card h3 a:hover,.story-more a:hover b{color:var(--orange-dk)}
 .arch-date .tag{font-family:var(--sans)}
+
+/* breaking strip */
+.breaking{background:var(--orange);color:var(--night)}
+.breaking-in{display:flex;align-items:center;gap:14px;padding-top:10px;padding-bottom:10px}
+.breaking-pill{flex:0 0 auto;background:var(--night);color:#fff;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;padding:5px 10px;border-radius:999px}
+.breaking ul{list-style:none;display:flex;flex-wrap:wrap;gap:4px 24px;margin:0;padding:0;font-weight:700;font-size:15px}
+.breaking a:hover{text-decoration:underline}
+.breaking-src{font-weight:600;opacity:.75;font-size:13px}
+@media (max-width:640px){.breaking-in{align-items:flex-start}}
