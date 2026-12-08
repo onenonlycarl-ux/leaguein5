@@ -280,7 +280,7 @@ function renderTeam(abbr) {
     <div class="wrap">
       <a class="back" href="/" data-link>← All 32 teams</a>
       <div class="crumb">${esc(t.division)} · ${esc(editionLabel())}</div>
-      <h1>${badge(t.abbr, "badge-xl")}${esc(title(t.name))}</h1>
+      <div class="hero-id">${badge(t.abbr, "badge-xl")}<h1>${esc(title(t.name))}</h1></div>
       <div class="sub">${t.record ? `<span class="pill">${esc(t.record)}</span>` : ""}<span>Today's 5 stories</span>${setTeamBtn(t.abbr)}<a class="rss" href="/feeds/${slug(t.abbr)}.xml">RSS</a></div>
     </div>
   </section>
