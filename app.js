@@ -204,11 +204,11 @@ function renderHome() {
       <h1>32 Teams. 5 Stories.<br><span>One League.</span></h1>
       <p class="lede">${esc(DATA.intro || "Every NFL team, five stories each, every morning.")}</p>
       <form class="signup hero-signup" id="join" novalidate>
-        <p class="signup-lead">Get the daily email. Pick your team and we'll put it first.</p>
+        <p class="signup-lead">Get the weekly email, every Wednesday. Pick your team and we'll put it first.</p>
         <div class="signup-row">
           <input type="email" name="email_address" placeholder="Your email address" aria-label="Email address" autocomplete="email" required>
           <select name="team" class="team-select" aria-label="Your favorite team">${teamOptions()}</select>
-          <button class="btn" type="submit">Get the daily email</button>
+          <button class="btn" type="submit">Get the weekly email</button>
         </div>
         <p class="signup-msg" role="status" aria-live="polite"></p>
       </form>
@@ -549,7 +549,7 @@ function renderWelcome() {
     <div class="wrap hero-inner">
       <div class="edition"><span class="dot"></span>Subscription confirmed</div>
       <h1>You're in.<br><span>Welcome to League In 5.</span></h1>
-      <p class="lede">Every NFL team, five stories each. We're getting the daily email ready and you're on the list, so you'll hear from us when it starts. Until then, every team page refreshes each morning.</p>
+      <p class="lede">Every NFL team, five stories each. We're getting the weekly email ready and you're on the list, so you'll hear from us when it starts. Until then, every team page refreshes each morning.</p>
       <div class="hero-actions">
         ${mine ? `<a class="btn" href="/team/${slug(mine.abbr)}" data-link>Open the ${esc(title(mine.name))} page →</a><a class="btn btn-ghost" href="/" data-link>Read today's stories</a>` : `<a class="btn" href="/" data-link>Read today's stories →</a>`}
       </div>
@@ -559,7 +559,7 @@ function renderWelcome() {
     <div class="wrap">
       <div class="sec-head"><div><p class="eyebrow">Two quick things</p><h2>Make sure it reaches you</h2></div></div>
       <div class="tips">
-        <article class="top-card"><span class="tag">Step 1</span><h3>Add us to your contacts</h3><p>Save <b>hello@leaguein5.com</b> so the morning email lands in your inbox, not spam or Promotions.</p></article>
+        <article class="top-card"><span class="tag">Step 1</span><h3>Add us to your contacts</h3><p>Save <b>hello@leaguein5.com</b> so the Wednesday email lands in your inbox, not spam or Promotions.</p></article>
         <article class="top-card"><span class="tag">Step 2</span><h3>Pick your team</h3><p>Bookmark your team's page for its five stories every day.</p><p><a class="see-all" href="/#afc" data-link>Find your team →</a></p></article>
       </div>
     </div>
@@ -611,7 +611,7 @@ document.addEventListener("submit", async e => {
   } catch (err) {
     msg.textContent = "Something went wrong. Please try again in a moment.";
     msg.className = "signup-msg err";
-    btn.disabled = false; btn.textContent = "Get the daily email";
+    btn.disabled = false; btn.textContent = "Get the weekly email";
   }
 });
 
