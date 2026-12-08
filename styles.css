@@ -277,3 +277,13 @@ a.b-slot:hover .b-name{color:var(--orange-dk)}
 .breaking a:hover{text-decoration:underline}
 .breaking-src{font-weight:600;opacity:.75;font-size:13px}
 @media (max-width:640px){.breaking-in{align-items:flex-start}}
+
+/* keyboard focus and skip link */
+:focus-visible{outline:3px solid var(--orange-dk);outline-offset:3px}
+.nav :focus-visible,.hero :focus-visible,.team-hero :focus-visible,.cta :focus-visible,.footer :focus-visible,.top-card.lead :focus-visible{outline-color:#ffb27a}
+.breaking :focus-visible{outline-color:var(--night)}
+.btn:focus-visible{outline-color:#fff;box-shadow:0 0 0 6px var(--night)}
+.signup:focus-within{box-shadow:0 0 0 3px #ffb27a}
+#app:focus,h1[tabindex="-1"]:focus{outline:none}
+.skip-link{position:absolute;left:12px;top:-60px;z-index:100;background:var(--night);color:#fff;font-weight:700;padding:12px 18px;border-radius:999px;border:2px solid #ffb27a}
+.skip-link:focus{top:12px}

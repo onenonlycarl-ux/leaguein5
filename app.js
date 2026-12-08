@@ -14,6 +14,22 @@ const COLORS = {
 
 const app = document.getElementById("app");
 let DATA = null;
+// After a page draws: scroll to the top and, when the visitor navigated inside the site, move focus to the
+// heading so screen readers announce the new page (the page itself is not a live region).
+let NAVIGATED = false;
+function afterRender() {
+  window.scrollTo(0, 0);
+  if (!NAVIGATED) return;
+  NAVIGATED = false;
+  const h = app.querySelector("h1");
+  if (h) { h.setAttribute("tabindex", "-1"); h.focus({preventScroll: true}); }
+}
+// Archive, edition and story pages load their data after the page is pre-built. Keep the pre-built page on
+// screen while that happens instead of flashing a "Loading" message (which also shifted the layout).
+function showLoading(msg) {
+  if (!app.querySelector(".team-hero")) app.innerHTML = `<div class="loading">${msg}</div>`;
+}
+
 
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const slug = abbr => abbr.toLowerCase();
@@ -171,7 +187,7 @@ function renderWeek(n) {
     ${bye.length ? `<h2 class="day-h">On bye</h2><div class="picker-row bye-row">${bye.map(a => `<a class="chip chip-dark" href="/team/${slug(a)}" data-link><i style="background:${(COLORS[a]||["#333"])[0]}">${esc(a)}</i>${esc(nick(a))}</a>`).join("")}</div>` : ""}
     ${updatedNote()}${sampleNote()}
   </div>`;
-  window.scrollTo(0, 0);
+  afterRender();
 }
 
 function renderHome() {
@@ -242,7 +258,7 @@ function renderHome() {
   `).join("")}`;
 
   if (location.hash) document.querySelector(location.hash)?.scrollIntoView();
-  else window.scrollTo(0, 0);
+  else afterRender();
 }
 
 function renderTeam(abbr) {
@@ -283,7 +299,7 @@ function renderTeam(abbr) {
       <div class="row">${rivals.map(teamCard).join("")}</div>
     </div>
   </section>`;
-  window.scrollTo(0, 0);
+  afterRender();
 }
 
 
@@ -332,14 +348,14 @@ function renderPlayoffs() {
     <p class="note">Seeds update with the standings. Seeds 1 to 4 are division leaders; 5 to 7 are wild cards. The 1 seed gets a bye, and the divisional round re-seeds so the 1 seed plays the lowest remaining seed.</p>
     ${updatedNote()}
   </div>`;
-  window.scrollTo(0, 0);
+  afterRender();
 }
 
 // ---- archive of past editions (archive/*.json, written by pipeline/archive.py) ----
 const fmtEdition = iso => new Date(iso + "T12:00:00").toLocaleDateString("en-US", {weekday:"long", month:"long", day:"numeric", year:"numeric"});
 function renderArchive() {
   document.title = "Archive: Past Daily NFL Editions | League In 5";
-  app.innerHTML = `<div class="loading">Loading the archive…</div>`;
+  showLoading("Loading the archive…");
   optional("/archive/index.json").then(idx => {
     const list = idx?.editions || [];
     if (!list.length) return renderNotFound();
@@ -359,11 +375,11 @@ function renderArchive() {
         <span class="go">Read this edition →</span>
       </a>`).join("")}
     </div>`;
-    window.scrollTo(0, 0);
+    afterRender();
   });
 }
 function renderEdition(date) {
-  app.innerHTML = `<div class="loading">Loading ${esc(date)}…</div>`;
+  showLoading(`Loading ${esc(date)}…`);
   optional(`/archive/${date}.json`).then(ed => {
     if (!ed || !ed.divisions) return renderNotFound();
     const label = fmtEdition(ed.date) + (ed.week ? " · " + ed.week : "");
@@ -390,13 +406,13 @@ function renderEdition(date) {
           <div class="body"><span class="tag">${esc(s.cat)}</span><h2>${esc(s.text)}</h2>${s.summary ? `<p class="summary">${esc(s.summary)}</p>` : ""}${sourceLink(s.source)}</div></article>`).join("")}</div>
       </div>`).join("")}
     </div></section>`).join("")}`;
-    window.scrollTo(0, 0);
+    afterRender();
   });
 }
 
 // ---- one page per top story (/story/YYYY-MM-DD/biggest-story) ----
 function renderStory(date, sl) {
-  app.innerHTML = `<div class="loading">Loading the story…</div>`;
+  showLoading("Loading the story…");
   optional(`/archive/${date}.json`).then(ed => {
     const top = ed?.top || [];
     const i = top.findIndex(s => storySlug(s.label) === sl);
@@ -426,7 +442,7 @@ function renderStory(date, sl) {
       </div>
       <p><a class="see-all" href="/archive/${esc(date)}" data-link>Read all 160 stories from this edition →</a></p>
     </div>`;
-    window.scrollTo(0, 0);
+    afterRender();
   });
 }
 
@@ -468,7 +484,7 @@ function renderWelcome() {
       </div>
     </div>
   </section>`;
-  window.scrollTo(0, 0);
+  afterRender();
 }
 
 function route() {
@@ -529,9 +545,10 @@ document.addEventListener("click", e => {
     return;
   }
   history.pushState(null, "", url.pathname + url.hash);
+  NAVIGATED = true;
   route();
 });
-window.addEventListener("popstate", route);
+window.addEventListener("popstate", () => { NAVIGATED = true; route(); });
 document.getElementById("yr").textContent = new Date().getFullYear();
 
 // Standings and schedules are optional: if either file is missing the page still renders without them.
