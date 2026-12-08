@@ -58,7 +58,7 @@ page, edition pages and the daily email link to them.
 ## Breaking strip
 
 `data/breaking.json` drives the orange "Breaking" strip on the home page and matching team pages. It is written by
-`pipeline/fetch_breaking.py`, run every 15 minutes by `.github/workflows/breaking.yml` (no AI). It reads ESPN's NFL news
+`pipeline/fetch_breaking.py`, run every 15 minutes on game days only (Thu, Sun, Mon, plus Saturdays in Dec and Jan; schedule in the workflow, or run it by hand from the Actions tab) by `.github/workflows/breaking.yml` (no AI). It reads ESPN's NFL news
 feed, keeps only trade, injury-reserve, suspension, release, coaching-change and big-signing stories, and builds the
 line from a template (never ESPN's own wording) with a link to ESPN. Max 3 items, each expires after 24 hours.
 Kill switch: set `"enabled": false` in the file. The daily story run never edits it, and the prerender step ignores
