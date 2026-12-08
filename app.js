@@ -34,6 +34,7 @@ function showLoading(msg) {
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const slug = abbr => abbr.toLowerCase();
 const title = s => String(s).toLowerCase().replace(/\b\w/g, c => c.toUpperCase());
+const badge = (abbr, cls = "") => `<i class="badge${cls ? " " + cls : ""}" style="${colorVars(abbr)}" aria-hidden="true">${esc(abbr)}</i>`;
 const colorVars = abbr => { const [a,b] = COLORS[abbr] || ["#333","#111"]; return `--c1:${a};--c2:${b}`; };
 const safeUrl = u => /^https?:\/\//i.test(u || "") ? u : "";
 const sourceLink = src => {
@@ -102,7 +103,7 @@ function standingsTable(abbrs, {seeds=false, cut=0, highlight=""} = {}) {
   return `<div class="table-wrap"><table class="stand">
     <thead><tr>${seeds ? "<th class=\"n\">#</th>" : ""}<th class="l">Team</th><th>W-L-T</th><th>PCT</th><th class="hide-sm">PF</th><th class="hide-sm">PA</th><th class="hide-sm">Diff</th><th class="hide-sm">Strk</th></tr></thead>
     <tbody>${rows.map(([a, s], i) => `<tr class="${a === highlight ? "me" : ""}${cut && i === cut ? " cut" : ""}" style="${colorVars(a)}">
-      ${seeds ? `<td class="n">${i + 1}</td>` : ""}<td class="l"><a href="/team/${slug(a)}" data-link><i class="dot-c"></i>${esc(teamName(a))}</a></td>
+      ${seeds ? `<td class="n">${i + 1}</td>` : ""}<td class="l"><a href="/team/${slug(a)}" data-link>${badge(a)}${esc(teamName(a))}</a></td>
       <td>${recStr(s)}</td><td>${pctStr(s)}</td><td class="hide-sm">${s.pf}</td><td class="hide-sm">${s.pa}</td><td class="hide-sm">${s.pf - s.pa > 0 ? "+" : ""}${s.pf - s.pa}</td><td class="hide-sm">${esc(s.streak)}</td></tr>`).join("")}</tbody>
   </table></div>`;
 }
@@ -147,7 +148,7 @@ function currentWeek(games) {
 function gameCard(g) {
   const rec = a => STANDINGS?.teams?.[a] ? `<span class="g-rec">${recStr(STANDINGS.teams[a])}</span>` : "";
   const row = (a, score, win) => `<a class="g-team${win ? " win" : ""}" href="/team/${slug(a)}" data-link style="${colorVars(a)}">
-      <i class="dot-c"></i><span class="g-name">${esc(teamName(a))}</span>${rec(a)}<b class="g-score">${g.done ? score : ""}</b></a>`;
+      ${badge(a)}<span class="g-name">${esc(teamName(a))}</span>${rec(a)}<b class="g-score">${g.done ? score : ""}</b></a>`;
   const hw = g.done && g.hs > g.as, aw = g.done && g.as > g.hs;
   return `<article class="game${g.done ? " final" : ""}">
     ${row(g.away, g.as, aw)}${row(g.home, g.hs, hw)}
@@ -184,7 +185,7 @@ function renderWeek(n) {
       ${next ? `<a class="btn btn-sm" href="/week/${wk + 1}" data-link>Week ${wk + 1} →</a>` : "<span></span>"}
     </div>
     ${days.map(x => `<h2 class="day-h">${esc(x.d)}</h2><div class="games">${x.list.map(gameCard).join("")}</div>`).join("")}
-    ${bye.length ? `<h2 class="day-h">On bye</h2><div class="picker-row bye-row">${bye.map(a => `<a class="chip chip-dark" href="/team/${slug(a)}" data-link><i style="background:${(COLORS[a]||["#333"])[0]}">${esc(a)}</i>${esc(nick(a))}</a>`).join("")}</div>` : ""}
+    ${bye.length ? `<h2 class="day-h">On bye</h2><div class="picker-row bye-row">${bye.map(a => `<a class="chip chip-dark" href="/team/${slug(a)}" data-link>${badge(a)}${esc(nick(a))}</a>`).join("")}</div>` : ""}
     ${updatedNote()}${sampleNote()}
   </div>`;
   afterRender();
@@ -219,7 +220,7 @@ function renderHome() {
       <div class="picker">
         <div class="picker-label">Jump to your team</div>
         <div class="picker-row">
-          ${teams.map(t => `<a class="chip" href="/team/${slug(t.abbr)}" data-link><i style="background:${(COLORS[t.abbr]||["#333"])[0]}">${esc(t.abbr)}</i>${esc(title(t.name).split(" ").slice(-1)[0])}</a>`).join("")}
+          ${teams.map(t => `<a class="chip" href="/team/${slug(t.abbr)}" data-link>${badge(t.abbr)}${esc(title(t.name).split(" ").slice(-1)[0])}</a>`).join("")}
         </div>
       </div>
     </div>
@@ -279,7 +280,7 @@ function renderTeam(abbr) {
     <div class="wrap">
       <a class="back" href="/" data-link>← All 32 teams</a>
       <div class="crumb">${esc(t.division)} · ${esc(editionLabel())}</div>
-      <h1>${esc(title(t.name))}</h1>
+      <h1>${badge(t.abbr, "badge-xl")}${esc(title(t.name))}</h1>
       <div class="sub">${t.record ? `<span class="pill">${esc(t.record)}</span>` : ""}<span>Today's 5 stories</span>${setTeamBtn(t.abbr)}<a class="rss" href="/feeds/${slug(t.abbr)}.xml">RSS</a></div>
     </div>
   </section>
@@ -359,7 +360,7 @@ function renderHub(sl) {
     ${hubStrip()}
     ${DATA.divisions.map(d => `<section data-conf="${confOf(d)}"><h2 class="day-h">${esc(d.name)}</h2><div class="hub-grid">
       ${d.teams.map(t => { const s = t.stories.find(x => x.cat === hub.cat); if (!s) return "";
-        return `<article class="hub-card" style="${colorVars(t.abbr)}"><a class="hub-team" href="/team/${slug(t.abbr)}" data-link><i class="dot-c"></i>${esc(title(t.name))}${t.record ? `<span class="pill">${esc(t.record)}</span>` : ""}</a>
+        return `<article class="hub-card" style="${colorVars(t.abbr)}"><a class="hub-team" href="/team/${slug(t.abbr)}" data-link>${badge(t.abbr)}${esc(title(t.name))}${t.record ? `<span class="pill">${esc(t.record)}</span>` : ""}</a>
           <h3>${esc(s.text)}</h3>${s.summary ? `<p>${esc(s.summary)}</p>` : ""}${sourceLink(s.source)}</article>`; }).join("")}
     </div></section>`).join("")}
   </div>`;
@@ -375,7 +376,7 @@ function confSeeds(conf) {
 }
 function bracketSlot(abbr, seed) {
   if (!abbr) return `<div class="b-slot tbd"><span class="b-seed">${seed || ""}</span><span class="b-name">${seed ? "Seed " + seed : "TBD"}</span></div>`;
-  return `<a class="b-slot" href="/team/${slug(abbr)}" data-link style="${colorVars(abbr)}"><span class="b-seed">${seed || ""}</span><i class="dot-c"></i><span class="b-name">${esc(nick(abbr))}</span><span class="b-rec">${esc(recStr(STANDINGS.teams[abbr]))}</span></a>`;
+  return `<a class="b-slot" href="/team/${slug(abbr)}" data-link style="${colorVars(abbr)}"><span class="b-seed">${seed || ""}</span>${badge(abbr)}<span class="b-name">${esc(nick(abbr))}</span><span class="b-rec">${esc(recStr(STANDINGS.teams[abbr]))}</span></a>`;
 }
 const bracketMatch = (a, sa, b, sb, label) => `<div class="b-match">${label ? `<span class="b-label">${esc(label)}</span>` : ""}${bracketSlot(a, sa)}${bracketSlot(b, sb)}</div>`;
 function confBracket(conf, name) {
@@ -464,7 +465,7 @@ function renderEdition(date) {
     ${ed.divisions.map(d => `<section class="block"><div class="wrap">
       <div class="sec-head"><div><p class="eyebrow">${esc(d.conf)}</p><h2>${esc(d.name)}</h2></div></div>
       ${d.teams.map(t => `<div class="arch-team" id="${slug(t.abbr)}" style="${colorVars(t.abbr)}">
-        <h3><i class="dot-c"></i><a href="/team/${slug(t.abbr)}" data-link>${esc(title(t.name))}</a>${t.record ? `<span class="pill">${esc(t.record)}</span>` : ""}</h3>
+        <h3>${badge(t.abbr)}<a href="/team/${slug(t.abbr)}" data-link>${esc(title(t.name))}</a>${t.record ? `<span class="pill">${esc(t.record)}</span>` : ""}</h3>
         <div class="stories">${t.stories.map((s, i) => `<article class="story"><div class="num">${i + 1}</div>
           <div class="body"><span class="tag">${esc(s.cat)}</span><h2>${esc(s.text)}</h2>${s.summary ? `<p class="summary">${esc(s.summary)}</p>` : ""}${sourceLink(s.source)}</div></article>`).join("")}</div>
       </div>`).join("")}
@@ -496,7 +497,7 @@ function renderStory(date, sl) {
     <div class="wrap story-page">
       <p class="story-dek">${esc(s.dek || "")}</p>
       ${url ? `<p><a class="btn" href="${esc(url)}" target="_blank" rel="noopener nofollow">Read the full story at ${esc(s.source.name)} ↗</a></p>` : ""}
-      ${mentioned.length ? `<h2 class="day-h">In this story</h2><div class="picker-row bye-row">${mentioned.map(t => `<a class="chip chip-dark" href="/team/${slug(t.abbr)}" data-link><i style="background:${(COLORS[t.abbr] || ["#333"])[0]}">${esc(t.abbr)}</i>${esc(title(t.name).split(" ").slice(-1)[0])}</a>`).join("")}</div>` : ""}
+      ${mentioned.length ? `<h2 class="day-h">In this story</h2><div class="picker-row bye-row">${mentioned.map(t => `<a class="chip chip-dark" href="/team/${slug(t.abbr)}" data-link>${badge(t.abbr)}${esc(title(t.name).split(" ").slice(-1)[0])}</a>`).join("")}</div>` : ""}
       <h2 class="day-h">More top stories from this edition</h2>
       <div class="arch-list story-more">${top.filter((_, k) => k !== i).map(t => `<a class="arch-item" href="${storyUrl(date, t.label)}" data-link><div class="arch-date"><span class="tag">${esc(t.label)}</span></div><b>${esc(t.headline)}</b></a>`).join("")}</div>
       <div class="week-nav">
