@@ -1,51 +1,51 @@
 {
- "date": "2026-12-08",
+ "date": "2026-12-09",
  "week": "Week 14",
- "intro": "Seattle ran Dallas out of Lumen Field on Monday night to close Week 13, and Detroit left Atlanta worried about Penei Sewell and Jahmyr Gibbs. Brock Purdy returned with four touchdowns for the 11-1 49ers, and Vikings at Patriots opens Week 14 on Thursday night. 160 stories across all 32 teams.",
+ "intro": "The 49ers are one win from the NFC West title, the Vikings lose their sack leader, and the Cardinals finally win at home. The Seahawks and Rams sit at 7-5 in the wild-card chase as Week 14 opens Thursday night in Foxborough. 160 stories across all 32 teams.",
  "top": [
   {
    "label": "Biggest Story",
-   "headline": "Seahawks run past Cowboys 36-10 on Monday night",
-   "dek": "Seattle ran for 208 yards on 41 carries, its first 200-yard rushing game in four years, and scored four rushing touchdowns in the first half. The win moved the Seahawks to 7-5, though they still sit outside the NFC playoff picture on tiebreakers.",
+   "headline": "49ers can clinch the NFC West against the Rams",
+   "dek": "San Francisco has won five straight and sits at 11-1. A win Sunday at Levi's Stadium locks up the division title. The Rams arrive at 7-5 after a 17-10 loss to Kansas City.",
    "source": {
-    "name": "FOX 13 Seattle",
-    "url": "https://www.fox13seattle.com/sports/seahawks-dominate-cowboys-36-10-win"
+    "name": "Yahoo Sports",
+    "url": "https://sports.yahoo.com/nfl/breaking-news/article/nfl-week-14-playoff-scenarios-49ers-can-win-nfc-west-with-win-over-rams-bills-can-clinch-with-win-and-help-220934602.html"
    }
   },
   {
    "label": "Injury Watch",
-   "headline": "Lions lose Penei Sewell to a knee injury in Atlanta",
-   "dek": "Sewell left in the first quarter with a right knee injury and did not return, and Jahmyr Gibbs rolled an ankle late. Detroit has not given an update on either player, so their status for Sunday against Tennessee is open.",
+   "headline": "Vikings lose Van Ginkel for the season",
+   "dek": "The Vikings' sack leader needs shoulder surgery after he got hurt in Sunday's win over Carolina. Kevin O'Connell called it unfortunate news. Kyle Van Noy is expected to take his role.",
    "source": {
-    "name": "WXYZ Detroit",
-    "url": "https://www.wxyz.com/sports/jahmyr-gibbs-penei-sewell-carted-off-the-field-in-lions-vs-falcons-game"
+    "name": "Yahoo Sports",
+    "url": "https://sports.yahoo.com/nfl/articles/vikings-kevin-o-connell-drops-183946069.html"
    }
   },
   {
    "label": "Player Spotlight",
-   "headline": "Brock Purdy returns and throws four touchdowns",
-   "dek": "Purdy went 25 of 34 for 308 yards with no interceptions in the 49ers' 33-23 win over the Giants. Keenan Allen caught seven passes for 99 yards and scored his first touchdown as a 49er.",
+   "headline": "Jordan Love throws for 344 yards and 3 touchdowns",
+   "dek": "Love went 19 of 31 with one interception in Green Bay's 33-20 win at New Orleans. Matthew Golden caught six passes for 136 yards and a score. Golden and Watson both passed 1,000 yards for the season.",
    "source": {
-    "name": "49ers.com",
-    "url": "https://www.49ers.com/news/brock-purdy-s-4-touchdown-return-powers-49ers-past-giants-takeaways-from-sfvsnyg"
+    "name": "Packers.com",
+    "url": "https://www.packers.com/news/packers-saints-in-game-updates-week-13-2026"
    }
   },
   {
    "label": "Stat of the Day",
-   "headline": "18: times the Browns hit Joe Burrow",
-   "dek": "Cleveland also sacked Burrow five times in its 27-10 win over Cincinnati, with Jared Verse getting 1.5 of them. Pass protection is the first fix before Kansas City visits on Sunday.",
+   "headline": "12: home losses in a row for Arizona, now over",
+   "dek": "The Cardinals had not won at home since Week 2 of last season. Kedon Slovis rallied them past the Eagles 39-38 in his first career start. Arizona is 4-9.",
    "source": {
     "name": "ESPN",
-    "url": "https://www.espn.com/nfl/story/_/id/50703785/week-13-sunday-games-takeaways-questions-2026"
+    "url": "https://www.espn.com/nfl/story/_/id/50710491/cardinals-pull-comeback-vs-eagles-qb-kedon-slovis-first-career-start"
    }
   },
   {
    "label": "What's Next",
-   "headline": "Vikings visit the Patriots on Thursday night",
-   "dek": "Minnesota is 9-3 and plays at New England on Dec. 10 at 8:15 p.m. ET on Amazon Prime Video. It is a short week, so Drake Maye's fibula injury and the Vikings' injury list both matter.",
+   "headline": "Bills visit the Packers on Sunday night",
+   "dek": "Buffalo plays at Lambeau Field on Sunday, Dec. 13, at 8:20 p.m. ET on NBC. The Bills come off a 26-24 loss to New England and 10 turnovers in six games from Josh Allen. Green Bay is 7-5.",
    "source": {
     "name": "CBS Sports",
-    "url": "https://www.cbssports.com/nfl/schedule/2026/regular/14/"
+    "url": "https://www.cbssports.com/nfl/news/josh-allen-turnover-woes-patriots-is-bills-qb-slumping-or-more-worrisome/"
    }
   }
  ],
@@ -58,51 +58,51 @@
      "abbr": "BUF",
      "name": "Buffalo Bills",
      "record": "10-2",
-     "headline": "Bills try to bounce back at Lambeau",
+     "headline": "Bills try to reset after loss to Patriots",
      "stories": [
       {
        "cat": "Biggest Story",
-       "text": "Patriots stun Bills 26-24 and sweep the season series",
-       "summary": "Buffalo trailed 20-10 at halftime, its first halftime deficit of the 2026 regular season, and could not finish the comeback. Josh Allen led the Bills to a 24-23 lead with 11:27 left. Tommy DeVito answered with a 16-yard fourth-down scramble that set up the winning field goal. The loss leaves Buffalo at 10-2.",
+       "text": "Bills stall at the goal line in 26-24 loss to Patriots",
+       "summary": "Buffalo lost for the second time this season, both to New England, and saw a seven-game winning streak end. Coach Joe Brady called for a fourth-and-goal try from the 1 with under two minutes left, and the Patriots stopped Josh Allen short. Brady said he would make the same call again.",
        "source": {
-        "name": "Yahoo Sports",
-        "url": "https://sports.yahoo.com/nfl/articles/england-patriots-shock-buffalo-bills-003907808.html"
+        "name": "Boston Globe",
+        "url": "https://www.bostonglobe.com/2026/12/06/sports/patriots-bills-series-sweep/"
        }
       },
       {
        "cat": "Injury Report",
-       "text": "Keon Coleman returns after a coach's decision, not an injury",
-       "summary": "Coleman sat out Week 13 by the coaches' choice, and he is expected back for Sunday night in Green Bay. The preview of the game lists no Bills injuries. Check Wednesday's practice report for the first official designations.",
+       "text": "Rousseau and Sanders carry questionable tags",
+       "summary": "Edge Greg Rousseau hurt his knee in Sunday's loss and faces more testing. Defensive tackle T.J. Sanders is also listed as questionable. Linebacker Terrel Bernard dealt with a hip issue before the game, and receiver Joshua Palmer remains on injured reserve with a hamstring injury.",
        "source": {
-        "name": "Fan Recap",
-        "url": "https://fanrecap.com/buffalo-bills/bills-face-a-risky-primetime-test-as-doubts-around-allen-grow--w1bSI"
+        "name": "ESPN",
+        "url": "https://www.espn.com/nfl/team/injuries/_/name/buf"
        }
       },
       {
        "cat": "Player Spotlight",
-       "text": "Josh Allen ran for 70 yards, but the passing game stalled",
-       "summary": "Allen led Buffalo with 8 carries for 70 yards against New England. The Patriots did not sack him, though Pro Football Focus counted 8 pressures. He threw an interception to Marcus Jones in the first half.",
+       "text": "Allen runs for 70 yards but turnovers keep coming",
+       "summary": "Josh Allen threw two touchdowns and ran eight times for 70 yards, the second-best rushing day of his season. He also threw an interception to Marcus Jones. He was 8 of 16 at the half as Buffalo trailed 20-10.",
        "source": {
-        "name": "SI Patriots On SI",
-        "url": "https://www.si.com/nfl/patriots/onsi/the-good-bad-and-ugly-from-patriots-week-13-win-over-bills"
+        "name": "Spectrum News",
+        "url": "https://spectrumlocalnews.com/nys/rochester/bills/2026/12/07/josh-allen-s-struggles-continue-as-bills--winning-streak-is-halted-by-patriots"
        }
       },
       {
        "cat": "Stat of the Day",
-       "text": "6: straight games with an Allen interception",
-       "summary": "Allen has thrown at least one interception in six consecutive games. Over his last five, he has seven picks and five touchdowns. Buffalo still ranks first in the league in EPA per rush.",
+       "text": "10: Allen turnovers in his last six games",
+       "summary": "Allen has turned the ball over 10 times across the last six games, and CBS Sports puts his season total at 13. The Bills still hold the top AFC seed, one game ahead of Denver. Cleaner play is the clearest path to keeping it.",
        "source": {
-        "name": "SI",
-        "url": "https://www.si.com/betting/bills-vs-packers-opening-odds-for-sunday-night-football-in-week-14-green-bay-undervalued-at-home-2026"
+        "name": "CBS Sports",
+        "url": "https://www.cbssports.com/nfl/news/josh-allen-turnover-woes-patriots-is-bills-qb-slumping-or-more-worrisome/"
        }
       },
       {
        "cat": "What's Next",
-       "text": "At Green Bay, Sunday 8:20 PM ET on NBC",
-       "summary": "The Bills visit Lambeau Field as a 10-2 team. The Packers are 7-5 and own the No. 2 interception defense in the league with 16. Watch whether Allen can protect the ball against that secondary.",
+       "text": "At Green Bay on Sunday night",
+       "summary": "Buffalo visits the Packers on Sunday, Dec. 13, at 8:20 p.m. ET on NBC, per the league schedule data. Watch how Allen handles pressure after a rough turnover stretch. The Bills also need to show they can finish drives inside the 5.",
        "source": {
         "name": "CBS Sports",
-        "url": "https://www.cbssports.com/nfl/schedule/2026/regular/14/"
+        "url": "https://www.cbssports.com/nfl/news/josh-allen-turnover-woes-patriots-is-bills-qb-slumping-or-more-worrisome/"
        }
       }
      ]
@@ -111,51 +111,51 @@
      "abbr": "MIA",
      "name": "Miami Dolphins",
      "record": "1-11",
-     "headline": "Willis is back in the practice window",
+     "headline": "Dolphins lose sixth straight, 41-10",
      "stories": [
       {
        "cat": "Biggest Story",
-       "text": "Dolphins activate Malik Willis after four straight losses",
-       "summary": "Miami opened a 21-day practice window for Willis on Monday. Kyle McCord started all four games Willis missed, and Miami lost every one. Willis would likely start Sunday against the Bears if his practices go well.",
+       "text": "Broncos roll Dolphins 41-10 for sixth straight Miami loss",
+       "summary": "Denver controlled the game in Denver on Dec. 6 and dropped Miami to 1-11. The Dolphins sat at 10 points, and Broncos pass rushers sacked Kyle McCord four times. Miami's offense produced 177 net yards, a season low.",
        "source": {
-        "name": "Yahoo Sports",
-        "url": "https://sports.yahoo.com/nfl/articles/dolphins-activate-willis-mccord-slump-223500948.html"
+        "name": "WPTV",
+        "url": "https://www.wptv.com/sports/football/dolphins/miami-dolphins-suffer-sixth-straight-loss-as-denver-broncos-dominate-in-41-10-rout"
        }
       },
       {
        "cat": "Injury Report",
-       "text": "Willis clears groin injury without surgery",
-       "summary": "The quarterback missed four games with a core and groin problem. NFL Network's Ian Rapoport reported he did not need surgery. Coach Jeff Hafley liked his progress over several weeks and must name a Week 14 starter.",
+       "text": "Washington done for year with torn ACL",
+       "summary": "Receiver Malik Washington tore his ACL against the Jets and went on injured reserve. Quarterback Malik Willis is also on IR, and coach Jeff Hafley would not promise his return. Lineman Austin Jackson left a game with a knee that had been drained the week before and faces more evaluation.",
        "source": {
-        "name": "Yahoo Sports (ClutchPoints)",
-        "url": "https://sports.yahoo.com/nfl/articles/dolphins-malik-willis-injury-suggests-205633342.html"
+        "name": "Dolphins Talk",
+        "url": "https://dolphinstalk.com/2026/12/jeff-hafley-dolphins-injuries-offensive-struggles/"
        }
       },
       {
        "cat": "Player Spotlight",
-       "text": "Willis has history with Chicago's defense",
-       "summary": "In two games against the Bears, Willis went 19 of 24 for 257 yards and a touchdown, a 125.2 passer rating. He has been out since Nov. 8 with a groin injury and is slated to practice this week. Coach Jeff Hafley has hoped Willis can replace McCord.",
+       "text": "Caleb Douglas has 8 catches on 27 targets",
+       "summary": "The rookie receiver has struggled to turn targets into catches over the last three games. Hafley pointed to penalties that create long down and distance as part of the problem. Miami ranks last in the league in scoring.",
        "source": {
-        "name": "Chicago Bears On SI via Yahoo Sports",
-        "url": "https://sports.yahoo.com/nfl/articles/something-concern-bears-even-miami-220003492.html"
+        "name": "Dolphins Talk",
+        "url": "https://dolphinstalk.com/2026/12/jeff-hafley-dolphins-injuries-offensive-struggles/"
        }
       },
       {
        "cat": "Stat of the Day",
-       "text": "691: passing yards for McCord in the starts without Willis",
-       "summary": "McCord completed 71 of 130 passes with two touchdowns and three interceptions. He finished at a 54.6% completion rate. Miami went 0-4 in those starts, including a 41-10 loss to Denver in Week 13.",
+       "text": "177: net yards, a Miami season low",
+       "summary": "Denver held the Dolphins to 177 net yards on Sunday, the lowest total of their season. The week before, Miami went 1 for 13 on third down in a loss to the Jets. The offense has scored one touchdown in a long stretch of possessions.",
        "source": {
-        "name": "Yahoo Sports",
-        "url": "https://sports.yahoo.com/nfl/articles/dolphins-activate-willis-mccord-slump-223500948.html"
+        "name": "Denver Broncos",
+        "url": "https://www.denverbroncos.com/news/cover-4-in-emotional-win-broncos-post-season-best-marks-in-41-10-victory-over-miami-dolphins"
        }
       },
       {
        "cat": "What's Next",
-       "text": "Bears at Miami, Sunday 1:00 PM ET",
-       "summary": "Chicago visits Hard Rock Stadium. CBS Sports lists the game on Paramount+ with no broadcast network filled in. The Bears were 9-2 entering Week 13 per ESPN. Watch who starts at quarterback.",
+       "text": "Bears visit Miami on Sunday",
+       "summary": "Chicago comes to Hard Rock Stadium on Sunday, Dec. 13, at 1 p.m. ET on CBS. Watch whether Miami can protect McCord after four sacks in Denver. The Bears are 10-2, so the Dolphins need a clean game to stay close.",
        "source": {
-        "name": "CBS Sports",
-        "url": "https://www.cbssports.com/nfl/schedule/2026/regular/14/"
+        "name": "Chicago Sun-Times",
+        "url": "https://chicago.suntimes.com/nfl/2026/12/06/bears-next-opponent-dolphins-fall-to-broncos-41-10"
        }
       }
      ]
@@ -164,51 +164,51 @@
      "abbr": "NE",
      "name": "New England Patriots",
      "record": "7-5",
-     "headline": "DeVito keeps the Patriots rolling",
+     "headline": "Patriots sweep Bills, face Vikings Thursday",
      "stories": [
       {
        "cat": "Biggest Story",
-       "text": "Patriots beat Bills 26-24 for first sweep since 2019",
-       "summary": "New England moved to 7-5 and holds an AFC wild card spot. Coach Mike Vrabel said the team is 2-0 since its bye and tried to reset the season. DeVito made his second start in place of the injured Drake Maye.",
+       "text": "Goal-line stand lifts Patriots past Bills 26-24",
+       "summary": "New England stopped Josh Allen inches short on fourth and goal with 1:56 left and swept Buffalo for the first time since 2019. Rhamondre Stevenson then ran 52 yards to close it out. The Patriots hold the seventh AFC seed.",
        "source": {
-        "name": "Patriots.com",
-        "url": "https://www.patriots.com/news/game-observations-8-takeaways-from-the-patriots-upset-win-over-the-bills-in-week-13"
+        "name": "Boston Globe",
+        "url": "https://www.bostonglobe.com/2026/12/06/sports/patriots-bills-series-sweep/"
        }
       },
       {
        "cat": "Injury Report",
-       "text": "Maye misses practice with a fibula injury",
-       "summary": "Drake Maye did not practice Monday. Every other Patriot on the report, including Christian Barmore, Carlton Davis III and Rhamondre Stevenson, practiced in some form. The Monday report is an estimate from a walk-through. Another preview lists Maye, Barmore and Davis as out, so the sources disagree.",
+       "text": "Maye still not practicing with fractured fibula",
+       "summary": "Quarterback Drake Maye did not practice Tuesday. He fractured his right fibula in Munich on Nov. 15. Tommy DeVito is expected to start again Thursday. Tackle Morgan Moses, defensive tackle Christian Barmore and cornerback Carlton Davis III were limited.",
        "source": {
-        "name": "Yahoo Sports",
-        "url": "https://sports.yahoo.com/nfl/articles/vikings-injury-report-monday-brings-234601389.html"
+        "name": "Patriots.com",
+        "url": "https://www.patriots.com/news/week-14-injury-report-patriots-vs-vikings"
        }
       },
       {
        "cat": "Player Spotlight",
-       "text": "Tommy DeVito delivers again",
-       "summary": "DeVito went 19 of 25 for 265 yards and two touchdowns, with 31 rushing yards. His first nine passes covered 187 yards and two scores. He also scrambled 16 yards on a fourth and 3 late in the fourth quarter.",
+       "text": "DeVito hits 19 of 25 for 265 yards vs Bills",
+       "summary": "Tommy DeVito threw two touchdowns with no turnovers and posted a 136.2 passer rating. He hit his first 10 passes for 195 yards before the offense slowed in the second half. He also took six sacks.",
        "source": {
-        "name": "SI Patriots On SI",
-        "url": "https://www.si.com/nfl/patriots/onsi/the-good-bad-and-ugly-from-patriots-week-13-win-over-bills"
+        "name": "Boston Globe",
+        "url": "https://www.bostonglobe.com/2026/12/06/sports/patriots-bills-series-sweep/"
        }
       },
       {
        "cat": "Stat of the Day",
-       "text": "14: points from kicker Andy Borregales",
-       "summary": "Borregales hit all four field goals, including a 54-yarder, and two extra points. That accounted for 14 of New England's 26 points. The Patriots also converted all four key fourth-down plays, two on offense and two on defense.",
+       "text": "44: sacks by the Vikings, tops in the NFL",
+       "summary": "Minnesota leads the league with 44 sacks, and DeVito went down six times against Buffalo. Protection will decide Thursday's game. Brian Flores, a former Patriots assistant, runs the Vikings defense.",
        "source": {
-        "name": "SI Patriots On SI",
-        "url": "https://www.si.com/nfl/patriots/onsi/the-good-bad-and-ugly-from-patriots-week-13-win-over-bills"
+        "name": "NBC Sports Boston",
+        "url": "https://www.nbcsportsboston.com/nfl/new-england-patriots/how-to-watch-vikings-patriots-week-14-thursday-night-football-time-channel-stream/818068/"
        }
       },
       {
        "cat": "What's Next",
-       "text": "Vikings at Patriots, Thursday 8:15 PM ET on Amazon",
-       "summary": "Minnesota arrives at 9-3 on a short week. Gillette Stadium hosts the Thursday night game. Watch the Patriots' pass protection and whether Maye's absence continues.",
+       "text": "Vikings at Gillette on Thursday night",
+       "summary": "New England hosts Minnesota on Thursday, Dec. 10, at 8:15 p.m. ET on Prime Video. Kirk Cousins starts for the 9-3 Vikings, and Justin Jefferson had 219 yards in his last game. Watch the New England line against that pass rush.",
        "source": {
-        "name": "CBS Sports",
-        "url": "https://www.cbssports.com/nfl/schedule/2026/regular/14/"
+        "name": "NBC Sports Boston",
+        "url": "https://www.nbcsportsboston.com/nfl/new-england-patriots/how-to-watch-vikings-patriots-week-14-thursday-night-football-time-channel-stream/818068/"
        }
       }
      ]
@@ -217,51 +217,51 @@
      "abbr": "NYJ",
      "name": "New York Jets",
      "record": "4-8",
-     "headline": "Jets return from a late bye",
+     "headline": "Rested Jets host Broncos on two-game streak",
      "stories": [
       {
        "cat": "Biggest Story",
-       "text": "Jets come off the latest bye in franchise history",
-       "summary": "Coach Aaron Glenn said he has never had a bye this late in his career. He plans to review all three phases of the team. The Jets are 4-8, and Glenn went 1-0 after last year's bye.",
+       "text": "Jets come off bye with two straight wins",
+       "summary": "New York beat the Chargers and Dolphins before its Week 13 bye and sits at 4-8. It is the first back-to-back winning stretch of the year. The Jets host Denver next at MetLife Stadium.",
        "source": {
-        "name": "Heavy",
-        "url": "https://heavy.com/sports/nfl/new-york-jets/aaron-glenn-2026-bye-week-expectations/"
+        "name": "Jets.com",
+        "url": "https://www.newyorkjets.com/news/five-questions-facing-the-jets-over-the-final-weeks-12-04-2026"
        }
       },
       {
        "cat": "Injury Report",
-       "text": "Omar Cooper Jr. out with an ankle injury, Bailey questionable",
-       "summary": "A betting-site preview lists receiver Cooper out with an ankle injury and edge rusher David Bailey questionable with a knee injury. Defensive tackle David Onyemata is on season-ending injured reserve. Confirm with the team's Wednesday report, since this source is thin.",
+       "text": "Ossai and Sweat back, Onyemata could return",
+       "summary": "Edge Joseph Ossai and tackle T'Vondre Sweat are back on the field. Sweat played 22 snaps in his return from a knee injury. Tackle David Onyemata could also come back.",
        "source": {
-        "name": "YouWager",
-        "url": "https://blog.youwager.lv/2026/12/07/denver-broncos-vs-new-york-jets-prediction-week-15-odds-pick/"
+        "name": "Jets.com",
+        "url": "https://www.newyorkjets.com/news/five-questions-facing-the-jets-over-the-final-weeks-12-04-2026"
        }
       },
       {
        "cat": "Player Spotlight",
-       "text": "David Bailey sets the franchise rookie sack record",
-       "summary": "Bailey has 11.5 sacks, a franchise rookie record. Geno Smith is having one of his best statistical seasons. The Jets are 4-8 and carry a two-game win streak into Sunday.",
+       "text": "Rookie David Bailey piles up 6 sacks in November",
+       "summary": "The edge rusher earned NFL Defensive Rookie of the Month honors. The Jets had 11 sacks across their last two games. Bailey now faces a Denver offense that ranks 30th.",
        "source": {
-        "name": "Yahoo Sports",
-        "url": "https://sports.yahoo.com/nfl/articles/jets-hit-bye-week-2-204410056.html"
+        "name": "Jets.com",
+        "url": "https://www.newyorkjets.com/news/five-questions-facing-the-jets-over-the-final-weeks-12-04-2026"
        }
       },
       {
        "cat": "Stat of the Day",
-       "text": "1%: the Jets' playoff odds",
-       "summary": "The Athletic's simulator dropped the Jets from 3% to 1% before Week 13. They sit 11th in the AFC at 4-8. The team holds three picks inside the top 13.",
+       "text": "103.6: Geno Smith's passer rating through 12 games",
+       "summary": "Smith has completed 67.8 percent of his passes for 2,645 yards, 16 touchdowns and three interceptions. His rating is the best by a Jets starter who played the first 12 games of a season. He threw for 243 yards in the win at Miami.",
        "source": {
-        "name": "Yahoo Sports",
-        "url": "https://sports.yahoo.com/nfl/articles/york-jets-news-post-week-120000108.html"
+        "name": "Jets.com",
+        "url": "https://www.newyorkjets.com/news/five-questions-facing-the-jets-over-the-final-weeks-12-04-2026"
        }
       },
       {
        "cat": "What's Next",
-       "text": "Broncos at Jets, Sunday 1:00 PM ET",
-       "summary": "Denver visits MetLife Stadium. CBS Sports lists the game on Paramount+ with no broadcast network filled in. Denver beat Miami 41-10 in Week 13.",
+       "text": "Broncos at MetLife on Sunday",
+       "summary": "Denver visits on Sunday, Dec. 13, at 1 p.m. ET on CBS. The Broncos rank 32nd in third-down offense, so watch the Jets pass rush. Denver beat New York 13-11 in London last year.",
        "source": {
-        "name": "CBS Sports",
-        "url": "https://www.cbssports.com/nfl/schedule/2026/regular/14/"
+        "name": "Jets.com",
+        "url": "https://www.newyorkjets.com/news/five-questions-facing-the-jets-over-the-final-weeks-12-04-2026"
        }
       }
      ]
@@ -276,51 +276,51 @@
      "abbr": "BAL",
      "name": "Baltimore Ravens",
      "record": "4-8",
-     "headline": "Ravens come off bye with a rebuilt QB room",
+     "headline": "Seven straight losses before Tampa Bay",
      "stories": [
       {
        "cat": "Biggest Story",
-       "text": "Ravens try to stop the slide against Tampa Bay",
-       "summary": "Baltimore started 4-1 and then lost seven straight. The Ravens come off their bye at 4-8, and Jacoby Brissett has started the last three games. Tampa Bay is also 4-8, so Sunday matters for pride more than the standings.",
+       "text": "Ravens carry a seven-game skid out of the bye",
+       "summary": "Baltimore dropped its last game 26-23 in overtime at Houston after Texans kicker Fairbairn hit a 57-yard winner. The Ravens led by 10 and let it slip. They sit at 4-8 and host Tampa Bay on Sunday.",
        "source": {
-        "name": "Buccaneers.com",
-        "url": "https://www.buccaneers.com/news/next-game-tampa-bay-buccaneers-vs-baltimore-ravens-nfl-season-week-14-2026"
+        "name": "Fox Baltimore",
+        "url": "https://foxbaltimore.com/sports/sports-unlimited/houston-texans-baltimore-ravens-overtime-nfl"
        }
       },
       {
        "cat": "Injury Report",
-       "text": "Lamar Jackson and Tyler Huntley both sit on injured reserve",
-       "summary": "Jackson went on injured reserve with a right thumb injury, and Huntley followed with a toe injury that was reported as season ending. The team had said Jackson could miss the rest of the year and had not yet decided on surgery. Brissett now runs the offense.",
+       "text": "Loop's IR decision waits until after the bye",
+       "summary": "Fantasy Footballers reports the Ravens will decide on kicker Tyler Loop's injured-reserve status after the bye week. Check Friday's practice report for the full Tampa Bay designations.",
        "source": {
-        "name": "Ravens.com",
-        "url": "https://www.baltimoreravens.com/news/lamar-jackson-tyler-huntley-injured-reserve-austin-reed-adisa-isaac-jake-moody"
+        "name": "Fantasy Footballers",
+        "url": "https://www.thefantasyfootballers.com/news/650727/tyler-loop-ir-decision-to-come-after-bye-week/"
        }
       },
       {
        "cat": "Player Spotlight",
-       "text": "Derrick Henry keeps the Ravens' offense moving",
-       "summary": "Henry has 869 rushing yards and 12 total touchdowns. Zay Flowers adds 62 catches for 895 yards. Baltimore has leaned on both while the quarterback spot changed hands.",
+       "text": "Minter answers for a close loss that got away",
+       "summary": "Coach Jesse Minter spoke after the overtime loss in Houston about how frustrating a close game slipping away felt. The Ravens have lost seven in a row and the questions about him are growing.",
        "source": {
-        "name": "Buccaneers.com",
-        "url": "https://www.buccaneers.com/news/next-game-tampa-bay-buccaneers-vs-baltimore-ravens-nfl-season-week-14-2026"
+        "name": "Baltimore Ravens",
+        "url": "https://www.baltimoreravens.com/news/ravens-texans-frustrated-close-loss-jesse-minter-2026"
        }
       },
       {
        "cat": "Stat of the Day",
-       "text": "10.0: Mike Green leads the Ravens in sacks",
-       "summary": "Green has 10.0 sacks, tops on the team. Roquan Smith has 100 tackles and 2.5 sacks. The defense gets a home date with a Tampa Bay offense coming off a 20-12 win over the Chargers.",
+       "text": "7: straight losses for Baltimore",
+       "summary": "The Ravens are 4-8 and have lost seven in a row, per the league standings feed. They have scored 265 points and allowed 320.",
        "source": {
-        "name": "Buccaneers.com",
-        "url": "https://www.buccaneers.com/news/next-game-tampa-bay-buccaneers-vs-baltimore-ravens-nfl-season-week-14-2026"
+        "name": "Fox Baltimore",
+        "url": "https://foxbaltimore.com/sports/sports-unlimited/houston-texans-baltimore-ravens-overtime-nfl"
        }
       },
       {
        "cat": "What's Next",
-       "text": "Buccaneers at Ravens, Sunday, 1 p.m. ET",
-       "summary": "Tampa Bay visits M&T Bank Stadium on Sunday, Dec. 13. Both teams are 4-8. The Buccaneers lost all three of their road games to AFC North teams, so watch how Baltimore's front handles Baker Mayfield.",
+       "text": "Buccaneers visit Baltimore on Sunday",
+       "summary": "The Ravens host Tampa Bay on Sunday at 1 p.m. ET on Fox. Baltimore needs a win to stop the slide before facing Pittsburgh in Week 15.",
        "source": {
-        "name": "Buccaneers.com",
-        "url": "https://www.buccaneers.com/news/next-game-tampa-bay-buccaneers-vs-baltimore-ravens-nfl-season-week-14-2026"
+        "name": "Baltimore Chronicle",
+        "url": "https://baltimorechronicle.com/sport/ravens-vs-buccaneers-december-13-five-key-matchups-that-could-decide-the-game/"
        }
       }
      ]
@@ -329,51 +329,51 @@
      "abbr": "CIN",
      "name": "Cincinnati Bengals",
      "record": "8-4",
-     "headline": "Bengals fall to 8-4 after a 27-10 loss in Cleveland",
+     "headline": "Taylor: no fear after Cleveland loss",
      "stories": [
       {
        "cat": "Biggest Story",
-       "text": "Bengals lose first place after a 27-10 loss in Cleveland",
-       "summary": "Cincinnati scored its fewest points of the season and dropped from the division lead into a tie with Pittsburgh at 8-4. The run game managed 61 yards on 17 carries. The Chiefs come to Cincinnati next.",
+       "text": "Taylor sees no slip after loss to Cleveland",
+       "summary": "Zac Taylor said the Bengals do not fear they are losing their grip after a 27-10 loss at Cleveland. Cincinnati is 8-4 and holds a wild-card spot. Kansas City visits Sunday.",
        "source": {
-        "name": "ESPN",
-        "url": "https://www.espn.com/nfl/story/_/id/50703785/week-13-sunday-games-takeaways-questions-2026"
+        "name": "NBC Sports ProFootballTalk",
+        "url": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/zac-taylor-theres-no-fear-were-losing-our-grip-on-things"
        }
       },
       {
        "cat": "Injury Report",
-       "text": "Joe Burrow played through an ankle injury and took a beating",
-       "summary": "Burrow was listed questionable last week with an ankle injury from the Saints game, and coach Zac Taylor said he looked good to play. He was sacked five times against Cleveland. Tee Higgins missed the game with a hamstring injury.",
+       "text": "Tee Higgins hamstring in doubt for Chiefs",
+       "summary": "Higgins came out of the Browns game during warmups with a hamstring problem. Taylor said the team will see this week whether he can play against Kansas City.",
        "source": {
-        "name": "FOX19",
-        "url": "https://www.fox19.com/2026/12/04/burrow-higgins-questionable-sundays-game-injury-report/"
+        "name": "NBC Sports ProFootballTalk",
+        "url": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/zac-taylor-well-see-if-tee-higgins-can-play-this-week"
        }
       },
       {
        "cat": "Player Spotlight",
-       "text": "Ja'Marr Chase posts 12 catches for 172 yards in a loss",
-       "summary": "Chase was the one steady piece of the Bengals' offense against Cleveland. He caught 12 passes for 172 yards without Higgins on the other side. Cincinnati needs that production again against Kansas City.",
+       "text": "Burrow takes a beating in Cleveland",
+       "summary": "Cleveland sacked Joe Burrow five times in the 27-10 win. The Bengals' offense never found a rhythm. Protection tops the list of fixes before Kansas City.",
        "source": {
-        "name": "ESPN",
-        "url": "https://www.espn.com/nfl/story/_/id/50703785/week-13-sunday-games-takeaways-questions-2026"
+        "name": "NBC Sports ProFootballTalk",
+        "url": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/browns-batter-joe-burrow-beat-bengals-27-10"
        }
       },
       {
        "cat": "Stat of the Day",
-       "text": "18: Browns hits on Joe Burrow",
-       "summary": "Cleveland hit Burrow 18 times and sacked him five. Jared Verse had 1.5 of the sacks. Pass protection is the first thing to fix before the Chiefs arrive.",
+       "text": "10: points for Cincinnati against Cleveland",
+       "summary": "The Bengals scored 10 in the loss at Cleveland and fell to 8-4. Taylor addressed the scoring slump this week.",
        "source": {
-        "name": "ESPN",
-        "url": "https://www.espn.com/nfl/story/_/id/50703785/week-13-sunday-games-takeaways-questions-2026"
+        "name": "NBC Sports ProFootballTalk",
+        "url": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/zac-taylor-theres-no-fear-were-losing-our-grip-on-things"
        }
       },
       {
        "cat": "What's Next",
-       "text": "Chiefs at Bengals, Sunday, 1 p.m. ET on FOX",
-       "summary": "The NFL moved the game up from 4:25 p.m. to the 1 p.m. window on Sunday, Dec. 13. Kevin Burkhardt and Tom Brady have the call. Watch Burrow's ankle and whether Higgins returns.",
+       "text": "Chiefs come to Cincinnati Sunday",
+       "summary": "The Bengals host Kansas City on Sunday at 1 p.m. ET on Fox. Watch Higgins's status and how the line handles the Chiefs' rush. Andy Reid said kicker Justin Tucker will likely keep kicking for Kansas City.",
        "source": {
-        "name": "FOX19",
-        "url": "https://www.fox19.com/2026/12/01/bengals-vs-chiefs-game-flexed-new-time/"
+        "name": "NBC Sports ProFootballTalk",
+        "url": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/andy-reid-good-chance-justin-tucker-continues-to-kick-this-week"
        }
       }
      ]
@@ -382,51 +382,51 @@
      "abbr": "CLE",
      "name": "Cleveland Browns",
      "record": "7-5",
-     "headline": "Sanders and Browns stun Bengals 27-10",
+     "headline": "Browns batter Burrow, win 27-10",
      "stories": [
       {
        "cat": "Biggest Story",
-       "text": "Browns beat Bengals 27-10 behind Shedeur Sanders",
-       "summary": "Cleveland improved to 7-5 and handed Cincinnati its lowest scoring day of the year. Sanders threw for 209 yards and two touchdowns and ran for 75 more. The defense sacked Joe Burrow five times.",
+       "text": "Browns beat Bengals 27-10, move to 7-5",
+       "summary": "Cleveland sacked Joe Burrow five times and Shedeur Sanders threw two touchdowns in the win. The Browns hold the final wild-card spot. Atlanta comes to town Sunday.",
        "source": {
-        "name": "Steelers Depot",
-        "url": "https://steelersdepot.com/2026/12/afc-north-week-13-standings-steelers-take-back-first-place-in-division/"
+        "name": "NBC Sports ProFootballTalk",
+        "url": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/browns-batter-joe-burrow-beat-bengals-27-10"
        }
       },
       {
        "cat": "Injury Report",
-       "text": "Carson Schwesinger out for the season with a broken leg",
-       "summary": "The linebacker broke his tibia and fibula late in the third quarter and had surgery that night, per coach Todd Monken. He had 120 tackles and five sacks in 12 games. Deshaun Watson is also out for the year with a knee injury, so Sanders stays the starter.",
+       "text": "Schwesinger lands on IR with broken leg",
+       "summary": "The Browns placed linebacker Carson Schwesinger on injured reserve with a fractured tibia and fibula. He is out for the season. Cleveland signed Zaire Mitchell-Paden to the 53-man roster.",
        "source": {
-        "name": "Field Level Media",
-        "url": "https://fieldlevelmedia.com/news/browns-lb-carson-schwesinger-to-undergo-season-ending-surgery/"
+        "name": "NBC Sports ProFootballTalk",
+        "url": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/browns-officially-place-carson-schwesinger-on-ir"
        }
       },
       {
        "cat": "Player Spotlight",
-       "text": "Shedeur Sanders runs for 75 yards and throws two touchdowns",
-       "summary": "Sanders gave Cleveland a second way to move the ball. He found KC Concepcion for a 66-yard touchdown, per ESPN. Concepcion finished with a touchdown and more than 80 yards receiving.",
+       "text": "Sanders throws two TDs, including one to Jeudy",
+       "summary": "Shedeur Sanders found Jerry Jeudy for a 3-yard touchdown to open the third quarter and extend the lead over Cincinnati. He finished with two touchdown passes in the win.",
        "source": {
-        "name": "ESPN",
-        "url": "https://www.espn.com/nfl/story/_/id/50703785/week-13-sunday-games-takeaways-questions-2026"
+        "name": "NBC Sports ProFootballTalk",
+        "url": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/shedeur-sanders-throws-second-td-pass-browns-lead-bengals-21-10"
        }
       },
       {
        "cat": "Stat of the Day",
-       "text": "75: Shedeur Sanders' rushing yards against Cincinnati",
-       "summary": "Sanders added 75 yards on the ground to his 209 passing yards. The Browns won 27-10. Cleveland is 3-1 in the division.",
+       "text": "$1.345M: Watson's 2027 salary may be protected",
+       "summary": "Mike Florio reports that Deshaun Watson's knee injury could put him in line for his full 2027 salary of $1.345 million. Injury protection applies if he fails a physical by August 1.",
        "source": {
-        "name": "Steelers Depot",
-        "url": "https://steelersdepot.com/2026/12/afc-north-week-13-standings-steelers-take-back-first-place-in-division/"
+        "name": "NBC Sports ProFootballTalk",
+        "url": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/deshaun-watsons-knee-injury-puts-him-in-line-for-his-full-salary-from-the-browns-in-2027"
        }
       },
       {
        "cat": "What's Next",
-       "text": "Falcons at Browns, Sunday, 1 p.m. ET on CBS",
-       "summary": "Atlanta visits Huntington Bank Field on Sunday, Dec. 13. Cleveland has to replace Schwesinger in the middle of its defense. Watch whether Sanders keeps scrambling for yards.",
+       "text": "Falcons and Stefanski visit Cleveland Sunday",
+       "summary": "Cleveland hosts Atlanta on Sunday at 1 p.m. ET on CBS. Falcons quarterback Michael Penix Jr. is out with a shoulder injury. Former Browns coach Kevin Stefanski returns to Cleveland.",
        "source": {
-        "name": "DIRECTV",
-        "url": "https://www.americantv.com/how-to-watch-falcons-vs-browns-on-directv.php"
+        "name": "NBC Sports ProFootballTalk",
+        "url": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/michael-penix-jr-shoulder-is-already-out-for-week-14-at-browns"
        }
       }
      ]
@@ -435,51 +435,51 @@
      "abbr": "PIT",
      "name": "Pittsburgh Steelers",
      "record": "8-4",
-     "headline": "Steelers retake the AFC North lead",
+     "headline": "Boswell kick puts Steelers atop North",
      "stories": [
       {
        "cat": "Biggest Story",
-       "text": "Boswell field goal beats Texans and puts Steelers in first",
-       "summary": "Pittsburgh won 13-10 on Sunday night and moved to 8-4, level with Cincinnati in the standings and back on top of the division after the Bengals lost. Chris Boswell kicked the winner. The defense held Houston to 10 points.",
+       "text": "Boswell kick beats Texans, Steelers lead North",
+       "summary": "Chris Boswell's 32-yard field goal as time expired gave Pittsburgh a 13-10 win over Houston on Sunday night. The Steelers moved into first place in the AFC North at 8-4.",
        "source": {
-        "name": "Steelers Depot",
-        "url": "https://steelersdepot.com/2026/12/afc-north-week-13-standings-steelers-take-back-first-place-in-division/"
+        "name": "NBC Sports ProFootballTalk",
+        "url": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/sunday-night-football-steelers-beat-texans-take-over-first-place-in-afc-north"
        }
       },
       {
        "cat": "Injury Report",
-       "text": "No new Steelers injuries flagged after the Houston win",
-       "summary": "Neither recap noted a Steelers injury from the game. Practice reports for the Jacksonville game begin this week and will set the picture. Check them before relying on a lineup.",
+       "text": "Dowdle concussion ends his night",
+       "summary": "Running back Rico Dowdle left the Houston game after a hit from Jalen Pitre and the team ruled him out with a concussion. He must clear the protocol before Monday's game at Jacksonville.",
        "source": {
-        "name": "ESPN",
-        "url": "https://www.espn.com/nfl/story/_/id/50703785/week-13-sunday-games-takeaways-questions-2026"
+        "name": "NBC Sports ProFootballTalk",
+        "url": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/rico-dowdle-ruled-out-due-to-a-concussion"
        }
       },
       {
        "cat": "Player Spotlight",
-       "text": "Mason Rudolph completes 20 of 29 for 286 yards",
-       "summary": "Rudolph made his second start and moved the offense despite a late goal-line interception. He also missed Darnell Washington on a fourth-and-goal. Boswell bailed him out with the final kick.",
+       "text": "Rudolph leads Steelers to a second straight win",
+       "summary": "Mason Rudolph hit Pat Freiermuth for a 5-yard touchdown before halftime. He is 2-0 as the starter since Aaron Rodgers was released. Mike McCarthy called it his opportunity.",
        "source": {
-        "name": "ESPN",
-        "url": "https://www.espn.com/nfl/story/_/id/50703785/week-13-sunday-games-takeaways-questions-2026"
+        "name": "NBC Sports ProFootballTalk",
+        "url": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/mike-mccarthy-mason-rudolph-is-a-hell-of-a-quarterback-this-is-his-opportunity"
        }
       },
       {
        "cat": "Stat of the Day",
-       "text": "10: points the Steelers' defense allowed to Houston",
-       "summary": "Pittsburgh held C.J. Stroud to 238 yards and the Texans to 58 rushing yards on 19 carries. Houston scored only 10 points. The defense carried the win.",
+       "text": "2-0: Rudolph's record as the starter",
+       "summary": "Mason Rudolph has won both starts since Aaron Rodgers was released. The latest was a 13-10 win over Houston on Sunday night.",
        "source": {
-        "name": "ESPN",
-        "url": "https://www.espn.com/nfl/story/_/id/50703785/week-13-sunday-games-takeaways-questions-2026"
+        "name": "NBC Sports ProFootballTalk",
+        "url": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/mike-mccarthy-mason-rudolph-is-a-hell-of-a-quarterback-this-is-his-opportunity"
        }
       },
       {
        "cat": "What's Next",
-       "text": "Steelers at Jaguars, Monday, Dec. 14, 8:15 p.m. ET",
-       "summary": "Both teams are 8-4, and the game is at EverBank Stadium in Jacksonville. Fox Sports lists ESPN as the network. Watch Pittsburgh's turnovers, since Rudolph threw a late interception against Houston.",
+       "text": "Steelers visit Jacksonville on Monday night",
+       "summary": "Pittsburgh plays at Jacksonville on Monday at 8:15 p.m. ET on ESPN. The Steelers then host Baltimore in Week 15. Watch the running back room after Dowdle's concussion.",
        "source": {
-        "name": "Fox Sports",
-        "url": "https://www.foxsports.com/nfl/week-14-pittsburgh-steelers-vs-jacksonville-jaguars-dec-14-2026-game-boxscore-11325"
+        "name": "NBC Sports ProFootballTalk",
+        "url": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/rico-dowdle-ruled-out-due-to-a-concussion"
        }
       }
      ]
@@ -494,51 +494,51 @@
      "abbr": "HOU",
      "name": "Houston Texans",
      "record": "5-7",
-     "headline": "Stroud's late spike sinks Texans",
+     "headline": "Texans lose on a last-second kick",
      "stories": [
       {
        "cat": "Biggest Story",
-       "text": "Stroud's late spike sinks Texans against Steelers",
-       "summary": "Houston and Pittsburgh were tied 10-10 with about four minutes left when C.J. Stroud snapped on third-and-11 and spiked the ball, sure he had heard a false start. No flag came. The Texans punted, and the Steelers won 13-10 on a field goal at the gun. Houston sits at 5-7 with five games left.",
+       "text": "Texans fall 13-10 as Boswell kicks winner at the horn",
+       "summary": "Houston lost at Pittsburgh on Sunday night when Chris Boswell hit a 32-yard field goal as time expired. The Texans are 5-7, three games behind Jacksonville in the AFC South and two games back of New England for the last wild card. The offense stalled after the opening half and the pass rush never got home.",
        "source": {
-        "name": "SI Texans",
-        "url": "https://www.si.com/nfl/texans/onsi/c-j-stroud-addresses-his-late-spike-blunder-in-texans-loss-to-steelers"
+        "name": "ABC13",
+        "url": "https://abc13.com/post/texans-lose-fourth-quarter-lead-steelers-win-final-play/20127773/"
        }
       },
       {
        "cat": "Injury Report",
-       "text": "Texans list a long injury table for Washington",
-       "summary": "A matchup injury page for the Washington game lists Danielle Hunter, Nico Collins and Woody Marks among players out, with Tank Dell, Marvin Harrison and Wyatt Teller questionable. The page was saved Monday morning, so this week's practice reports will settle who plays.",
+       "text": "Ersery leaves with groin injury, Hutchinson clears concussion check",
+       "summary": "Left tackle Aireontae Ersery was evaluated for a groin injury in the third quarter against the Steelers. Receiver Xavier Hutchinson took a first-quarter hit and went through concussion testing before he returned. Watch the practice reports this week for Ersery's status ahead of Sunday at Washington.",
        "source": {
-        "name": "TeamRankings",
-        "url": "https://www.teamrankings.com/nfl/matchup/texans-commanders-week-14-2026/injuries"
+        "name": "ABC13",
+        "url": "https://abc13.com/post/texans-lose-fourth-quarter-lead-steelers-win-final-play/20127773/"
        }
       },
       {
        "cat": "Player Spotlight",
-       "text": "Stroud throws for 238 yards in a close loss",
-       "summary": "C.J. Stroud went 25 of 39 for 238 yards, one touchdown and one interception against Pittsburgh. His touchdown was a 2-yard pass to Marlin Klein. Kamari Lassiter gave the defense a lift with an interception at the Houston 1-yard line.",
+       "text": "C.J. Stroud throws for 237 yards but ends a drive with a pick",
+       "summary": "Stroud threw for 237 yards and one touchdown, a 2-yard pass to Marlin Klein. He also threw a red-zone interception, and the Steelers finished the night without allowing a sack. Houston needs cleaner finishes in the red zone if it wants to stay in the wild-card chase.",
        "source": {
-        "name": "Yahoo Sports",
-        "url": "https://sports.yahoo.com/nfl/articles/houston-texans-fall-steelers-13-042659560.html"
+        "name": "ABC13",
+        "url": "https://abc13.com/post/texans-lose-fourth-quarter-lead-steelers-win-final-play/20127773/"
        }
       },
       {
        "cat": "Stat of the Day",
-       "text": "58: rushing yards for Houston against Pittsburgh",
-       "summary": "The Texans ran for just 58 yards as a team on Sunday night. The defense held Pittsburgh to 64 rushing yards, but Houston recorded no sacks and Mason Rudolph threw for 286 yards.",
+       "text": "0: sacks for the Texans against Pittsburgh",
+       "summary": "Houston did not sack Mason Rudolph once on Sunday night. Rudolph threw for 286 yards and drove the Steelers into field-goal range for the final kick. The pass rush also played without Danielle Hunter, according to Athlon Sports.",
        "source": {
-        "name": "Yahoo Sports",
-        "url": "https://sports.yahoo.com/nfl/articles/houston-texans-fall-steelers-13-042659560.html"
+        "name": "Athlon Sports",
+        "url": "https://athlonsports.com/nfl/jaguars-afc-south-roundup-week-14-texans"
        }
       },
       {
        "cat": "What's Next",
-       "text": "Texans visit Washington on Sunday, Dec. 13",
-       "summary": "Houston travels to face the Commanders in Week 14. Washington quarterback Jayden Daniels will practice this week after an MRI on his left ankle came back clean. Sources disagreed on kickoff time and network, so check the league schedule.",
+       "text": "At Washington, Sunday 1 PM ET on CBS",
+       "summary": "Houston visits the Commanders in Week 14, then hosts Jacksonville the following week in a game with AFC South stakes. The Texans need wins now to keep pace in the wild-card race. Watch the left tackle spot and how the offense handles red-zone chances.",
        "source": {
-        "name": "Fox Sports",
-        "url": "https://www.foxsports.com/nfl/week-14-houston-texans-vs-washington-commanders-dec-13-2026-game-boxscore-11313"
+        "name": "TeamRankings",
+        "url": "https://www.teamrankings.com/nfl/matchup/texans-commanders-week-14-2026/injuries"
        }
       }
      ]
@@ -547,30 +547,30 @@
      "abbr": "IND",
      "name": "Indianapolis Colts",
      "record": "3-9",
-     "headline": "Colts return from bye with run game humming",
+     "headline": "Richardson gets the job for the final five",
      "stories": [
       {
        "cat": "Biggest Story",
-       "text": "Colts weigh Richardson and Taylor after the bye",
-       "summary": "Anthony Richardson made his first start in nearly two years in a 34-30 loss to the Giants on Nov. 29, throwing for 198 yards and adding a rushing touchdown. The Colts then hit their late bye at 3-9, with the staff deciding how best to pair him with Jonathan Taylor.",
+       "text": "Steichen names Anthony Richardson starter for rest of season",
+       "summary": "Colts coach Shane Steichen said Monday that Richardson will start every remaining game. Indianapolis released Daniel Jones after Week 11, and Richardson made his first start since 2024 against the Giants in Week 12. The Colts used their Week 13 bye to settle the plan.",
        "source": {
-        "name": "TSN",
-        "url": "https://www.tsn.ca/nfl/article/colts-head-into-late-bye-week-contemplating-how-to-best-deploy-richardson-taylor-combination/"
+        "name": "CBS Sports",
+        "url": "https://www.cbssports.com/fantasy/football/news/colts-anthony-richardson-will-start-rest-of-season/"
        }
       },
       {
        "cat": "Injury Report",
-       "text": "No new Colts injuries surfaced in coverage after the bye",
-       "summary": "The sources I read reported no fresh injuries coming out of the Giants game. The Colts had six inactives that week, five of whom coach Shane Steichen had ruled out in advance. A full Week 14 practice report was not yet out.",
+       "text": "Colts list McGowan and Mallory out ahead of Eagles trip",
+       "summary": "The Week 14 report at TeamRankings shows running back Seth McGowan (hamstring) and tight end Will Mallory (hamstring) out. Tight end Drew Ogletree (knee) is listed as questionable. The Colts return from their bye with a thin group at skill positions.",
        "source": {
-        "name": "Colts.com",
-        "url": "https://www.colts.com/news/despite-loss-to-giants-the-colts-run-game-came-to-life-sunday"
+        "name": "TeamRankings",
+        "url": "https://www.teamrankings.com/nfl/matchup/colts-eagles-week-14-2026/injuries"
        }
       },
       {
        "cat": "Player Spotlight",
-       "text": "Taylor posts first 100-yard game in 19 games",
-       "summary": "Jonathan Taylor carried 21 times for 133 yards and two touchdowns against the Giants. It was his first 100-yard game in 19 games. He did the damage in a game where Indianapolis ran well as a team.",
+       "text": "Jonathan Taylor runs for 133 yards and two scores in loss",
+       "summary": "Taylor carried 21 times for 133 yards and two touchdowns against the Giants, his first multi-touchdown game since Week 4 in London. The Colts lost 34-30 despite his day. He remains the engine of the offense as Richardson settles in.",
        "source": {
         "name": "Colts.com",
         "url": "https://www.colts.com/news/despite-loss-to-giants-the-colts-run-game-came-to-life-sunday"
@@ -578,8 +578,8 @@
       },
       {
        "cat": "Stat of the Day",
-       "text": "188: Colts rushing yards, a season high",
-       "summary": "Indianapolis piled up 188 yards on the ground against New York, a season best. Taylor, Richardson and DJ Giddens all contributed. The offensive line gave up no sacks.",
+       "text": "188: rushing yards, a Colts season high",
+       "summary": "Indianapolis ran for 188 yards in the loss to the Giants. Richardson added 51 yards on 13 carries and a fourth-quarter touchdown. The line allowed no sacks.",
        "source": {
         "name": "Colts.com",
         "url": "https://www.colts.com/news/despite-loss-to-giants-the-colts-run-game-came-to-life-sunday"
@@ -587,11 +587,11 @@
       },
       {
        "cat": "What's Next",
-       "text": "Colts visit the Eagles on Sunday, Dec. 13",
-       "summary": "Indianapolis returns from its bye to play at Philadelphia in Week 14. The Colts are 3-9 and need their run game from the Giants loss to carry over. A kickoff time and network were not listed in the sources I read.",
+       "text": "At Philadelphia, Sunday 1 PM ET on Fox",
+       "summary": "The Colts visit the Eagles in Week 14 after the bye, then travel to Tennessee on December 20. Richardson will try to build on his first start. Watch whether the ground game keeps producing.",
        "source": {
-        "name": "WalterFootball",
-        "url": "https://walterfootball.com/nflteamhub2026-week14-colts-at-eagles.php"
+        "name": "TeamRankings",
+        "url": "https://www.teamrankings.com/nfl/matchup/colts-eagles-week-14-2026/injuries"
        }
       }
      ]
@@ -600,51 +600,51 @@
      "abbr": "JAX",
      "name": "Jacksonville Jaguars",
      "record": "8-4",
-     "headline": "Four turnovers sink Jaguars in Chicago",
+     "headline": "Lawrence's turnovers sink Jaguars in Chicago",
      "stories": [
       {
        "cat": "Biggest Story",
-       "text": "Bears beat Jaguars 27-9 behind four turnovers",
-       "summary": "Jacksonville committed four turnovers and forced none in Chicago. The Bears scored 10 points off two of the giveaways and won their seventh straight at 10-2. The Jaguars fall to 8-4 but still lead the AFC South by 2.5 games over Houston.",
+       "text": "Jaguars blow 9-0 lead and lose 27-9 at Chicago",
+       "summary": "Jacksonville led 9-0 in the second quarter, then the Bears outscored the Jaguars 27-0 the rest of the way. The Jaguars still lead the AFC South at 8-4. Coach Liam Coen pointed to the stretch around halftime as the turning point.",
        "source": {
         "name": "Jaguars.com",
-        "url": "https://www.jaguars.com/news/game-report-2026-week-13-bears-27-jaguars-9"
+        "url": "https://www.jaguars.com/news/hot-start-cold-finish-key-storylines-from-jaguars-week-13-loss-to-bears"
        }
       },
       {
        "cat": "Injury Report",
-       "text": "Jaguars lose more bodies in a banged-up month",
-       "summary": "Parker Washington, Brenton Strange, Bhayshul Tuten and Wyatt Milum were all inactive against Chicago. Jalen McLeod and Caleb Ransaw left with first-half concussions, and Cole Van Lanen hurt his knee. Left tackle Walker Little and cornerback Jarrian Jones were already lost for the season.",
+       "text": "Left tackle Van Lanen exits with knee injury, line thins out",
+       "summary": "Cole Van Lanen left the Bears game with a knee injury, and Patrick Mekari finished at left tackle. Walker Little is out for the season with a knee injury, and Anton Harrison is also done for the year. Parker Washington, Brenton Strange and Bhayshul Tuten sat out the game.",
        "source": {
-        "name": "The Score",
-        "url": "https://www.thescore.com/nfl/news/3671472/sms:"
+        "name": "Action News Jax",
+        "url": "https://www.actionnewsjax.com/news/local/trevor-lawrence-afc-south-leading-jacksonville-hurt-by-turnovers-another-road-loss/BXPNLHRCCZF2HHSRBRYW7LH57Q/"
        }
       },
       {
        "cat": "Player Spotlight",
-       "text": "Lawrence throws three interceptions in Chicago",
-       "summary": "Trevor Lawrence went 18 of 36 for 149 yards with no touchdown passes and three interceptions. He ran for a 9-yard first-quarter score and had 46 rushing yards in the first half. The offense never found a rhythm after that.",
+       "text": "Trevor Lawrence throws three picks, runs for a score",
+       "summary": "Lawrence went 18 of 38 for 149 yards and three interceptions, all in the second half, his first three-interception game of the year. He also ran five times for 46 yards and a touchdown. Lawrence called the third pick a bad decision.",
        "source": {
-        "name": "Jaguars.com",
-        "url": "https://www.jaguars.com/news/game-report-2026-week-13-bears-27-jaguars-9"
+        "name": "Action News Jax",
+        "url": "https://www.actionnewsjax.com/news/local/trevor-lawrence-afc-south-leading-jacksonville-hurt-by-turnovers-another-road-loss/BXPNLHRCCZF2HHSRBRYW7LH57Q/"
        }
       },
       {
        "cat": "Stat of the Day",
-       "text": "9: points, Jacksonville's fewest since last season",
-       "summary": "The Jaguars scored 9 points against the Bears, their lowest total since a 35-7 loss to the Rams in Week 7 last season. Chicago's Rome Odunze caught 5 passes for 129 yards and two touchdowns in the same game.",
+       "text": "8: Jaguars turnovers in their last four road games",
+       "summary": "Jacksonville has given the ball away 13 times in 12 games this season, and eight of those came in the last four road games. Four of those giveaways came in Chicago alone, including three interceptions. They are 3-3 on the road.",
        "source": {
-        "name": "Jaguars.com",
-        "url": "https://www.jaguars.com/news/game-report-2026-week-13-bears-27-jaguars-9"
+        "name": "Action News Jax",
+        "url": "https://www.actionnewsjax.com/news/local/trevor-lawrence-afc-south-leading-jacksonville-hurt-by-turnovers-another-road-loss/BXPNLHRCCZF2HHSRBRYW7LH57Q/"
        }
       },
       {
        "cat": "What's Next",
-       "text": "Jaguars host the Steelers on Monday night, Dec. 14",
-       "summary": "Jacksonville plays Pittsburgh at EverBank Stadium on Monday, Dec. 14, with an 8:15 p.m. kickoff listed. The Jaguars lead the all-time series 15-13. A network was not listed in the source.",
+       "text": "Steelers visit Monday, December 14, 8:15 PM ET on ESPN",
+       "summary": "Jacksonville hosts Pittsburgh at EverBank Stadium, then visits Houston on December 20. The Jaguars hold a three-game lead in the division. Watch ball security and the makeshift offensive line.",
        "source": {
-        "name": "Steelers.com",
-        "url": "https://www.steelers.com/news/steelers-2026-opponent-preview-jacksonville-jaguars"
+        "name": "Athlon Sports",
+        "url": "https://athlonsports.com/nfl/jaguars-afc-south-roundup-week-14-texans"
        }
       }
      ]
@@ -653,12 +653,12 @@
      "abbr": "TEN",
      "name": "Tennessee Titans",
      "record": "2-10",
-     "headline": "Ward and Tate snap Titans' five-game skid",
+     "headline": "Titans snap skid behind Ward and Tate",
      "stories": [
       {
        "cat": "Biggest Story",
-       "text": "Titans end five-game skid with 27-20 win over Washington",
-       "summary": "Tennessee never trailed against the Commanders and picked up its second win of the season. Cam Ward hit an 83-yard touchdown on the first offensive play. The Titans are 2-10, and Jayden Daniels left early with an ankle injury.",
+       "text": "Titans beat Commanders 27-20 to end five-game skid",
+       "summary": "Tennessee won at Nissan Stadium on Sunday and improved to 2-10. Cam Ward threw for 285 yards and two touchdowns and ran for another score. Tony Pollard carried 37 times for 105 yards.",
        "source": {
         "name": "Titans.com",
         "url": "https://www.tennesseetitans.com/news/titans-beat-commanders-27-20-to-get-second-win-of-season"
@@ -666,26 +666,26 @@
       },
       {
        "cat": "Injury Report",
-       "text": "Titans list four players out before Detroit",
-       "summary": "The Titans have Chimere Dike (shoulder), tackle Dan Moore Jr. (biceps), Jackson Slater (foot) and Chandler Zavala (hamstring) out for Week 14. Safety Terrell Burgess (knee) is questionable. The page was saved Monday, so practice participation will update the picture.",
+       "text": "Chimere Dike out for season with shoulder injury",
+       "summary": "Coach Robert Saleh announced Dike will have season-ending shoulder surgery. He was hurt on a punt return at Jacksonville and returned at receiver, but imaging showed more damage than a strain. Dike has 1,637 all-purpose yards this season.",
        "source": {
-        "name": "Fox Sports",
-        "url": "https://www.foxsports.com/nfl/week-14-tennessee-titans-vs-detroit-lions-dec-13-2026-game-boxscore-11319"
+        "name": "TSN",
+        "url": "https://www.tsn.ca/nfl/article/titans-lose-all-pro-returner-dike-to-season-ending-shoulder-surgery/"
        }
       },
       {
        "cat": "Player Spotlight",
-       "text": "Ward throws for 285 yards and three scores",
-       "summary": "Cam Ward completed 19 of 25 passes for 285 yards and two touchdowns, and he ran in a third from 3 yards. Over the last five games he has 12 touchdowns and one interception. Tony Pollard added 105 yards on 37 carries.",
+       "text": "Rookie Carnell Tate catches six for 187 yards",
+       "summary": "Tate caught six passes on nine targets for 187 yards and a touchdown, a career high. He has topped 140 yards in back-to-back games. His season line stands at 50 catches, 799 yards and three touchdowns.",
        "source": {
-        "name": "Titans.com",
-        "url": "https://www.tennesseetitans.com/news/titans-beat-commanders-27-20-to-get-second-win-of-season"
+        "name": "CBS Sports",
+        "url": "https://www.cbssports.com/fantasy/football/news/titans-carnell-tate-career-best-effort-in-win-over-washington/"
        }
       },
       {
        "cat": "Stat of the Day",
-       "text": "187: receiving yards for Carnell Tate",
-       "summary": "Tate caught six passes for 187 yards and a touchdown, including the 83-yard catch-and-run on Tennessee's first offensive snap. Jermaine Johnson's sack and forced fumble set up another Titans score, a 15-yard pass to Elic Ayomanor.",
+       "text": "83: yards on Tate's touchdown on the first play",
+       "summary": "Ward hit Tate on a slant on the Titans' first offensive snap, and Tate took it 83 yards for a touchdown. It set the tone for a game in which Tennessee scored on its opening play. The Titans hold a 2-10 record.",
        "source": {
         "name": "Titans.com",
         "url": "https://www.tennesseetitans.com/news/titans-beat-commanders-27-20-to-get-second-win-of-season"
@@ -693,11 +693,11 @@
       },
       {
        "cat": "What's Next",
-       "text": "Titans visit the Lions on Sunday, Dec. 13",
-       "summary": "Tennessee plays at Ford Field against a 9-3 Detroit team. The Titans are 2-10. Sources disagreed on or omitted kickoff time and network, so check the league schedule.",
+       "text": "At Detroit, Sunday 1 PM ET on Fox",
+       "summary": "The Titans visit the Lions in Week 14, then host Indianapolis on December 20. Watch how Ward and Tate follow up against a stronger defense. The return game needs a new answer without Dike.",
        "source": {
-        "name": "Fox Sports",
-        "url": "https://www.foxsports.com/nfl/week-14-tennessee-titans-vs-detroit-lions-dec-13-2026-game-boxscore-11319"
+        "name": "Titans.com",
+        "url": "https://www.tennesseetitans.com/news/titans-beat-commanders-27-20-to-get-second-win-of-season"
        }
       }
      ]
@@ -712,51 +712,51 @@
      "abbr": "DEN",
      "name": "Denver Broncos",
      "record": "9-3",
-     "headline": "Broncos rebound, lead the AFC West",
+     "headline": "Broncos roll Miami 41-10 to bounce back",
      "stories": [
       {
        "cat": "Biggest Story",
-       "text": "Broncos bounce back with a 41-10 rout of Miami",
-       "summary": "Denver moved to 9-3 and sits atop the AFC West. Bo Nix shook off his worst game as a Bronco and threw three touchdowns. The defense held Miami to 10 points, a season low for Denver's opponents. The team also honored late defensive line coach Jamar Cain.",
+       "text": "Broncos bury Dolphins 41-10 after Pittsburgh stumble",
+       "summary": "Denver bounced back from a 27-5 loss at Pittsburgh with a 41-10 home win over Miami in Week 13. The Broncos are 9-3 and sit second in the AFC seeding. The offense found balance, with a young backfield and a new top target stepping up.",
        "source": {
-        "name": "NFL.com",
-        "url": "https://www.nfl.com/news/2026-nfl-season-week-13-what-we-learned-from-sunday-s-games"
+        "name": "NBC Sports (Rotoworld)",
+        "url": "https://www.nbcsports.com/nfl/denver-broncos/player-news"
        }
       },
       {
        "cat": "Injury Report",
-       "text": "Broncos come out of Miami win with no injuries reported",
-       "summary": "Denver's Week 13 coverage lists no new injuries from the 41-10 win. Miami was the team missing starters, including QB Malik Willis and RB De'Von Achane. The first Broncos injury report of Week 14 will show whether that holds before the trip to New York. This is a thin spot in the coverage, so check Wednesday's practice report.",
+       "text": "RJ Harvey returns from injured reserve and looks fine",
+       "summary": "Running back RJ Harvey came back from injured reserve with a knee injury and played in Week 13. He carried four times for 17 yards and caught five passes for 49 yards and a touchdown. The recap noted no ill effects, and no Week 14 injury designations appeared on the report as of Tuesday.",
        "source": {
-        "name": "CBS Sports",
-        "url": "https://www.cbssports.com/nfl/news/grieving-broncos-look-to-rebound-against-dolphins/"
+        "name": "NBC Sports (Rotoworld)",
+        "url": "https://www.nbcsports.com/nfl/denver-broncos/player-news"
        }
       },
       {
        "cat": "Player Spotlight",
-       "text": "Pat Bryant catches all 8 targets for 115 yards and 2 TDs",
-       "summary": "Bryant turned every target against Miami into a catch. He gave Nix a big-play No. 2 option behind the top of the receiver room. Nix finished 23 of 27 for 258 yards and three touchdowns.",
+       "text": "Pat Bryant posts career highs in the rout",
+       "summary": "Wide receiver Pat Bryant caught eight passes for 115 yards and two touchdowns against Miami. All three numbers were career bests. His day suggests he may be moving into the lead receiver role.",
        "source": {
-        "name": "Bleacher Report",
-        "url": "https://bleacherreport.com/articles/25541172-2026-nfl-week-13-biggest-takeaways-every-team"
+        "name": "NBC Sports (Rotoworld)",
+        "url": "https://www.nbcsports.com/nfl/denver-broncos/player-news"
        }
       },
       {
        "cat": "Stat of the Day",
-       "text": "10: Points Denver allowed, a season low",
-       "summary": "The Broncos held Miami to 10 points and 177 yards. Nix posted season highs of 9.6 yards per attempt and a 143.5 passer rating on the other side. Denver now has a 52 percent chance to win the division, per Next Gen Stats.",
+       "text": "23 of 27: Bo Nix nearly perfect against Miami",
+       "summary": "Bo Nix completed 23 of 27 passes for 258 yards and three touchdowns in the 41-10 win. Jonah Coleman added 90 yards and a score on 18 carries, plus a goal-line touchdown.",
        "source": {
-        "name": "NFL.com",
-        "url": "https://www.nfl.com/news/2026-nfl-season-week-13-what-we-learned-from-sunday-s-games"
+        "name": "NBC Sports (Rotoworld)",
+        "url": "https://www.nbcsports.com/nfl/denver-broncos/player-news"
        }
       },
       {
        "cat": "What's Next",
-       "text": "Broncos visit the 4-8 Jets on Sunday at 1 p.m. ET",
-       "summary": "Denver plays at MetLife Stadium on Sunday, Dec. 13, with CBS carrying the game. The Jets are 4-8, and the Broncos open as 3.5-point favorites. Watch whether Nix keeps up his season-best efficiency on the road.",
+       "text": "Broncos visit the Jets Sunday at 1 p.m. ET on CBS",
+       "summary": "Denver plays at the New York Jets in Week 14 on Sunday, Dec. 13, at 1 p.m. ET on CBS. Watch whether the run game keeps its rhythm on the road. The Broncos then face the Raiders in Week 15.",
        "source": {
-        "name": "NFL Schedules",
-        "url": "https://nflschedules.com/games/denver-broncos-at-new-york-jets-2026-week-14/"
+        "name": "NBC Sports (Rotoworld)",
+        "url": "https://www.nbcsports.com/nfl/denver-broncos/player-news"
        }
       }
      ]
@@ -765,51 +765,51 @@
      "abbr": "KC",
      "name": "Kansas City Chiefs",
      "record": "9-3",
-     "headline": "Chiefs grind out win, line is thin",
+     "headline": "Chiefs grind out 17-10 win over the Rams",
      "stories": [
       {
        "cat": "Biggest Story",
-       "text": "Chiefs beat the Rams 17-10 to improve to 9-3",
-       "summary": "Kansas City won on Thursday night at SoFi Stadium. Patrick Mahomes led a 10-play, 80-yard drive in the fourth quarter that gave the Chiefs the lead. Kenneth Walker III scored the clinching touchdown after returning from a groin injury. The defense has held opponents to 13 points or fewer five games in a row.",
+       "text": "Chiefs hold off Rams 17-10 and lead the AFC West",
+       "summary": "Kansas City beat the Rams 17-10 on Thursday night in Week 13 to improve to 9-3. The Chiefs sit atop the AFC West. They next travel to Cincinnati.",
        "source": {
-        "name": "ESPN",
-        "url": "https://www.espn.com/nfl/story/_/id/50679770/2026-nfl-week-13-rams-chiefs-mahomes-stafford"
+        "name": "NBC Sports (Rotoworld)",
+        "url": "https://www.nbcsports.com/nfl/kansas-city-chiefs/player-news"
        }
       },
       {
        "cat": "Injury Report",
-       "text": "Three offensive linemen sat out in Los Angeles",
-       "summary": "ESPN lists right guard Trey Smith (left ankle), right tackle Jaylon Moore (right ankle) and backup tackle Joshua Ezeudu (left foot) as out. That left Kansas City with its thinnest line of the season. Yahoo Sports also confirms three starting linemen missed the game. Their availability for Cincinnati is the thing to track.",
+       "text": "Kenneth Walker back, but guard Trey Smith sat out",
+       "summary": "Running back Kenneth Walker returned from a groin injury that cost him three games and came off the injury report. Guard Trey Smith (ankle), tackle Jaylon Moore (ankle) and kicker Harrison Butker were inactive against the Rams. Andy Reid said there is a good chance Justin Tucker stays at kicker for Week 14.",
        "source": {
-        "name": "ESPN",
-        "url": "https://www.espn.com/nfl/story/_/id/50679770/2026-nfl-week-13-rams-chiefs-mahomes-stafford"
+        "name": "NBC Sports (Rotoworld)",
+        "url": "https://www.nbcsports.com/nfl/kansas-city-chiefs/player-news"
        }
       },
       {
        "cat": "Player Spotlight",
-       "text": "Josh Downs leads Mahomes' targets with 8 catches for 86 yards",
-       "summary": "Downs caught 8 of his 10 targets against the Rams and led the team in looks. Rashee Rice and Xavier Worthy combined for 11 more. Mahomes threw 35 percent of his passes at or behind the line of scrimmage.",
+       "text": "Josh Downs leads the Chiefs receivers against LA",
+       "summary": "Wide receiver Josh Downs caught eight of ten targets for 86 yards against the Rams. He led the team in targets, receptions and yards. Kenneth Walker also scored, rushing 20 times for 60 yards.",
        "source": {
-        "name": "Bleacher Report",
-        "url": "https://bleacherreport.com/articles/25541172-2026-nfl-week-13-biggest-takeaways-every-team"
+        "name": "NBC Sports (Rotoworld)",
+        "url": "https://www.nbcsports.com/nfl/kansas-city-chiefs/player-news"
        }
       },
       {
        "cat": "Stat of the Day",
-       "text": "44.4%: Dropbacks where the Chiefs pressured Matthew Stafford",
-       "summary": "That rate is a season high for the Kansas City defense. Chris Jones had two sacks and four quarterback hits. The Chiefs have recorded two or more sacks in five straight games.",
+       "text": "315 yards: Mahomes throws it 43 times in the win",
+       "summary": "Patrick Mahomes completed 28 of 43 passes for 315 yards and threw two interceptions. He also ran five times for 26 yards. The Chiefs still needed only 17 points to win.",
        "source": {
-        "name": "Bleacher Report",
-        "url": "https://bleacherreport.com/articles/25541172-2026-nfl-week-13-biggest-takeaways-every-team"
+        "name": "NBC Sports (Rotoworld)",
+        "url": "https://www.nbcsports.com/nfl/kansas-city-chiefs/player-news"
        }
       },
       {
        "cat": "What's Next",
-       "text": "Chiefs visit Cincinnati on Sunday, 1 p.m. ET on Fox",
-       "summary": "Kansas City plays at the Bengals on Dec. 13. The offensive line health will decide how much time Mahomes gets. Walker's workload is another item to watch after his first game back.",
+       "text": "Chiefs visit Cincinnati Sunday at 1 p.m. ET on Fox",
+       "summary": "Kansas City plays at the Bengals in Week 14 on Sunday, Dec. 13, at 1 p.m. ET on Fox. Watch the kicking situation and the health of the offensive line. A Monday night home game with New England follows.",
        "source": {
-        "name": "ESPN",
-        "url": "https://www.espn.com/nfl/story/_/id/50679770/2026-nfl-week-13-rams-chiefs-mahomes-stafford"
+        "name": "NBC Sports (Rotoworld)",
+        "url": "https://www.nbcsports.com/nfl/kansas-city-chiefs/player-news"
        }
       }
      ]
@@ -818,51 +818,51 @@
      "abbr": "LV",
      "name": "Las Vegas Raiders",
      "record": "5-7",
-     "headline": "Raiders rest after Mendoza's first win",
+     "headline": "Raiders rest up and eye Chargers after bye",
      "stories": [
       {
        "cat": "Biggest Story",
-       "text": "Mendoza wins first start as Raiders top Browns 16-13",
-       "summary": "Rookie QB Fernando Mendoza picked up his first NFL win in the rain, ending a three-game Las Vegas losing streak. He completed 11 of 15 passes for 174 yards and a 22-yard touchdown to Michael Mayer, with no turnovers. The Raiders improved to 5-7 and used Week 13 as their bye.",
+       "text": "Mendoza notches first win as Raiders edge Browns 16-13",
+       "summary": "Rookie quarterback Fernando Mendoza earned his first pro win in Week 12, a 16-13 victory over Cleveland. The Raiders (5-7) then had their Week 13 bye. They return to face the Chargers on Sunday.",
        "source": {
-        "name": "KTNV",
-        "url": "https://www.ktnv.com/sports/raiders/mendoza-gets-1st-win-as-nfl-quarterback-as-raiders-edge-browns-16-13"
+        "name": "NBC Sports (Rotoworld)",
+        "url": "https://www.nbcsports.com/nfl/las-vegas-raiders/player-news"
        }
       },
       {
        "cat": "Injury Report",
-       "text": "Bowers expected back after bye; Powers-Johnson out for year",
-       "summary": "Coach Klint Kubiak expects tight end Brock Bowers (ankle), defensive tackle Adam Butler (concussion) and cornerback Jermod McCoy (knee) back this week. Right guard Jackson Powers-Johnson (Achilles) is out for the season. Defensive tackles Tonka Hemingway and JJ Pegues are day to day. Bowers missed two straight games.",
+       "text": "Brock Bowers eyes Week 14 return from ankle injury",
+       "summary": "Tight end Brock Bowers missed Week 12 and said his ankle was not quite ready. He hopes to be back for the Chargers game after the bye. Center Jackson Powers-Johnson (Achilles) was expected to land on injured reserve, per the last available report.",
        "source": {
-        "name": "News 3 LV",
-        "url": "https://news3lv.com/news/a-rainy-night-no-turnovers-and-a-rookie-breakthrough-for-raiders-qb-fernando-mendoza"
+        "name": "NBC Sports (Rotoworld)",
+        "url": "https://www.nbcsports.com/nfl/las-vegas-raiders/player-news"
        }
       },
       {
        "cat": "Player Spotlight",
-       "text": "Fernando Mendoza protects the ball in rookie breakthrough",
-       "summary": "Mendoza finished with no turnovers in the win and was ruled down on two plays that looked like fumbles. His 11-of-15 night included a touchdown to Mayer. The run game has also improved under Kubiak.",
+       "text": "Ashton Jeanty posts a second straight 100-yard game",
+       "summary": "Running back Ashton Jeanty had 15 carries for 42 yards and three catches for 66 yards against Cleveland. That gave him 100 scrimmage yards for the second week in a row. He is back in a lead-back role.",
        "source": {
-        "name": "News 3 LV",
-        "url": "https://news3lv.com/news/a-rainy-night-no-turnovers-and-a-rookie-breakthrough-for-raiders-qb-fernando-mendoza"
+        "name": "NBC Sports (Rotoworld)",
+        "url": "https://www.nbcsports.com/nfl/las-vegas-raiders/player-news"
        }
       },
       {
        "cat": "Stat of the Day",
-       "text": "1-4: The Raiders' record at Allegiant Stadium",
-       "summary": "Las Vegas has struggled at home, and Sunday's Chargers game is in Las Vegas. The Raiders are 4-0 against teams with losing records through 12 games, per one outlet's count. The Chargers are 1-11.",
+       "text": "6 sacks: Mendoza goes down six times but wins",
+       "summary": "Mendoza completed 11 of 15 passes for 174 yards and a touchdown against the Browns. The Browns sacked him six times. He still won, and Michael Mayer caught a 22-yard touchdown.",
        "source": {
-        "name": "News 3 LV",
-        "url": "https://news3lv.com/news/a-rainy-night-no-turnovers-and-a-rookie-breakthrough-for-raiders-qb-fernando-mendoza"
+        "name": "NBC Sports (Rotoworld)",
+        "url": "https://www.nbcsports.com/nfl/las-vegas-raiders/player-news"
        }
       },
       {
        "cat": "What's Next",
        "text": "Raiders host the Chargers Sunday at 4:05 p.m. ET on CBS",
-       "summary": "Las Vegas returns from the bye to face the 1-11 Chargers on Dec. 13. Denver follows in Week 15 at 4:25 p.m. on CBS. The Chargers have won the last two meetings in Las Vegas.",
+       "summary": "Las Vegas plays the Chargers at home in Week 14 on Sunday, Dec. 13, at 4:05 p.m. ET on CBS. Watch whether Bowers is cleared. The Raiders then host Denver in Week 15.",
        "source": {
-        "name": "ByteWire News",
-        "url": "https://bytewire.news/raiders-6-6-enter-bye-si-projects-final-6-games/"
+        "name": "NBC Sports (Rotoworld)",
+        "url": "https://www.nbcsports.com/nfl/las-vegas-raiders/player-news"
        }
       }
      ]
@@ -871,51 +871,51 @@
      "abbr": "LAC",
      "name": "Los Angeles Chargers",
      "record": "1-11",
-     "headline": "Chargers eliminated, eye No. 1 pick",
+     "headline": "Chargers fire OC McDaniel after loss to Tampa",
      "stories": [
       {
        "cat": "Biggest Story",
-       "text": "Chargers fall to 1-11 and out of playoff contention",
-       "summary": "Tampa Bay beat Los Angeles 20-12, and the Chargers were eliminated once the Browns beat the Bengals. Only one other team has started 1-11 a year after winning 11 or more games. The Chargers kicked four field goals and never reached the end zone.",
+       "text": "Chargers fire OC Mike McDaniel after 20-12 loss",
+       "summary": "Los Angeles fired offensive coordinator Mike McDaniel after the 20-12 Week 13 loss at Tampa Bay. Shane Day takes over as interim coordinator. The Chargers are 1-11 and rank 31st in points per game at 15.8.",
        "source": {
-        "name": "NFL.com",
-        "url": "https://www.nfl.com/news/2026-nfl-season-week-13-what-we-learned-from-sunday-s-games"
+        "name": "NBC Sports (Rotoworld)",
+        "url": "https://nbcsports.com/nfl/los-angeles-chargers/player-news"
        }
       },
       {
        "cat": "Injury Report",
-       "text": "No new Chargers injuries in Week 13 coverage",
-       "summary": "The recaps of the Tampa Bay loss list no new Chargers injuries. Coverage was thin on this point, so Wednesday's practice report will give the first real status for the Raiders game. Check the team's official report before relying on this.",
+       "text": "Kimani Vidal likely out again; Herbert played with concussion tag",
+       "summary": "Running back Kimani Vidal (knee) is likely to miss another game or two. Linebacker Daiyan Henley (knee), Derius Davis (concussion) and Logan Taylor (concussion) were inactive in Week 13. Justin Herbert carried a concussion listing but played.",
        "source": {
-        "name": "Chargers.com",
-        "url": "https://www.chargers.com/news/raiders-week-14-justin-herbert-2026"
+        "name": "NBC Sports (Rotoworld)",
+        "url": "https://nbcsports.com/nfl/los-angeles-chargers/player-news"
        }
       },
       {
        "cat": "Player Spotlight",
-       "text": "Ladd McConkey tops 100 yards for first time this season",
-       "summary": "McConkey had six catches for 112 yards against Tampa Bay, including a 34-yard grab from Justin Herbert. It is the first 100-yard game by a Chargers receiver this season. Khalil Mack also produced pressures and run stuffs on defense.",
+       "text": "Ladd McConkey hits 100 yards for the first time",
+       "summary": "Wide receiver Ladd McConkey caught six of nine targets for 112 yards at Tampa Bay. It was his first 100-yard game of the season. He is described as healthy now.",
        "source": {
-        "name": "Chargers.com",
-        "url": "https://www.chargers.com/news/raiders-week-14-justin-herbert-2026"
+        "name": "NBC Sports (Rotoworld)",
+        "url": "https://nbcsports.com/nfl/los-angeles-chargers/player-news"
        }
       },
       {
        "cat": "Stat of the Day",
-       "text": "3 of 9 for 26 yards: Herbert under pressure vs. Tampa Bay",
-       "summary": "Herbert threw two interceptions and took two sacks against the Buccaneers. He has 12 interceptions this season. Los Angeles settled for four field goals.",
+       "text": "13 interceptions: Herbert has 8 touchdown passes",
+       "summary": "Justin Herbert has thrown eight touchdown passes and 13 interceptions through 11 games. In Week 13 he went 17 of 28 for 189 yards with two picks. The offense also ranks last in EPA per play.",
        "source": {
-        "name": "NFL.com",
-        "url": "https://www.nfl.com/news/2026-nfl-season-week-13-what-we-learned-from-sunday-s-games"
+        "name": "NBC Sports (Rotoworld)",
+        "url": "https://nbcsports.com/nfl/los-angeles-chargers/player-news"
        }
       },
       {
        "cat": "What's Next",
-       "text": "Chargers visit the Raiders Sunday at 4:05 p.m. ET on CBS",
-       "summary": "Los Angeles plays at Las Vegas on Dec. 13 holding the No. 1 pick in the 2027 draft and seven picks overall. The Chargers have won the last two meetings in Las Vegas. Remaining games include the 49ers, Chiefs and Broncos.",
+       "text": "Chargers visit Las Vegas Sunday at 4:05 p.m. ET on CBS",
+       "summary": "Los Angeles plays at the Raiders in Week 14 on Sunday, Dec. 13, at 4:05 p.m. ET on CBS. Watch how Day calls the offense in his first game as coordinator. The Chargers then host San Francisco on Prime Video.",
        "source": {
-        "name": "Bleacher Report",
-        "url": "https://bleacherreport.com/articles/25541172-2026-nfl-week-13-biggest-takeaways-every-team"
+        "name": "NBC Sports (Rotoworld)",
+        "url": "https://nbcsports.com/nfl/los-angeles-chargers/player-news"
        }
       }
      ]
@@ -930,51 +930,51 @@
      "abbr": "DAL",
      "name": "Dallas Cowboys",
      "record": "5-8",
-     "headline": "Seattle runs over Dallas 36-10 before bye",
+     "headline": "Cowboys routed in Seattle, then take the bye",
      "stories": [
       {
        "cat": "Biggest Story",
-       "text": "Seahawks bury Cowboys 36-10 on Monday night",
-       "summary": "Seattle outscored Dallas 29-0 after the opening drive and sent the Cowboys to 5-8 with four games left. Dak Prescott threw two interceptions and lost a fumble. Sam Howell took over for the final drive.",
+       "text": "Cowboys fall apart in Seattle, and Schottenheimer's job is in question",
+       "summary": "Seattle scored 29 straight points after Dallas took a 10-7 lead, and the Cowboys dropped to 5-8. Dallas is out of the NFC East race. NBC Sports reports head coach Brian Schottenheimer's future is uncertain, with a change possible during the bye or after the season.",
        "source": {
-        "name": "CBS Sports",
-        "url": "https://www.cbssports.com/nfl/news/seahawks-overpower-cowboys-36-10-behind-four-rushing-touchdowns/"
+        "name": "NBC Sports",
+        "url": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/monday-night-football-seahawks-embarrass-cowboys-36-10"
        }
       },
       {
        "cat": "Injury Report",
-       "text": "No new Cowboys injuries surfaced from the Seattle loss",
-       "summary": "Game coverage of the 36-10 loss did not list a new Dallas injury. The Cowboys have this week off, so the roster gets time to recover before the next practice report. Check the report when practice resumes.",
+       "text": "No new injuries from Seattle, and the bye gives Dallas time to heal",
+       "summary": "Neither the ESPN recap nor the NBC Sports game story lists a Cowboys injury from the 36-10 loss. Dallas is off this week, so the team has no game-week report to file. Look for the first practice designations when the Cowboys prepare for the Rams.",
        "source": {
-        "name": "Yahoo Sports",
-        "url": "https://sports.yahoo.com/nfl/articles/3-main-takeaways-cowboys-36-041617220.html"
+        "name": "ESPN",
+        "url": "https://www.espn.com/nfl/recap?gameId=401873108"
        }
       },
       {
        "cat": "Player Spotlight",
-       "text": "CeeDee Lamb keeps producing on a losing team",
-       "summary": "Lamb has 1,242 receiving yards and nine touchdowns through 12 games. He opened Monday night with a 67-yard score, then caught little else. Prescott has 3,340 passing yards and 27 touchdown passes in the same span.",
+       "text": "CeeDee Lamb opens the scoring and finishes with 99 yards",
+       "summary": "Lamb caught five of nine targets for 99 yards and a 67-yard touchdown from Dak Prescott on the first drive. Prescott finished 16 of 24 for 193 yards with two interceptions and a lost fumble. Lamb's score was the offense's only touchdown.",
        "source": {
-        "name": "CTC News",
-        "url": "https://ctcnews.ca/2026/12/08/dallas-cowboys-standings-5-8-loss-seahawks/"
+        "name": "Bleacher Report",
+        "url": "https://bleacherreport.com/articles/25542863-cowboys-routed-seahawks-box-score-stats-highlights-dak-darnold-jsn-lamb-top-players"
        }
       },
       {
        "cat": "Stat of the Day",
-       "text": "7: Dallas defensive offside penalties in the first half",
-       "summary": "The Cowboys jumped offside seven times on defense before halftime against Seattle. Seattle finished with 202 rushing yards and four rushing touchdowns. Zach Charbonnet ran 23 times for 111 yards.",
+       "text": "7: Dallas offsides penalties in the first half",
+       "summary": "The Cowboys committed seven offsides penalties before halftime in Seattle. They gained 276 total yards, 74 of them on the opening drive. Their last six possessions produced two punts, three turnovers and the end of the game.",
        "source": {
-        "name": "Yahoo Sports",
-        "url": "https://sports.yahoo.com/nfl/articles/3-main-takeaways-cowboys-36-041617220.html"
+        "name": "NBC Sports",
+        "url": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/monday-night-football-seahawks-embarrass-cowboys-36-10"
        }
       },
       {
        "cat": "What's Next",
-       "text": "Dallas rests in Week 14, then visits the Rams",
-       "summary": "The Cowboys take their bye in Week 14. They play at the Los Angeles Rams on Sunday, Dec. 20, at 3:25 p.m. on CBS, per the team schedule. The page did not state a time zone for that kickoff.",
+       "text": "Cowboys take the bye, then visit the Rams on Dec. 20",
+       "summary": "Dallas is off in Week 14. The Cowboys play at the Los Angeles Rams on Sunday, Dec. 20, at 4:25 p.m. ET on CBS. Watch how the staff uses the open week after a 36-10 loss and whether the offsides problem gets fixed.",
        "source": {
-        "name": "Cowboys.com",
-        "url": "https://www.dallascowboys.com/news/nfl-announces-cowboys-2026-complete-17-game-schedule"
+        "name": "ESPN",
+        "url": "https://www.espn.com/nfl/recap?gameId=401873108"
        }
       }
      ]
@@ -983,51 +983,51 @@
      "abbr": "NYG",
      "name": "New York Giants",
      "record": "7-4-1",
-     "headline": "Giants fall to 49ers but hold division lead",
+     "headline": "Giants fall to 49ers, still lead the division",
      "stories": [
       {
        "cat": "Biggest Story",
-       "text": "Giants drop home game to 49ers, keep two-game lead",
-       "summary": "San Francisco beat New York 33-23 at MetLife Stadium. The Giants fell to 7-4-1 but still lead the NFC East by two games. Brian Daboll's team scored 17 points on three drives of 60 yards or more.",
+       "text": "Giants stumble against 49ers, but still lead the NFC East",
+       "summary": "The Giants lost 33-23 to San Francisco and sit at 7-4-1. J.J. McCarthy cut the deficit to 26-23 in the fourth quarter before Ji'Ayir Brown intercepted him on the final drive. Brock Purdy threw four touchdown passes for the 49ers.",
        "source": {
-        "name": "Giants.com",
-        "url": "https://www.giants.com/news/instant-analysis-giants-fall-to-49ers-33-23"
+        "name": "Sports Illustrated",
+        "url": "https://www.si.com/nfl/giants/onsi/upset-denied-giants-fall-to-nfc-leading-49ers-33-23-01m966tcwnv5"
        }
       },
       {
        "cat": "Injury Report",
-       "text": "Giants play without pass rusher, backs and a guard",
-       "summary": "Edge rusher Abdul Carter (neck), running back Cam Skattebo (calf) and right guard Francis Mauigoa (neck) were inactive against the 49ers. Cornerback Colton Hood left with a concussion. Cornerback Dru Phillips was checked for one and cleared.",
+       "text": "Abdul Carter's neck stinger is not a long-term worry, Harbaugh says",
+       "summary": "Carter missed the 49ers game, and the Giants felt it in the pass rush. Coach John Harbaugh called it a stinger and said Monday he hopes Carter plays at Seattle, depending on the doctors and Carter. Rookie DB Colton Hood left the game with a concussion.",
        "source": {
-        "name": "Giants.com",
-        "url": "https://www.giants.com/news/instant-analysis-giants-fall-to-49ers-33-23"
+        "name": "ClutchPoints",
+        "url": "https://clutchpoints.com/nfl/new-york-giants/giants-news-john-harbaugh-abdul-carter-injury-update-comes-with-careful-caveat"
        }
       },
       {
        "cat": "Player Spotlight",
-       "text": "Darnell Mooney posts a season high against San Francisco",
-       "summary": "Mooney caught three passes for 106 yards, nearly double his previous season best. The Giants stayed within three points in the fourth quarter. Malik Nabers had two catches on six targets.",
+       "text": "Isaiah Likely pulls the Giants within three",
+       "summary": "Likely led the team with 11 targets and caught seven passes for 57 yards and a 5-yard touchdown in the fourth quarter. It was his eighth touchdown of the season. The score cut the 49ers' lead to 26-23.",
        "source": {
-        "name": "Giants.com",
-        "url": "https://giants.com/news/week-13-isaiah-likely-darnell-mooney-jj-mccarthy-john-harbaugh-nfc-east-49ers"
+        "name": "Sports Illustrated",
+        "url": "https://www.si.com/nfl/giants/onsi/giants-offense-review-49ers-week-13-jj-mccarthy-mafah-01m97a6j0dpt"
        }
       },
       {
        "cat": "Stat of the Day",
-       "text": "7 of 11: Giants third-down conversions against the 49ers",
-       "summary": "The Giants moved the chains on 7 of 11 third downs in the 33-23 loss. Von Miller made his Giants debut with two quarterback hits and a half-sack. His career total is now 140.0 sacks.",
+       "text": "106: Darnell Mooney's receiving yards on three catches",
+       "summary": "Mooney averaged more than 35 yards a catch against San Francisco, including a 57-yard flea-flicker from McCarthy. McCarthy finished with 238 yards, two touchdowns and two interceptions. The Giants managed little on the ground without Cam Skattebo.",
        "source": {
-        "name": "Giants.com",
-        "url": "https://www.giants.com/news/instant-analysis-giants-fall-to-49ers-33-23"
+        "name": "Sports Illustrated",
+        "url": "https://www.si.com/nfl/giants/onsi/giants-offense-review-49ers-week-13-jj-mccarthy-mafah-01m97a6j0dpt"
        }
       },
       {
        "cat": "What's Next",
-       "text": "Giants head to Seattle on Sunday afternoon",
-       "summary": "New York visits the Seahawks (6-5) on Sunday, Dec. 13, at 4:25 p.m. ET on Fox, per a league schedule listing. After that come the Browns and Lions, then the Cowboys and Eagles to close the season.",
+       "text": "Giants visit Seattle on Sunday at 4:25 p.m. ET",
+       "summary": "New York plays at the Seahawks in Week 14 on Fox. Seattle is 7-5 after beating Dallas 36-10 with 208 rushing yards. Carter's status and the run game are the two things to watch.",
        "source": {
-        "name": "NFL-Schedule.com",
-        "url": "https://www.nfl-schedule.com/weeks/week-14"
+        "name": "Sports Illustrated",
+        "url": "https://www.si.com/nfl/giants/onsi/upset-denied-giants-fall-to-nfc-leading-49ers-33-23-01m966tcwnv5"
        }
       }
      ]
@@ -1040,26 +1040,26 @@
      "stories": [
       {
        "cat": "Biggest Story",
-       "text": "Eagles lose 39-38 in Arizona after blowing a late lead",
-       "summary": "The Eagles led by 11 in the fourth quarter and fell to the Cardinals, dropping to 4-8. Joe Milton threw two interceptions down the stretch. Arizona backup Kedon Slovis threw for 309 yards and three touchdowns.",
+       "text": "Eagles blow an 11-point lead and lose 39-38 in Arizona",
+       "summary": "Philadelphia led 38-36 with 2:44 left when Joe Milton threw an interception to Mack Wilson Sr. Chad Ryland kicked a 32-yard field goal, and Milton threw a second pick to end it. The Eagles are 4-8 and start a three-game home stand.",
        "source": {
-        "name": "PhiladelphiaEagles.com",
-        "url": "https://www.philadelphiaeagles.com/news/game-recap-eagles-at-cardinals-2026-nfl-week-13-joe-milton-devonta-smith-trey-mcbride-budda-baker"
+        "name": "Philadelphia Inquirer",
+        "url": "https://www.inquirer.com/eagles/cardinals-meltdown-loss-nfl-week-13-joe-milton-defense-20261206.html"
        }
       },
       {
        "cat": "Injury Report",
-       "text": "Trotter out with a concussion in Arizona",
-       "summary": "Linebacker Jeremiah Trotter Jr. left the Cardinals game and was ruled out with a concussion. He must clear the protocol before he can return. Arizona's Slovis also entered the protocol but came back.",
+       "text": "Trotter in concussion protocol, Barkley playing through neck trouble",
+       "summary": "Linebacker Jeremiah Trotter Jr. left with a concussion. Saquon Barkley was on the injury report with a neck injury and has dealt with several stingers this season. The Inquirer also lists Riq Woolen with a soft tissue injury.",
        "source": {
-        "name": "PhiladelphiaEagles.com",
-        "url": "https://www.philadelphiaeagles.com/news/game-recap-eagles-at-cardinals-2026-nfl-week-13-joe-milton-devonta-smith-trey-mcbride-budda-baker"
+        "name": "Philadelphia Inquirer",
+        "url": "https://www.inquirer.com/eagles/cardinals-meltdown-loss-nfl-week-13-joe-milton-defense-20261206.html"
        }
       },
       {
        "cat": "Player Spotlight",
-       "text": "Saquon Barkley runs for 100 in a loss",
-       "summary": "Barkley carried 13 times for 100 yards and two touchdowns, including a 40-yard score. It was his first 100-yard game of the season. DeVonta Smith added four catches for 60 yards and a touchdown.",
+       "text": "Saquon Barkley hits 100 yards for the first time this season",
+       "summary": "Barkley ran 13 times for 100 yards and two touchdowns, including a 40-yarder, his longest of the year. PhillyVoice noted he nearly vanished from the game plan in the second half. The Eagles averaged 5.3 yards per carry.",
        "source": {
         "name": "PhillyVoice",
         "url": "https://www.phillyvoice.com/eagles-cardinals-week-13-report-card-grades-joe-milton-saquon-barkley-analysis-nfl/"
@@ -1067,20 +1067,20 @@
       },
       {
        "cat": "Stat of the Day",
-       "text": "5.3: Eagles yards per carry in Arizona",
-       "summary": "The Eagles averaged 5.3 yards per carry, yet the run game faded in the second half. Allgeier ran for 141 yards for Arizona. Critics also pointed to three first-half timeouts left unused in a key stretch.",
+       "text": "4: Joe Milton's career starts, and two picks sank this one",
+       "summary": "Milton went 15 of 28 for 155 yards with two touchdowns and two fourth-quarter interceptions, per the team's recap. Philadelphia lost the time of possession battle 36:24 to 23:36 and gave up 456 yards. Arizona's Tyler Allgeier ran for 141.",
        "source": {
-        "name": "PhillyVoice",
-        "url": "https://www.phillyvoice.com/eagles-cardinals-week-13-report-card-grades-joe-milton-saquon-barkley-analysis-nfl/"
+        "name": "PhiladelphiaEagles.com",
+        "url": "https://www.philadelphiaeagles.com/news/game-recap-eagles-at-cardinals-2026-nfl-week-13-joe-milton-devonta-smith-trey-mcbride-budda-baker"
        }
       },
       {
        "cat": "What's Next",
-       "text": "Eagles host the Colts on Sunday",
-       "summary": "Philadelphia plays Indianapolis at home on Sunday, Dec. 13, at 1:00 p.m. ET on Fox, per a league schedule listing. The Eagles need a clean fourth quarter after the Arizona collapse.",
+       "text": "Eagles host the Colts on Sunday at 1 p.m. ET",
+       "summary": "Philadelphia opens a three-game home stand against Indianapolis in Week 14 on Fox. The Colts are 3-9. The Eagles need cleaner tackling and a steadier fourth quarter from Milton.",
        "source": {
-        "name": "NFL-Schedule.com",
-        "url": "https://www.nfl-schedule.com/weeks/week-14"
+        "name": "Philadelphia Inquirer",
+        "url": "https://www.inquirer.com/eagles/cardinals-meltdown-loss-nfl-week-13-joe-milton-defense-20261206.html"
        }
       }
      ]
@@ -1089,51 +1089,51 @@
      "abbr": "WAS",
      "name": "Washington Commanders",
      "record": "5-6-1",
-     "headline": "Titans end Washington's three-game run",
+     "headline": "Daniels' MRI is clean after Titans loss",
      "stories": [
       {
        "cat": "Biggest Story",
-       "text": "Titans snap Commanders' win streak 27-20",
-       "summary": "Tennessee beat Washington 27-20 and ended a three-game Commanders winning streak. Washington is 5-6-1, second in the NFC East and two games behind the Giants. Cam Ward threw for 285 yards and two touchdowns.",
+       "text": "Commanders lose to the Titans and fall under .500",
+       "summary": "Washington lost 27-20 at Tennessee and sits at 5-6-1. The Commanders trail the NFC East lead by two games after the Giants also lost. Tennessee entered 2-10.",
        "source": {
-        "name": "ABC News (AP)",
-        "url": "https://abcnews.com/Sports/wireStory/cam-ward-sparks-titans-83-yard-td-play-138708491"
+        "name": "WJLA",
+        "url": "https://wjla.com/sports/washington-commanders/qb-jayden-daniels-to-get-monday-tests-after-left-ankle-injury-vs-titans"
        }
       },
       {
        "cat": "Injury Report",
-       "text": "Daniels' MRI is clean, QB expects to play Sunday",
-       "summary": "Jayden Daniels sprained an ankle against the Titans, and Dan Quinn said the MRI came back clean. Daniels left the stadium in a walking boot. He is expected to practice this week and play against the Texans.",
+       "text": "Daniels' MRI comes back clean, and he should practice this week",
+       "summary": "Jayden Daniels sprained his left ankle on the opening drive and left after nine snaps. Coach Dan Quinn said the MRI came back clean Monday and Daniels will practice. He is on track to start against Houston if nothing changes.",
        "source": {
-        "name": "ProFootballRumors",
-        "url": "https://www.profootballrumors.com/2026/12/jayden-daniels-avoids-major-injury-on-track-for-week-14"
+        "name": "The Fantasy Footballers",
+        "url": "https://www.thefantasyfootballers.com/news/651984/jayden-daniels-will-practice-after-mri-yields-good-news/"
        }
       },
       {
        "cat": "Player Spotlight",
-       "text": "Marcus Mariota steps in and scores on the ground",
-       "summary": "Mariota replaced the injured Daniels and led Washington to 13 straight points. He ran 20 yards for a touchdown early in the fourth quarter. He also fumbled while escaping pressure, which led to a Titans score.",
+       "text": "Marcus Mariota steps in and leads two comebacks",
+       "summary": "Mariota replaced Daniels in the first quarter and rallied Washington from a 10-point deficit twice. He ran for a 20-yard touchdown. A fumble while escaping pressure set up Tennessee's final score.",
        "source": {
         "name": "Commanders.com",
-        "url": "https://commanders.com/news/instant-analysis-commanders-titans-week-13-2026"
+        "url": "https://www.commanders.com/news/instant-analysis-commanders-titans-week-13-2026"
        }
       },
       {
        "cat": "Stat of the Day",
-       "text": "174: Carnell Tate's receiving yards by halftime",
-       "summary": "The Titans receiver finished with 187 yards on six catches, and 174 came in the first half. Tennessee's Tony Pollard carried 37 times for 105 yards to close out the win. Washington's offense never found a rhythm without Daniels.",
+       "text": "0 for 6: Washington's third-down record against Tennessee",
+       "summary": "The Commanders converted none of six third downs, according to the team's instant analysis. They scored only 3 points in the first half. Carnell Tate had 174 receiving yards in the first half for the Titans.",
        "source": {
-        "name": "ABC News (AP)",
-        "url": "https://abcnews.com/Sports/wireStory/cam-ward-sparks-titans-83-yard-td-play-138708491"
+        "name": "Commanders.com",
+        "url": "https://www.commanders.com/news/instant-analysis-commanders-titans-week-13-2026"
        }
       },
       {
        "cat": "What's Next",
-       "text": "Commanders host the Texans on Sunday",
-       "summary": "Washington hosts Houston at Northwest Stadium on Sunday, Dec. 13, at 1:00 p.m. ET on CBS, per a league schedule listing. The Commanders need a win to keep their playoff hopes alive.",
+       "text": "Commanders host the Texans on Sunday at 1 p.m. ET",
+       "summary": "Washington plays Houston at Northwest Stadium in Week 14 on CBS. Houston is 5-7. The Commanders need a win to keep playoff hopes alive, and Daniels' ankle is the key question.",
        "source": {
-        "name": "NFL-Schedule.com",
-        "url": "https://www.nfl-schedule.com/weeks/week-14"
+        "name": "Commanders.com",
+        "url": "https://www.commanders.com/news/instant-analysis-commanders-titans-week-13-2026"
        }
       }
      ]
@@ -1148,30 +1148,30 @@
      "abbr": "CHI",
      "name": "Chicago Bears",
      "record": "10-2",
-     "headline": "Bears win seven straight, lead the North",
+     "headline": "Bears win seventh straight, reach 10-2",
      "stories": [
       {
        "cat": "Biggest Story",
-       "text": "Bears win seventh straight, 27-9 over Jaguars",
-       "summary": "Chicago beat Jacksonville 27-9 in the rain at Soldier Field and moved to 10-2. The Bears led only 10-9 at halftime, then pulled away behind three touchdown passes from Caleb Williams. Seven straight wins put them in control of the NFC North race.",
+       "text": "Bears beat Jaguars 27-9 for seventh straight win",
+       "summary": "Chicago trailed 9-0 in the rain at Soldier Field, then took a 10-9 halftime lead and pulled away. The 10-2 record is the team's first 10-win start since 2006. The Bears hold the No. 2 seed in the NFC.",
        "source": {
-        "name": "Pro Football Network",
-        "url": "https://www.profootballnetwork.com/bears-playoff-picture-week-13-2026/"
+        "name": "Chicago Sun-Times",
+        "url": "https://chicago.suntimes.com/bears/2026/12/06/bears-jaguars-10-9-halftime-caleb-williams-thaw-rome-odunze-trevor-lawrence-score"
        }
       },
       {
        "cat": "Injury Report",
-       "text": "Loveland and Gordon sat out as Williams played through a finger injury",
-       "summary": "Before the Jaguars game, tight end Colston Loveland was projected out with a sprained MCL in his left knee. Cornerback Kyler Gordon, who has a shoulder problem, had missed two straight games. Williams practiced with an injury to a finger on his right throwing hand, and the Bears saw no reason he would miss time. That report is from Dec. 2, so check this week's practice reports.",
+       "text": "Williams plays through a torn finger ligament",
+       "summary": "Caleb Williams hurt a ligament in his right middle finger against Detroit and expects four to six weeks of healing. He will wear tape on game days. Tight end Colston Loveland (knee) and cornerback Kyler Gordon (shoulder) both sat out Week 13 and remain unsettled for Miami.",
        "source": {
-        "name": "Chicago Sun-Times",
-        "url": "https://chicago.suntimes.com/bears/2026/12/02/bears-injury-report-kyler-gordon-colston-loveland-jaguars-nfl"
+        "name": "DraftKings Network",
+        "url": "https://dknetwork.draftkings.com/2026/12/08/nfl-injury-report-week-14/"
        }
       },
       {
        "cat": "Player Spotlight",
-       "text": "Williams thaws late, throws three touchdowns",
-       "summary": "Caleb Williams finished 17 of 34 for 234 yards and three touchdowns with no interceptions after a sloppy start. Two of the scores went to Rome Odunze, from 49 and 44 yards. Williams has been playing with tape on a finger of his throwing hand.",
+       "text": "Odunze scores twice, from 49 and 44 yards",
+       "summary": "Rome Odunze opened the Bears' scoring with a 49-yard touchdown and added a 44-yarder late. He also caught a 19-yard third-down pass. Williams finished 17 of 34 for 234 yards and three touchdowns with no turnovers.",
        "source": {
         "name": "Chicago Sun-Times",
         "url": "https://chicago.suntimes.com/bears/2026/12/06/bears-jaguars-10-9-halftime-caleb-williams-thaw-rome-odunze-trevor-lawrence-score"
@@ -1179,20 +1179,20 @@
       },
       {
        "cat": "Stat of the Day",
-       "text": "3: interceptions of Trevor Lawrence by the Bears",
-       "summary": "The Bears intercepted Trevor Lawrence three times, and cornerback Jaylon Johnson had two of them. The defense held Jacksonville to nine points. Chicago has now won seven games in a row.",
+       "text": "6: Bears punts on their first six drives",
+       "summary": "Chicago punted on each of its first six possessions, tying a Ben Johnson high as Bears coach. The defense bridged the gap with four takeaways, including a Clark Phillips interception on Jacksonville's first snap of the third quarter.",
        "source": {
-        "name": "Pro Football Network",
-        "url": "https://www.profootballnetwork.com/bears-playoff-picture-week-13-2026/"
+        "name": "Chicago Sun-Times",
+        "url": "https://chicago.suntimes.com/bears/2026/12/06/bears-jaguars-10-9-halftime-caleb-williams-thaw-rome-odunze-trevor-lawrence-score"
        }
       },
       {
        "cat": "What's Next",
-       "text": "Bears head to Miami on Sunday",
-       "summary": "Chicago plays at Miami on Sunday, Dec. 13, at 1:00 p.m. ET on CBS. The Bears will try to stretch the winning streak to eight. Watch the status of Loveland and Gordon during the week.",
+       "text": "At Dolphins on Sunday, 1:00 p.m. ET on CBS",
+       "summary": "Chicago travels to Miami for Week 14 and then plays at Buffalo in Week 15. Watch Williams' finger and whether Loveland and Gordon return. The Bears have a Week 10 bye already behind them.",
        "source": {
-        "name": "CBS Sports",
-        "url": "https://www.cbssports.com/nfl/schedule/2026/regular/14/"
+        "name": "DraftKings Network",
+        "url": "https://dknetwork.draftkings.com/2026/12/08/nfl-injury-report-week-14/"
        }
       }
      ]
@@ -1201,51 +1201,51 @@
      "abbr": "DET",
      "name": "Detroit Lions",
      "record": "9-3",
-     "headline": "Lions beat Falcons but lose Sewell, Gibbs hurt",
+     "headline": "Lions win ugly, then check the injury list",
      "stories": [
       {
        "cat": "Biggest Story",
-       "text": "Lions hold off Falcons 20-12, improve to 9-3",
-       "summary": "Detroit beat Atlanta 20-12 on Sunday. Jared Goff threw for 258 yards and a touchdown, and the defense forced two turnovers. The win came with a cost: two of the team's best offensive players left hurt.",
+       "text": "Lions beat Falcons 20-12 but lose key players",
+       "summary": "Detroit's defense held Atlanta to 282 yards and 1 of 12 on third down, and Devin White and Kerby Joseph each intercepted Andy Dalton after Michael Penix Jr. left early. The win came at a price, with Penei Sewell carted off and Aidan Hutchinson already done for the year.",
        "source": {
-        "name": "DetroitLions.com",
-        "url": "https://www.detroitlions.com/news/recap-lions-at-falcons-goff-gibbs-joseph"
+        "name": "Yahoo Sports",
+        "url": "https://sports.yahoo.com/nfl/articles/learned-lions-20-12-win-114500470.html"
        }
       },
       {
        "cat": "Injury Report",
-       "text": "Sewell leaves with knee injury, Gibbs rolls ankle",
-       "summary": "Tackle Penei Sewell was carted off with a right knee injury in the first quarter and did not return. The recap also reports a team belief that it is a sprained MCL, which has not been confirmed in the sources checked. Running back Jahmyr Gibbs hurt his ankle in the fourth quarter. Reports differ on his exit: one says he was carted off, while another says he briefly returned and tested the ankle on the sideline. No update past Sunday was available.",
+       "text": "Sewell's MCL sprain and Gibbs' ankle top the list",
+       "summary": "Left tackle Penei Sewell is expected to miss the rest of the regular season with an MCL injury, with a possible playoff return. Jahmyr Gibbs has a low ankle sprain and is day-to-day after leaving in the fourth quarter. Hutchinson (torn ACL) and Jack Campbell (neck) are on injured reserve.",
        "source": {
-        "name": "WXYZ Detroit",
-        "url": "https://www.wxyz.com/sports/jahmyr-gibbs-penei-sewell-carted-off-the-field-in-lions-vs-falcons-game"
+        "name": "DraftKings Network",
+        "url": "https://dknetwork.draftkings.com/2026/12/08/nfl-injury-report-week-14/"
        }
       },
       {
        "cat": "Player Spotlight",
-       "text": "Gibbs sets Lions single-season rushing touchdown record",
-       "summary": "Jahmyr Gibbs scored on a 3-yard run, his 17th rushing touchdown of the season and a Lions single-season record. He also caught five passes for 91 yards and ran for 34 before the ankle injury.",
+       "text": "Gibbs piles up 125 scrimmage yards and a score",
+       "summary": "Jahmyr Gibbs ran 17 times for just 34 yards but finished with 125 yards from scrimmage and a touchdown. That beat Atlanta star Bijan Robinson's 92. Gibbs said his fourth-quarter ankle scare did not hurt the bone.",
        "source": {
-        "name": "DetroitLions.com",
-        "url": "https://www.detroitlions.com/news/recap-lions-at-falcons-goff-gibbs-joseph"
+        "name": "Yahoo Sports",
+        "url": "https://sports.yahoo.com/nfl/articles/learned-lions-20-12-win-114500470.html"
        }
       },
       {
        "cat": "Stat of the Day",
-       "text": "18: rushing yards for Bijan Robinson on 15 carries",
-       "summary": "Detroit's defense bottled up Atlanta's Bijan Robinson, who gained 18 yards on 15 carries. Devin White had a sack, an interception and a tackle for loss. Kerby Joseph added his first interception of the year late in the fourth quarter.",
+       "text": "180: Lions plays of 10 or more yards, most in the NFL",
+       "summary": "Detroit's offense leads the league in chunk plays. The team's own stats column also lists Atlanta's Robinson held to 18 rushing yards on 15 carries, and only 8 giveaways all season for the Lions.",
        "source": {
-        "name": "DetroitLions.com",
-        "url": "https://www.detroitlions.com/news/recap-lions-at-falcons-goff-gibbs-joseph"
+        "name": "Detroit Lions",
+        "url": "https://www.detroitlions.com/news/twentyman-5-stats-that-stand-out-following-lions-week-13-victory-x5403"
        }
       },
       {
        "cat": "What's Next",
-       "text": "Lions host Titans on Sunday",
-       "summary": "Detroit hosts Tennessee on Sunday, Dec. 13, at 1:00 p.m. ET on FOX. The Titans are 2-10 per the Lions' recap. The big question is who protects Goff's blind side if Sewell cannot play.",
+       "text": "Titans at Ford Field Sunday, 1:00 p.m. ET on Fox",
+       "summary": "Detroit hosts Tennessee in Week 14. Watch who protects Jared Goff's blindside without Sewell, and whether Gibbs plays. Quarterback Cam Ward is a tougher test than Atlanta's backup.",
        "source": {
-        "name": "CBS Sports",
-        "url": "https://www.cbssports.com/nfl/schedule/2026/regular/14/"
+        "name": "DraftKings Network",
+        "url": "https://dknetwork.draftkings.com/2026/12/08/nfl-injury-report-week-14/"
        }
       }
      ]
@@ -1254,51 +1254,51 @@
      "abbr": "GB",
      "name": "Green Bay Packers",
      "record": "7-5",
-     "headline": "Love throws for 344 as Packers beat Saints",
+     "headline": "Love throws for 344 in win at New Orleans",
      "stories": [
       {
        "cat": "Biggest Story",
        "text": "Packers beat Saints 33-20 to move to 7-5",
-       "summary": "Green Bay won 33-20 at the Superdome and improved to 7-5. Jordan Love threw three touchdown passes, and the Packers sealed the game late with a recovered kickoff fumble. New Orleans has lost four straight.",
+       "summary": "Green Bay was tied 10-10 at halftime, then pulled away behind Jordan Love's three touchdown passes and four Smack field goals. The Packers bounced back from a Week 12 loss to the Rams.",
        "source": {
-        "name": "NewOrleansSaints.com",
-        "url": "https://www.neworleanssaints.com/game-day/2026/reg-week13/packers-at-saints/recap"
+        "name": "Packers.com",
+        "url": "https://www.packers.com/news/packers-saints-in-game-updates-week-13-2026"
        }
       },
       {
        "cat": "Injury Report",
-       "text": "Parsons, Watson and Golden were limited before the Saints game",
-       "summary": "Ahead of Week 13, Micah Parsons (knee), Christian Watson (concussion and rib) and Matthew Golden (ankle) were limited in practice. Javon Bullard (neck) and Lukas Van Ness (toe) did not practice Thursday. All of those listings are from Dec. 3, and the final game designations were not shown, so check this week's reports.",
+       "text": "Banks hurts elbow, Zeitler's back keeps him out",
+       "summary": "Right guard Aaron Banks left with an elbow injury in the third quarter and did not return. Kevin Zeitler missed the game with back and ankle problems. Travis Glover filled in at right guard. Jayden Reed, Edgerrin Cooper and Javon Hargrave are done for the season.",
        "source": {
-        "name": "Packers.com",
-        "url": "https://www.packers.com/news/packers-saints-injury-report-dec-3-2026"
+        "name": "Yahoo Sports",
+        "url": "https://sports.yahoo.com/nfl/articles/bills-vs-packers-injury-buffalo-124004267.html"
        }
       },
       {
        "cat": "Player Spotlight",
-       "text": "Parsons posts two sacks in second game back from ACL tear",
-       "summary": "Micah Parsons had two sacks and five pressures against New Orleans. He has three sacks in 61 snaps since returning from a torn ACL. Matthew Golden (1,028 yards) and Christian Watson both topped 1,000 receiving yards for the season.",
+       "text": "Love goes 19 of 31 for 344 yards and 3 touchdowns",
+       "summary": "Jordan Love posted a 118.2 rating with one interception. Matthew Golden caught six passes for 136 yards and a score, Watson added four for 103 and a touchdown, and both passed 1,000 yards for the season.",
        "source": {
-        "name": "Yahoo Sports",
-        "url": "https://sports.yahoo.com/nfl/articles/packers-winners-losers-week-13-233111908.html"
+        "name": "Packers.com",
+        "url": "https://www.packers.com/news/packers-saints-in-game-updates-week-13-2026"
        }
       },
       {
        "cat": "Stat of the Day",
-       "text": "344: Jordan Love's passing yards in the win",
-       "summary": "Love completed 19 of 31 passes for 344 yards, three touchdowns and one interception. The Packers needed every yard, as Saints backs Travis Etienne Jr. and Audric Estime each ran for more than 100.",
+       "text": "7: Xavier McKinney's league-leading interceptions",
+       "summary": "McKinney picked off a pass near the goal line in the fourth quarter. Green Bay took the ball away three times, and Micah Parsons added two of the defense's four sacks.",
        "source": {
-        "name": "NewOrleansSaints.com",
-        "url": "https://www.neworleanssaints.com/game-day/2026/reg-week13/packers-at-saints/recap"
+        "name": "Packers.com",
+        "url": "https://www.packers.com/news/packers-saints-in-game-updates-week-13-2026"
        }
       },
       {
        "cat": "What's Next",
-       "text": "Packers host Bills on Sunday Night Football",
-       "summary": "Green Bay hosts Buffalo on Sunday, Dec. 13, at 8:20 p.m. ET on NBC. Yahoo lists the Bills at 10-1. Watch how Parsons and the pass rush handle that offense.",
+       "text": "Bills at Lambeau Sunday, 8:20 p.m. ET on NBC",
+       "summary": "Green Bay hosts Buffalo on Sunday night. Watch the right guard spot, where Banks and Zeitler are both uncertain. The Packers play at Chicago on Christmas Day after Miami.",
        "source": {
-        "name": "CBS Sports",
-        "url": "https://www.cbssports.com/nfl/schedule/2026/regular/14/"
+        "name": "DraftKings Network",
+        "url": "https://dknetwork.draftkings.com/2026/12/08/nfl-injury-report-week-14/"
        }
       }
      ]
@@ -1307,51 +1307,51 @@
      "abbr": "MIN",
      "name": "Minnesota Vikings",
      "record": "9-3",
-     "headline": "Jefferson's 219 yards lead Vikings past Panthers",
+     "headline": "Vikings lose Van Ginkel for the season",
      "stories": [
       {
        "cat": "Biggest Story",
-       "text": "Vikings beat Panthers 30-17 to improve to 9-3",
-       "summary": "Minnesota beat Carolina 30-17 at U.S. Bank Stadium and moved to 9-3 with five games left. The offense piled up 499 yards, its best total since December 2022. A 9-3 record currently holds the No. 6 seed, per Athlon.",
+       "text": "Van Ginkel needs season-ending shoulder surgery",
+       "summary": "The Vikings' sack leader hurt the shoulder in Sunday's win over Carolina. Kevin O'Connell called it unfortunate news and said Van Ginkel has been one of the team's best players. Kyle Van Noy is expected to take his role.",
        "source": {
-        "name": "Athlon Sports",
-        "url": "https://athlonsports.com/nfl/vikings-week-13-stock-report-justin-jefferson-panthers"
+        "name": "Yahoo Sports",
+        "url": "https://sports.yahoo.com/nfl/articles/vikings-kevin-o-connell-drops-183946069.html"
        }
       },
       {
        "cat": "Injury Report",
-       "text": "Cashman and Rodgers are out, Darrisaw played through shoulder",
-       "summary": "Left tackle Christian Darrisaw played 73 snaps despite a questionable tag for a shoulder injury. Linebacker Blake Cashman was out again, and Isaiah Rodgers was out. Rodgers' status for Thursday is unclear.",
+       "text": "Rodgers, Cashman and Addison head the Thursday list",
+       "summary": "Cornerback Isaiah Rodgers (thigh) missed practice Monday and Tuesday. Linebacker Blake Cashman (back) was limited both days, and receiver Jordan Addison (thumb) and tackle Christian Darrisaw (shoulder) went from limited to full. Official designations come Wednesday.",
        "source": {
-        "name": "Athlon Sports",
-        "url": "https://athlonsports.com/nfl/vikings-week-13-stock-report-justin-jefferson-panthers"
+        "name": "Vikings.com",
+        "url": "https://www.vikings.com/news/patriots-injury-report-week-14-2026-nfl-season"
        }
       },
       {
        "cat": "Player Spotlight",
-       "text": "Jefferson sets career high with 13 catches",
-       "summary": "Justin Jefferson caught 13 passes for 219 yards, including a 64-yard touchdown. Kirk Cousins went 28 of 42 for 382 yards, two touchdowns and one interception. Kicker Will Reichard hit three field goals but missed a 46-yarder late.",
+       "text": "Jefferson catches 13 passes for 219 yards and a score",
+       "summary": "Justin Jefferson scored a touchdown on 19 targets in Week 13. He has 37 catches on 54 targets in the four games since Kirk Cousins arrived. Minnesota has lost only one of Cousins' four starts.",
        "source": {
-        "name": "Yahoo Sports",
-        "url": "https://sports.yahoo.com/nfl/articles/studs-duds-vikings-win-over-222544866.html"
+        "name": "SI",
+        "url": "https://www.si.com/betting/vikings-vs-patriots-prediction-odds-spread-injuries-trends-for-nfl-week-14-2026"
        }
       },
       {
        "cat": "Stat of the Day",
-       "text": "499: Vikings yards, most since December 2022",
-       "summary": "Minnesota gained 499 yards against Carolina. Jefferson was targeted 19 times and averaged 4.98 yards per route run. Cornerback Byron Murphy Jr. allowed 12 yards on three catches and leads the team with five interceptions.",
+       "text": "10: sacks from Van Ginkel, tops on the Vikings",
+       "summary": "Van Ginkel started all 12 games with 33 tackles, 10 tackles for loss, 20 quarterback hits and three forced fumbles. Minnesota now leans on Dallas Turner, Kyle Van Noy and Chaz Chambliss on the edge.",
        "source": {
-        "name": "Athlon Sports",
-        "url": "https://athlonsports.com/nfl/vikings-week-13-stock-report-justin-jefferson-panthers"
+        "name": "NBC Sports",
+        "url": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/report-andrew-van-ginkel-to-have-season-ending-shoulder-surgery"
        }
       },
       {
        "cat": "What's Next",
-       "text": "Vikings visit Patriots on Thursday night",
-       "summary": "Minnesota plays at New England on Thursday, Dec. 10, at 8:15 p.m. ET on Amazon Prime Video. It is a short week, so the injury list matters. The Vikings also still have the Lions and Bears ahead, per Yahoo.",
+       "text": "At Patriots Thursday, 8:15 p.m. ET on Prime Video",
+       "summary": "Minnesota (9-3) visits New England (7-5) at Gillette Stadium. Patriots quarterback Drake Maye is out with a fibula injury, so Tommy DeVito starts. Watch how the Vikings' pass rush looks without Van Ginkel.",
        "source": {
-        "name": "CBS Sports",
-        "url": "https://www.cbssports.com/nfl/schedule/2026/regular/14/"
+        "name": "SI",
+        "url": "https://www.si.com/betting/vikings-vs-patriots-prediction-odds-spread-injuries-trends-for-nfl-week-14-2026"
        }
       }
      ]
@@ -1366,51 +1366,51 @@
      "abbr": "ATL",
      "name": "Atlanta Falcons",
      "record": "3-9",
-     "headline": "Five straight losses and Penix hurt",
+     "headline": "Penix is out, Dalton gets the Browns",
      "stories": [
       {
        "cat": "Biggest Story",
-       "text": "Falcons drop fifth straight, 20-12 to Detroit",
-       "summary": "Atlanta fell to 3-9 at home against the Lions. The offense converted one of 12 third downs and gained 282 yards. Detroit improved to 9-3 behind Jared Goff's 258 passing yards and no turnovers.",
+       "text": "Falcons turn to Dalton as Penix sits out Cleveland",
+       "summary": "Michael Penix Jr. will not play Sunday while he gets more opinions on his left shoulder. He hurt it on the first series of the 20-12 loss to Detroit. Coach Kevin Stefanski would not share the MRI results or say whether the injury ends Penix's season. Andy Dalton is set to start, which would make him Atlanta's third different starter this year.",
        "source": {
-        "name": "Atlanta Journal-Constitution",
-        "url": "https://www.ajc.com/sports/2026/12/falcons-fall-to-lions-in-fifth-straight-loss-as-penix-exits-with-injury/"
+        "name": "AJC",
+        "url": "https://www.ajc.com/sports/2026/12/falcons-qb-penix-out-browns/"
        }
       },
       {
        "cat": "Injury Report",
-       "text": "Penix heads for an MRI on his throwing shoulder",
-       "summary": "Michael Penix Jr. hurt his left shoulder early against Detroit, went to the locker room and later returned to the sideline with his arm in a sling. He had been questionable with a back injury. Coach Kevin Stefanski had no update on how long he will be out. If Penix can't go, Andy Dalton starts and undrafted rookie Jack Strand backs him up.",
+       "text": "Penix shoulder questions drag into Browns week",
+       "summary": "Penix took a sack from Devin White on the opening series, stayed for two more plays and then came out. Stefanski called it unfair to guess at a timeline. The league injury list also carries receiver Jahan Dotson (hamstring), receiver Beaux Collins (concussion), tight end Austin Hooper (head) and safety Sydney Brown (calf), all without a status yet.",
        "source": {
-        "name": "Atlanta Journal-Constitution",
-        "url": "https://www.ajc.com/sports/2026/12/falcons-lose-qb-michael-penix-jr-to-shoulder-injury-in-game-against-lions/"
+        "name": "ESPN",
+        "url": "https://www.espn.com/nfl/story/_/id/50704717/falcons-quarterback-michael-penix-suffers-shoulder-injury"
        }
       },
       {
        "cat": "Player Spotlight",
-       "text": "Bijan Robinson breaks Clinton Portis scrimmage mark",
-       "summary": "Robinson ran for 18 yards and caught passes for 74 more, giving him 92 scrimmage yards against the Lions. That pushed him past Clinton Portis for the most scrimmage yards before age 25 in NFL history. Atlanta's offense still sputtered around him.",
+       "text": "Dalton steps in and throws 40 times",
+       "summary": "Dalton replaced Penix against the Lions and finished 23 of 40 for 253 yards, one touchdown and two interceptions. The veteran now takes the first-team snaps in Cleveland. Undrafted rookie Jack Strand is the backup if Penix stays inactive.",
        "source": {
-        "name": "Atlanta Journal-Constitution",
-        "url": "https://www.ajc.com/sports/2026/12/falcons-fall-to-lions-in-fifth-straight-loss-as-penix-exits-with-injury/"
+        "name": "AJC",
+        "url": "https://www.ajc.com/sports/2026/12/falcons-qb-penix-out-browns/"
        }
       },
       {
        "cat": "Stat of the Day",
-       "text": "1-of-12: Atlanta's third-down day against Detroit",
-       "summary": "The Falcons moved the ball for 282 yards but stalled on nearly every third down. Andy Dalton went 23 of 40 for 253 yards with one touchdown and two interceptions after taking over for Penix. The Lions held the drives short and won by eight.",
+       "text": "9 interceptions: Penix's last four games",
+       "summary": "Penix has thrown nine interceptions and one touchdown pass across Atlanta's last four games, and the Falcons lost all four. For the year he has 1,905 yards, 10 touchdowns and 10 interceptions on 61.2 percent passing. The Detroit loss ended the franchise's ninth straight losing season, its longest run.",
        "source": {
-        "name": "Atlanta Journal-Constitution",
-        "url": "https://www.ajc.com/sports/2026/12/falcons-fall-to-lions-in-fifth-straight-loss-as-penix-exits-with-injury/"
+        "name": "ESPN",
+        "url": "https://www.espn.com/nfl/story/_/id/50704717/falcons-quarterback-michael-penix-suffers-shoulder-injury"
        }
       },
       {
        "cat": "What's Next",
-       "text": "Falcons visit Browns, quarterback in question",
-       "summary": "Atlanta plays at Cleveland on Sunday, Dec. 13, at 1 p.m. ET on CBS (regional). Watch the quarterback news first: Penix's MRI result decides whether Dalton starts.",
+       "text": "Falcons visit Browns on Sunday at 1 p.m. ET",
+       "summary": "Atlanta plays at Cleveland on Sunday, Dec. 13, with CBS carrying the game. Watch how Dalton handles the early downs and whether the offense can fix its third-down problems. The Falcons have lost five in a row.",
        "source": {
-        "name": "DIRECTV (American TV)",
-        "url": "https://www.americantv.com/how-to-watch-falcons-vs-browns-on-directv.php"
+        "name": "AJC",
+        "url": "https://www.ajc.com/sports/2026/12/falcons-qb-penix-out-browns/"
        }
       }
      ]
@@ -1419,51 +1419,51 @@
      "abbr": "CAR",
      "name": "Carolina Panthers",
      "record": "6-6",
-     "headline": "Panthers fall in Minnesota, split at 6-6",
+     "headline": "Young rallies, Saints visit Sunday",
      "stories": [
       {
        "cat": "Biggest Story",
-       "text": "Panthers lose 30-17 at Minnesota, drop to 6-6",
-       "summary": "Carolina scored nothing in the first half and got all 17 of its points after halftime. Minnesota piled up 499 yards, and Kirk Cousins threw for 382. The Panthers had led the division by three games after Week 12.",
+       "text": "Panthers dig a 20-0 hole and lose to Minnesota",
+       "summary": "Carolina fell 30-17 and saw a three-game winning streak end. The Panthers trailed 20-0 at halftime. Coach Dave Canales said the team did not bring its week of preparation into the first half and pointed to defensive communication, missed assignments and penalties.",
        "source": {
-        "name": "FOX Sports",
-        "url": "https://www.foxsports.com/nfl/week-13-carolina-panthers-vs-minnesota-vikings-dec-06-2026-game-boxscore-11308?tab=matchupv2"
+        "name": "SI",
+        "url": "https://www.si.com/nfl/panthers/onsi/panthers-get-reality-check-after-costly-loss-to-vikings-01m973qq383s"
        }
       },
       {
        "cat": "Injury Report",
-       "text": "Young, Phillips among Panthers on the report",
-       "summary": "The injury report posted Dec. 4 listed quarterback Bryce Young with a foot issue as a full practice participant. Linebacker Jaelan Phillips and tight ends Darren Waller and Tommy Tremble were limited with knee problems. Tackles Rasheed Walker (groin) and Monroe Freeling (knee) were questionable. Check Wednesday's report for the Saints game.",
+       "text": "Panthers report a clean lineup before Saints week",
+       "summary": "The league injury list shows no active Panthers injuries affecting the lineup, only players on reserve lists. Neither the Minnesota recaps nor the Monday coverage mention a new injury. Carolina can head into the divisional game with its starters.",
        "source": {
-        "name": "TeamRankings",
-        "url": "https://www.teamrankings.com/nfl/matchup/saints-panthers-week-14-2026/injuries"
+        "name": "DraftKings Network",
+        "url": "https://dknetwork.draftkings.com/2026/12/08/nfl-injury-report-week-14/"
        }
       },
       {
        "cat": "Player Spotlight",
-       "text": "Tetairoa McMillan keeps producing in a loss",
-       "summary": "Receiver Tetairoa McMillan caught five passes for 94 yards and a 15-yard touchdown against Minnesota, then took the two-point conversion in as well. Bryce Young went 23 of 38 for 255 yards and two touchdowns with no interceptions. Most of it came after the game was out of reach.",
+       "text": "Bryce Young erases a cold first half",
+       "summary": "Young was 4 of 9 for 23 yards at halftime, then finished with 255 passing yards and two touchdowns. Both scores came in the fourth quarter, to Tetairoa McMillan and Darren Waller. McMillan caught five passes for 94 yards. Against the blitz, Young went 16 of 21 for 192 yards and a score.",
        "source": {
-        "name": "Sports Illustrated",
-        "url": "https://www.si.com/nfl/scoreboard/panthers-vs-vikings-12-6-2026-574"
+        "name": "Yahoo Sports",
+        "url": "https://sports.yahoo.com/nfl/articles/bryce-young-gives-panthers-major-120008016.html"
        }
       },
       {
        "cat": "Stat of the Day",
-       "text": "2 of 10: Carolina's third-down trouble in Minnesota",
-       "summary": "The Panthers held the ball for just 23:27 and managed 55 rushing yards. Their only points before the fourth quarter came on a 28-yard field goal. Penalties cost them 50 yards on seven flags.",
+       "text": "45: Carolina's first-half yards at Minnesota",
+       "summary": "The Panthers gained 45 yards and scored no points before halftime. Minnesota had 341 yards and 20 points by the break. Justin Jefferson finished with 13 catches for 219 yards.",
        "source": {
-        "name": "Sports Illustrated",
-        "url": "https://www.si.com/nfl/scoreboard/panthers-vs-vikings-12-6-2026-574"
+        "name": "SI",
+        "url": "https://www.si.com/nfl/panthers/onsi/panthers-get-reality-check-after-costly-loss-to-vikings-01m973qq383s"
        }
       },
       {
        "cat": "What's Next",
-       "text": "Saints visit Charlotte for division game",
-       "summary": "Carolina hosts New Orleans on Sunday, Dec. 13, at 1 p.m. ET on CBS at Bank of America Stadium. The Saints lead the all-time regular-season series 31-28.",
+       "text": "Panthers host Saints on Sunday at 1 p.m. ET",
+       "summary": "Carolina hosts New Orleans at Bank of America Stadium on CBS. The Panthers want a faster start after the Minnesota first half. The Saints are 3-9 and will likely start Spencer Rattler.",
        "source": {
-        "name": "New Orleans Saints",
-        "url": "https://www.neworleanssaints.com/tickets/2026/saints-at-panthers-tickets-information-history-week-14-december-13-2026"
+        "name": "WRAL",
+        "url": "https://www.wral.com/sports/panthers-regroup-vikings-look-ahead-to-saints-december-2026/"
        }
       }
      ]
@@ -1472,51 +1472,51 @@
      "abbr": "NO",
      "name": "New Orleans Saints",
      "record": "3-9",
-     "headline": "Saints lose a fourth straight to Green Bay",
+     "headline": "Saints run for 246 but lose again",
      "stories": [
       {
        "cat": "Biggest Story",
-       "text": "Packers beat Saints 33-20, fourth straight loss",
-       "summary": "Jordan Love threw for 344 yards and three touchdowns as Green Bay beat New Orleans in the Superdome. The Saints fell to 3-9 and lost their fourth in a row. Spencer Rattler started in place of the injured Tyler Shough.",
+       "text": "Three mistakes cost Saints 21 points in loss to Green Bay",
+       "summary": "New Orleans lost 33-20 to the Packers. An aborted snap by Erik McCoy, a kickoff face mask and a roughing penalty each fed a Green Bay score. Spencer Rattler threw an interception at the 2-yard line in the fourth quarter with the Saints down 10.",
        "source": {
-        "name": "New Orleans Saints",
-        "url": "https://www.neworleanssaints.com/news/green-bay-packers-vs-new-orleans-saints-2026-week-13-game-recap"
+        "name": "Yahoo Sports",
+        "url": "https://sports.yahoo.com/nfl/articles/saints-mistakes-cost-21-points-225700209.html"
        }
       },
       {
        "cat": "Injury Report",
-       "text": "Shough out indefinitely with AC joint injury",
-       "summary": "Tyler Shough has a right shoulder AC joint injury from the Nov. 29 loss at Cincinnati. Coach Kellen Moore said he will miss at least a few weeks and gave no timetable, and the Saints are not putting him on injured reserve. Shough said surgery is a possibility if the shoulder does not respond. Barion Brown (knee) and running back CJ Donaldson also left Sunday's game hurt.",
+       "text": "Shough out for weeks with shoulder injury",
+       "summary": "Tyler Shough has an AC joint injury in his right shoulder from the Bengals game. Coach Kellen Moore said the team will not place him on injured reserve, but he will miss at least a few weeks. Cornerbacks Martin Emerson Jr. (shin) and Quincy Riley (back) missed the Packers game.",
        "source": {
-        "name": "TSN",
-        "url": "https://www.tsn.ca/nfl/article/saints-dont-plan-to-put-qb-shough-on-ir-with-shoulder-injury-n1-50668765/"
+        "name": "ESPN",
+        "url": "https://www.espn.com/nfl/story/_/id/50668765/saints-plan-put-tyler-shough-shoulder-ir"
        }
       },
       {
        "cat": "Player Spotlight",
-       "text": "Travis Etienne posts a season-best 118 yards",
-       "summary": "Etienne led a Saints ground game that ran well all afternoon, finishing with a season-high 118 rushing yards. Audric Estime added 106. Rattler threw two 8-yard touchdown passes but took four sacks, two from Micah Parsons.",
+       "text": "Etienne and Estime each top 100 yards",
+       "summary": "Travis Etienne Jr. ran 17 times for 118 yards, and Audric Estime added 106 yards on 19 carries. Chris Olave had one catch for 9 yards on seven targets, a quiet day for the passing game.",
        "source": {
-        "name": "ABC News (AP)",
-        "url": "https://abcnews.com/Sports/wireStory/jordan-loves-344-yards-3-tds-lift-packers-138709371"
+        "name": "Yahoo Sports",
+        "url": "https://sports.yahoo.com/nfl/articles/saints-mistakes-cost-21-points-225700209.html"
        }
       },
       {
        "cat": "Stat of the Day",
-       "text": "246: Saints' season-high rushing yards in a loss",
-       "summary": "New Orleans ran for 246 yards as a team, its best total of the year. It still lost by 13 because Rattler was sacked four times and threw a fourth-quarter interception to Xavier McKinney. The Saints are 3-9.",
+       "text": "246: Saints rushing yards, a season high",
+       "summary": "The Saints ran 41 times for 246 yards against Green Bay, their best rushing day of the year. They still lost by 13. Early game coverage listed 231 rushing yards, so the final number may shift slightly.",
        "source": {
-        "name": "ABC News (AP)",
-        "url": "https://abcnews.com/Sports/wireStory/jordan-loves-344-yards-3-tds-lift-packers-138709371"
+        "name": "Yahoo Sports",
+        "url": "https://sports.yahoo.com/nfl/articles/saints-mistakes-cost-21-points-225700209.html"
        }
       },
       {
        "cat": "What's Next",
-       "text": "Saints head to Carolina for a division game",
-       "summary": "New Orleans plays at Carolina on Sunday, Dec. 13, at 1 p.m. ET on CBS. The Saints lead the regular-season series 31-28. Shough has no return timetable, so Rattler is the quarterback to expect.",
+       "text": "Saints visit Panthers on Sunday at 1 p.m. ET",
+       "summary": "New Orleans plays at Carolina on CBS. Rattler is expected to keep the quarterback job while Shough rests. Watch whether the running game keeps its pace.",
        "source": {
-        "name": "New Orleans Saints",
-        "url": "https://www.neworleanssaints.com/tickets/2026/saints-at-panthers-tickets-information-history-week-14-december-13-2026"
+        "name": "WRAL",
+        "url": "https://www.wral.com/sports/panthers-regroup-vikings-look-ahead-to-saints-december-2026/"
        }
       }
      ]
@@ -1525,51 +1525,51 @@
      "abbr": "TB",
      "name": "Tampa Bay Buccaneers",
      "record": "4-8",
-     "headline": "Bucs end skid with 20-12 win over LA",
+     "headline": "Bucs end skid, Ravens come next",
      "stories": [
       {
        "cat": "Biggest Story",
-       "text": "Bucs beat Chargers 20-12 to snap three-game skid",
-       "summary": "Tampa Bay improved to 4-8 with a gritty home win. Baker Mayfield scored on a fourth-down sneak that decided the game, and the defense intercepted Justin Herbert twice. Coach Todd Bowles said the team finally played normal football.",
+       "text": "Bucs beat Chargers 20-12 to end three-game skid",
+       "summary": "Tampa Bay moved to 4-8 behind two Justin Herbert interceptions. Baker Mayfield threw a touchdown pass to Bucky Irving and ran in a quarterback sneak for another score. Chase McLaughlin kicked two field goals.",
        "source": {
         "name": "Buccaneers.com",
-        "url": "https://www.buccaneers.com/news/chargers-bucs-week-13-recap-postgame-report-2026"
+        "url": "https://www.buccaneers.com/news/bucs-win-los-angeles-chargers-week-13-2026-score-20-12"
        }
       },
       {
        "cat": "Injury Report",
-       "text": "Antoine Winfield Jr. misses third straight game",
-       "summary": "The star safety sat out with an ankle injury against the Chargers. Receiver Jalen McMillan returned after missing time, and cornerback Josh Hayes was activated from injured reserve. Winfield's status for Baltimore is the one to track this week.",
+       "text": "Winfield's ankle has no return date",
+       "summary": "Safety Antoine Winfield Jr. has played 6 of 12 games after a rib fracture and an ankle injury. Coach Todd Bowles gave no timeline and said the original estimate was at least three weeks. He is unlikely to play at Baltimore. Cornerback Josh Hayes came off injured reserve after missing the first 13 weeks.",
        "source": {
-        "name": "Buccaneers.com",
-        "url": "https://www.buccaneers.com/news/chargers-bucs-week-13-recap-postgame-report-2026"
+        "name": "SI",
+        "url": "https://www.si.com/nfl/buccaneers/onsi/todd-bowles-gives-interesting-injury-update-on-buccaneers-star-antoine-winfield-jr"
        }
       },
       {
        "cat": "Player Spotlight",
-       "text": "Bucky Irving tops 100 scrimmage yards for sixth straight game",
-       "summary": "Irving carried 30 times for 84 yards and caught a 16-yard touchdown pass in the win over the Chargers. That made six straight games with 100 or more scrimmage yards. Reports from the team site list his season touchdown total at 12.",
+       "text": "Anzalone picks off Herbert again",
+       "summary": "Linebacker Alex Anzalone intercepted Herbert for the fifth time this season. Safety Tykee Smith also had an interception and seven tackles. Josiah Trotter added nine tackles and a half-sack.",
        "source": {
         "name": "Buccaneers.com",
-        "url": "https://www.buccaneers.com/news/chargers-bucs-5-notes-nfl-week-13-2026"
+        "url": "https://www.buccaneers.com/news/bucs-win-los-angeles-chargers-week-13-2026-score-20-12"
        }
       },
       {
        "cat": "Stat of the Day",
-       "text": "5: Anzalone ties Bucs linebacker record for interceptions",
-       "summary": "Alex Anzalone picked off Justin Herbert for his fifth interception of 2026, tying the franchise single-season record for a linebacker. Tykee Smith also intercepted Herbert, his third of the year. Linebacker Josiah Trotter passed 100 tackles.",
+       "text": "2: Herbert interceptions against Tampa Bay",
+       "summary": "Herbert went 17 of 28 for 189 yards with two interceptions. The Chargers scored on four Cameron Dicker field goals but never found the end zone. Bucky Irving carried 30 times for 84 yards.",
        "source": {
         "name": "Buccaneers.com",
-        "url": "https://www.buccaneers.com/news/chargers-bucs-5-notes-nfl-week-13-2026"
+        "url": "https://www.buccaneers.com/news/bucs-win-los-angeles-chargers-week-13-2026-score-20-12"
        }
       },
       {
        "cat": "What's Next",
-       "text": "Bucs travel to Baltimore for a 4-8 matchup",
-       "summary": "Tampa Bay plays at the Ravens on Sunday, Dec. 13, at 1 p.m. ET on FOX (local markets). Baltimore is 4-8 coming off its bye after losing seven straight, with Lamar Jackson and Tyler Huntley on injured reserve and Jacoby Brissett starting. Baltimore has won the last six meetings.",
+       "text": "Bucs travel to Baltimore on Sunday at 1 p.m. ET",
+       "summary": "Tampa Bay plays the Ravens on Fox in Week 14. The Bucs sit two games behind 6-6 Carolina in the division. Watch the safety rotation without Winfield.",
        "source": {
         "name": "Buccaneers.com",
-        "url": "https://www.buccaneers.com/news/next-game-tampa-bay-buccaneers-vs-baltimore-ravens-nfl-season-week-14-2026"
+        "url": "https://www.buccaneers.com/news/bucs-win-los-angeles-chargers-week-13-2026-score-20-12"
        }
       }
      ]
@@ -1584,51 +1584,51 @@
      "abbr": "ARI",
      "name": "Arizona Cardinals",
      "record": "4-9",
-     "headline": "Slovis rally stuns Eagles before the bye",
+     "headline": "Slovis rallies Arizona past Philadelphia",
      "stories": [
       {
        "cat": "Biggest Story",
-       "text": "Cardinals rally past Eagles 39-38 to reach the bye",
-       "summary": "Arizona trailed Philadelphia 38-27 with 11:05 left in the fourth quarter and still won 39-38. The comeback moved the Cardinals to 4-9. Backup quarterback Kedon Slovis led the rally in his second straight start.",
+       "text": "Slovis rallies Cardinals past Eagles in first career start",
+       "summary": "Kedon Slovis, claimed off waivers on Nov. 25, led Arizona to a 39-38 win over Philadelphia. Chad Ryland kicked a 32-yard field goal with 1:12 left, and Mack Wilson sealed it with a second interception. It was the Cardinals' first win since Week 8.",
        "source": {
-        "name": "PhiladelphiaEagles.com",
-        "url": "https://www.philadelphiaeagles.com/news/game-recap-eagles-at-cardinals-2026-nfl-week-13-joe-milton-devonta-smith-trey-mcbride-budda-baker"
+        "name": "ESPN",
+        "url": "https://www.espn.com/nfl/story/_/id/50710491/cardinals-pull-comeback-vs-eagles-qb-kedon-slovis-first-career-start"
        }
       },
       {
        "cat": "Injury Report",
-       "text": "Carson Beck on track to return after the bye",
-       "summary": "Rookie quarterback Carson Beck is recovering from a back injury and coach Mike LaFleur said Monday he should be back after the Week 14 bye. LaFleur has not named Beck the starter, because Slovis has played well in back-to-back games. Running backs James Conner and Jeremiyah Love are both on injured reserve.",
+       "text": "Carson Beck misses third straight week with back spasms",
+       "summary": "The rookie quarterback sat out again against the Eagles. Coach Mike LaFleur put the chance of Beck returning after the bye at high. Arizona has not named a Week 15 starter.",
        "source": {
-        "name": "RotoWire",
-        "url": "https://www.rotowire.com/football/headlines/carson-beck-injury-remains-on-track-for-week-15-651999"
+        "name": "ESPN",
+        "url": "https://www.espn.com/nfl/story/_/id/50710491/cardinals-pull-comeback-vs-eagles-qb-kedon-slovis-first-career-start"
        }
       },
       {
        "cat": "Player Spotlight",
-       "text": "Slovis throws for 309 yards in the upset",
-       "summary": "Kedon Slovis completed 17 of 23 passes for 309 yards and three touchdowns, with one interception. He briefly left the game for concussion protocol and came back. Harrison Wallace III caught 10 passes for 114 yards.",
+       "text": "Reggie Virgil scores twice, including a 91-yard house call",
+       "summary": "Virgil caught two touchdown passes from Slovis in the win over Philadelphia. One of them went 91 yards after the catch and shook the stadium. Slovis finished 17 of 23 for 309 yards, three touchdowns and one interception.",
        "source": {
-        "name": "PhiladelphiaEagles.com",
-        "url": "https://www.philadelphiaeagles.com/news/game-recap-eagles-at-cardinals-2026-nfl-week-13-joe-milton-devonta-smith-trey-mcbride-budda-baker"
+        "name": "Yahoo Sports",
+        "url": "https://sports.yahoo.com/nfl/breaking-news/article/eagles-blow-15-point-lead-to-cardinals-and-qb-kedon-slovis-who-rallied-arizona-to-wild-win-in-his-first-nfl-start-010520309.html"
        }
       },
       {
        "cat": "Stat of the Day",
-       "text": "141: Tyler Allgeier's rushing yards on 29 carries",
-       "summary": "Allgeier carried 29 times for 141 yards and a touchdown against Philadelphia. That workload kept the ball away from the Eagles during the fourth-quarter comeback.",
+       "text": "12: home losses in a row, finally ended",
+       "summary": "Arizona had not won at home since Week 2 of last season. The 39-38 comeback over the Eagles broke the 12-game skid. The Cardinals now sit at 4-9.",
        "source": {
-        "name": "PhiladelphiaEagles.com",
-        "url": "https://www.philadelphiaeagles.com/news/game-recap-eagles-at-cardinals-2026-nfl-week-13-joe-milton-devonta-smith-trey-mcbride-budda-baker"
+        "name": "ESPN",
+        "url": "https://www.espn.com/nfl/story/_/id/50710491/cardinals-pull-comeback-vs-eagles-qb-kedon-slovis-first-career-start"
        }
       },
       {
        "cat": "What's Next",
        "text": "Bye in Week 14, then the Jets at home",
-       "summary": "Arizona is off in Week 14. The Cardinals host the New York Jets in Week 15. LaFleur called Beck's chance of playing that day high, so the quarterback decision is the one to watch.",
+       "summary": "Arizona is off this week. The Cardinals host the New York Jets on Sunday, Dec. 20 at 4:05 p.m. ET on Fox. Watch who starts at quarterback, Slovis or a healthy Beck.",
        "source": {
-        "name": "SI All Cardinals",
-        "url": "https://www.si.com/nfl/cardinals/onsi/arizona-cardinals-qb-carson-beck-takes-big-step-toward-return"
+        "name": "ESPN",
+        "url": "https://www.espn.com/nfl/story/_/id/50710491/cardinals-pull-comeback-vs-eagles-qb-kedon-slovis-first-career-start"
        }
       }
      ]
@@ -1637,51 +1637,51 @@
      "abbr": "LAR",
      "name": "Los Angeles Rams",
      "record": "7-5",
-     "headline": "Rams stall against Chiefs, injuries pile up",
+     "headline": "Rams face 49ers after stalled offense",
      "stories": [
       {
        "cat": "Biggest Story",
-       "text": "Chiefs stop the Rams 17-10 and end a five-game win streak",
-       "summary": "Kansas City beat Los Angeles 17-10 on Thursday night at SoFi Stadium. The Rams fell to 7-5 and now sit in a three-way race with Seattle and Green Bay for the final NFC spot. Rookie tight end Max Klare caught a 16-yard touchdown from Matthew Stafford.",
+       "text": "Chiefs end Rams' five-game win streak, 17-10",
+       "summary": "Los Angeles fell to 7-5 on Thursday night, and the offense could not finish drives. A missed 43-yard field goal and a late sack on fourth and 2 hurt most. ESPN Analytics cut the Rams' playoff odds from 63 percent to 52 percent.",
        "source": {
-        "name": "TheRams.com",
-        "url": "https://therams.com/news/game-recap-rams-fall-to-chiefs-17-10-on-thursday-night-football"
+        "name": "Athlon Sports",
+        "url": "https://athlonsports.com/nfl/rams-takeaways-chiefs-loss-week-13"
        }
       },
       {
        "cat": "Injury Report",
-       "text": "Garrett and Williams add to a long Rams injury list",
-       "summary": "Myles Garrett hurt his hamstring in the second half against Kansas City and downplayed it afterward. Kyren Williams has a toe injury and carried only four times for 14 yards. Puka Nacua is out for the season after knee surgery. Davante Adams has missed six straight games with a hamstring problem, and Stafford has an unresolved shoulder issue.",
+       "text": "Garrett expected to play through hamstring strain",
+       "summary": "Sean McVay says Myles Garrett is making good progress and should play Sunday at San Francisco, with the team going day by day. Davante Adams will not have his practice window opened this week. Center Coleman Shelton should return to practice.",
        "source": {
-        "name": "TSN",
-        "url": "https://www.tsn.ca/nfl/article/rams-hit-by-reality-of-injury-woes-after-chiefs-defense-shuts-them-down-in-primetime-loss/"
+        "name": "ABC7 San Francisco",
+        "url": "https://abc7news.com/post/rams-mcvay-expects-garrett-play-49ers-despite-hamstring-injury/20128626/"
        }
       },
       {
        "cat": "Player Spotlight",
        "text": "Blake Corum tops 100 yards for a third straight game",
-       "summary": "Corum ran 19 times for 107 yards against the Chiefs. It was his third game in a row with at least 100 rushing yards. He carries more of the offense while the receiver and backfield injuries mount.",
+       "summary": "Corum ran 19 times for 107 yards against Kansas City. His 45-yard run set up a Rams field goal. He carried an offense that lacked receiver depth.",
        "source": {
-        "name": "TheRams.com",
-        "url": "https://therams.com/news/game-recap-rams-fall-to-chiefs-17-10-on-thursday-night-football"
+        "name": "Rams.com",
+        "url": "https://www.therams.com/news/game-recap-rams-fall-to-chiefs-17-10-on-thursday-night-football"
        }
       },
       {
        "cat": "Stat of the Day",
-       "text": "238: total yards, the Rams' season low",
-       "summary": "Los Angeles gained 238 yards against Kansas City, 102 through the air and 136 on the ground. Stafford was sacked three times. The Rams lacked the passing production that has driven their offense.",
+       "text": "126: Stafford's passing yards, a season low",
+       "summary": "Matthew Stafford went 14 of 22 against the Chiefs. It was his second straight game under 150 yards. Only four of his completions went to wide receivers.",
        "source": {
-        "name": "TSN",
-        "url": "https://www.tsn.ca/nfl/article/rams-hit-by-reality-of-injury-woes-after-chiefs-defense-shuts-them-down-in-primetime-loss/"
+        "name": "Athlon Sports",
+        "url": "https://athlonsports.com/nfl/rams-takeaways-chiefs-loss-week-13"
        }
       },
       {
        "cat": "What's Next",
-       "text": "Rams visit the 49ers on Sunday, Dec. 13 at 4:25 ET",
-       "summary": "Los Angeles plays at San Francisco on Sunday at Levi's Stadium, with a 1:25 p.m. PT kickoff. The 49ers are 11-1 and a win could clinch the NFC West for them. The Rams need to protect Stafford and find a way to move the ball.",
+       "text": "At San Francisco, Sunday at 4:25 p.m. ET on Fox",
+       "summary": "The Rams visit Levi's Stadium for the NFC West showdown. A 49ers win clinches the division. Los Angeles is tied at 7-5 with Seattle and Green Bay for the last wild card after the Seahawks' Monday win.",
        "source": {
-        "name": "49ers.com",
-        "url": "https://www.49ers.com/news/brock-purdy-s-4-touchdown-return-powers-49ers-past-giants-takeaways-from-sfvsnyg"
+        "name": "Respect My Region",
+        "url": "https://respectmyregion.com/seahawks-vs-cowboys-recap-monday-night-football-2026/"
        }
       }
      ]
@@ -1690,51 +1690,51 @@
      "abbr": "SF",
      "name": "San Francisco 49ers",
      "record": "11-1",
-     "headline": "Purdy returns with four TDs, Niners win five straight",
+     "headline": "49ers can clinch NFC West against Rams",
      "stories": [
       {
        "cat": "Biggest Story",
-       "text": "49ers beat the Giants 33-23 for a fifth straight win",
-       "summary": "San Francisco improved to 11-1 with a 33-23 road win over New York. Brock Purdy came back from an ankle injury that cost him Week 12 and threw four touchdown passes. The Rams visit next.",
+       "text": "A win over the Rams clinches the NFC West",
+       "summary": "San Francisco has won five straight and sits at 11-1. A victory Sunday at Levi's Stadium would lock up the division title. The Bills could also clinch with a win and help.",
        "source": {
-        "name": "49ers.com",
-        "url": "https://www.49ers.com/news/brock-purdy-s-4-touchdown-return-powers-49ers-past-giants-takeaways-from-sfvsnyg"
+        "name": "Yahoo Sports",
+        "url": "https://sports.yahoo.com/nfl/breaking-news/article/nfl-week-14-playoff-scenarios-49ers-can-win-nfc-west-with-win-over-rams-bills-can-clinch-with-win-and-help-220934602.html"
        }
       },
       {
        "cat": "Injury Report",
-       "text": "Deebo Samuel out, Evans and Buckner on the watch list",
-       "summary": "Deebo Samuel sat out the Giants game with a shoulder injury. Mike Evans (Achilles), DeForest Buckner (stinger) and Dominick Puni (knee) were all questionable on the Friday report. Purdy's ankle is no longer a concern after his four-touchdown game. Check the Week 14 practice reports for updates.",
+       "text": "Mustapha out about four weeks with broken forearm",
+       "summary": "Safety Malik Mustapha broke his forearm against the Giants and faces surgery. Defensive tackle C.J. West hurt a knee and left on a cart, and his timetable is unclear. Brock Purdy returned from his ankle injury and played.",
        "source": {
-        "name": "49ers.com",
-        "url": "https://www.49ers.com/news/brock-purdy-set-to-return-deebo-samuel-sr-out-vs-giants-practice-report-sfvsnyg"
+        "name": "ESPN",
+        "url": "https://www.espn.com/nfl/recap?gameId=401873095"
        }
       },
       {
        "cat": "Player Spotlight",
-       "text": "Purdy goes 25 of 34 for 308 yards and four scores",
-       "summary": "Purdy threw no interceptions and posted a 140.3 passer rating in his return. Keenan Allen led the receivers with 99 yards on seven catches and scored his first touchdown as a 49er.",
+       "text": "Purdy throws four touchdowns a day after his son's birth",
+       "summary": "Purdy went 25 of 34 for 308 yards in the 33-23 win at the Giants. His scoring throws went to Luke Farrell, Christian McCaffrey, George Kittle and Keenan Allen. He played one day after his second child was born.",
        "source": {
-        "name": "49ers.com",
-        "url": "https://www.49ers.com/news/brock-purdy-s-4-touchdown-return-powers-49ers-past-giants-takeaways-from-sfvsnyg"
+        "name": "ESPN",
+        "url": "https://www.espn.com/nfl/recap?gameId=401873095"
        }
       },
       {
        "cat": "Stat of the Day",
-       "text": "11: straight games with a touchdown for Christian McCaffrey",
-       "summary": "McCaffrey finished with 138 total yards, 95 rushing and 43 receiving, plus a receiving touchdown against the Giants. He has scored in 11 straight games.",
+       "text": "138: McCaffrey's scrimmage yards against New York",
+       "summary": "Christian McCaffrey ran 15 times for 95 yards and caught five passes for 43. He also scored a touchdown through the air. Keenan Allen added seven catches for 99 yards.",
        "source": {
-        "name": "49ers.com",
-        "url": "https://www.49ers.com/news/brock-purdy-s-4-touchdown-return-powers-49ers-past-giants-takeaways-from-sfvsnyg"
+        "name": "ESPN",
+        "url": "https://www.espn.com/nfl/recap?gameId=401873095"
        }
       },
       {
        "cat": "What's Next",
-       "text": "Rams visit Levi's Stadium on Sunday, Dec. 13 at 4:25 ET",
-       "summary": "San Francisco hosts Los Angeles at 1:25 p.m. PT Sunday. A win could clinch the NFC West. The Niners beat the Rams in Week 1 in Australia, and this is the second and final meeting.",
+       "text": "Rams at Levi's Stadium, Sunday at 4:25 p.m. ET on Fox",
+       "summary": "San Francisco hosts Los Angeles with the division on the line. Watch how the Niners cover without Mustapha at safety against a Rams offense that has struggled to throw.",
        "source": {
-        "name": "SI",
-        "url": "https://www.si.com/betting/rams-vs-49ers-opening-odds-for-nfl-week-14-san-francisco-favored-in-crucial-nfc-west-showdown"
+        "name": "Yahoo Sports",
+        "url": "https://sports.yahoo.com/nfl/breaking-news/article/nfl-week-14-playoff-scenarios-49ers-can-win-nfc-west-with-win-over-rams-bills-can-clinch-with-win-and-help-220934602.html"
        }
       }
      ]
@@ -1743,51 +1743,51 @@
      "abbr": "SEA",
      "name": "Seattle Seahawks",
      "record": "7-5",
-     "headline": "Seahawks run all over Dallas on Monday night",
+     "headline": "Seahawks rout Cowboys on the ground",
      "stories": [
       {
        "cat": "Biggest Story",
-       "text": "Seahawks rush past the Cowboys 36-10 to move to 7-5",
-       "summary": "Seattle beat Dallas 36-10 on Monday night at Lumen Field. The Seahawks ran for 208 yards on 41 carries, their first 200-yard rushing game in four years, and scored four rushing touchdowns in the first half. They still sit outside the NFC playoff picture on tiebreakers.",
+       "text": "Seahawks blow out Cowboys 36-10 on Monday night",
+       "summary": "Seattle scored 29 straight points after Dallas's opening touchdown and led 30-10 at halftime. The win moves the Seahawks to 7-5, tied with Green Bay and the Rams for the last NFC wild card. Three Dak Prescott turnovers produced 13 points.",
        "source": {
-        "name": "FOX 13 Seattle",
-        "url": "https://www.fox13seattle.com/sports/seahawks-dominate-cowboys-36-10-win"
+        "name": "Respect My Region",
+        "url": "https://respectmyregion.com/seahawks-vs-cowboys-recap-monday-night-football-2026/"
        }
       },
       {
        "cat": "Injury Report",
-       "text": "Drew Lock lands on injured reserve with an elbow injury",
-       "summary": "Coach Mike Macdonald said Lock's elbow tendonitis worsened after the bye, and he cannot throw right now. A return this season looks unlikely, and Lock could have surgery. Quenton Nelson came back at left guard against Dallas, and Anthony Bradford was hurt in the game.",
+       "text": "Rookie RB Jadarian Price tears ACL, done for the year",
+       "summary": "Price went down in Thursday practice and needs surgery, Mike Macdonald confirmed. He had 64 carries for 235 yards this season. Zach Charbonnet now leads the backfield, with Emanuel Wilson and Velus Jones behind him.",
        "source": {
-        "name": "Seahawks.com",
-        "url": "https://www.seahawks.com/news/why-drew-lock-went-on-injured-reserve-other-injury-updates-from-mike-macdonald"
+        "name": "NFL.com",
+        "url": "https://www.nfl.com/news/seahawks-rb-jadarian-price-out-for-season-after-tearing-acl-in-thursday-s-practice"
        }
       },
       {
        "cat": "Player Spotlight",
        "text": "Charbonnet runs for 111 yards and two scores",
-       "summary": "Zach Charbonnet carried 23 times for 111 yards and two touchdowns against Dallas. Wilson added 87 yards on 14 carries, and Barner scored twice from one yard out. Sam Darnold threw only 14 passes.",
+       "summary": "Zach Charbonnet carried 23 times against Dallas with Price out for the year. Emanuel Wilson added 87 yards on 14 carries. Sam Darnold went 10 of 14 for 137 yards with no turnovers.",
        "source": {
-        "name": "FOX 13 Seattle",
-        "url": "https://www.fox13seattle.com/sports/seahawks-dominate-cowboys-36-10-win"
+        "name": "Yahoo Sports",
+        "url": "https://sports.yahoo.com/nfl/articles/monday-night-football-seahawks-embarrass-041049069.html"
        }
       },
       {
        "cat": "Stat of the Day",
-       "text": "208: Seattle's rushing yards against Dallas",
-       "summary": "The Seahawks gained 208 yards on 41 carries. The defense added three takeaways against Dak Prescott, with interceptions by Devon Witherspoon and Uchenna Nwosu and a recovered fumble by Byron Murphy II.",
+       "text": "208: rushing yards, a Seahawks season high",
+       "summary": "Seattle ran 41 times against the Cowboys. AJ Barner scored twice on 1-yard sneaks and also caught a 34-yard pass. Dallas fell to 5-8.",
        "source": {
-        "name": "FOX 13 Seattle",
-        "url": "https://www.fox13seattle.com/sports/seahawks-dominate-cowboys-36-10-win"
+        "name": "Respect My Region",
+        "url": "https://respectmyregion.com/seahawks-vs-cowboys-recap-monday-night-football-2026/"
        }
       },
       {
        "cat": "What's Next",
-       "text": "Giants visit Lumen Field Sunday, Dec. 13 at 4:25 ET on FOX",
-       "summary": "Seattle hosts New York on Sunday with a 1:25 p.m. PT kickoff on FOX. The Seahawks are in a three-way race for the final NFC spot with the Rams and Packers. Watch whether the ground game keeps going against a Giants run defense described as weak.",
+       "text": "Giants at Lumen Field, Sunday at 4:25 p.m. ET on Fox",
+       "summary": "Seattle hosts New York in a game it needs to keep pace in the wild-card race. Then the Seahawks travel to Philadelphia in Week 15. Watch whether the run game holds up with Price out.",
        "source": {
-        "name": "Seahawks.com",
-        "url": "https://www.seahawks.com/game-day/2026/reg-week14/seahawks-vs-giants/how-to-watch"
+        "name": "Respect My Region",
+        "url": "https://respectmyregion.com/seahawks-vs-cowboys-recap-monday-night-football-2026/"
        }
       }
      ]
