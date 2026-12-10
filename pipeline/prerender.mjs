@@ -291,7 +291,7 @@ if (archIndex?.editions?.length) {
         title: sr.title,
         description: clip(s.dek || s.headline),
         canonical: sUrl,
-        image: SITE + "/og/default.png",
+        image: SITE + (fs.existsSync(path.join(ROOT, `og/story/${e.date}-${sl}.png`)) ? `/og/story/${e.date}-${sl}.png` : "/og/default.png"),
         imageAlt: `${s.headline}, from League In 5`,
         jsonLd: [
           crumbs([["League In 5", SITE + "/"], ["Archive", `${SITE}/archive`], [e.date, `${SITE}/archive/${e.date}`], [s.label, sUrl]]),

@@ -36,6 +36,10 @@ jobs:
         run: npm --prefix pipeline ci
       - name: Archive today's edition
         run: python3 pipeline/archive.py
+      - name: Draw share cards for the top stories
+        run: |
+          pip install pillow
+          python3 pipeline/make_story_cards.py
       - name: Build the weekly email (Wednesday editions only)
         run: python3 pipeline/make_email.py
       - name: Pre-render pages
@@ -44,7 +48,7 @@ jobs:
         run: |
           git config user.name "league-in-5-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add index.html team/ week.html week/ gameday.html gameday/ playoffs.html archive.html archive/ story/ league/ feeds/ feed.xml email/ sitemap.xml robots.txt
+          git add index.html team/ week.html week/ gameday.html gameday/ playoffs.html archive.html archive/ story/ og/story/ league/ feeds/ feed.xml email/ sitemap.xml robots.txt
           if git diff --cached --quiet; then
             echo "No changes"
           else

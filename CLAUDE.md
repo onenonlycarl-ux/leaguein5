@@ -28,7 +28,8 @@ per-page titles, descriptions, share-card tags and canonical links.
 - After changing `app.js`, `styles.css` or the rest of `index.html`, the same workflow rebuilds
   the pages on push. To run it by hand: `npm --prefix pipeline ci && node pipeline/prerender.mjs`.
 - `og/*.png` are the 1200x630 share images (made by `pipeline/make_share_images.py`, only rerun if
-  the look changes).
+  the look changes). `og/story/YYYY-MM-DD-<slug>.png` are the per-top-story cards, drawn by `pipeline/make_story_cards.py`
+  (needs Pillow; skips cards that exist, `--force` redraws). The prerender workflow runs it and commits new cards; generated, never edit by hand.
 - Keep the `<!--seo:start-->` / `<!--seo:end-->` markers and the `<main id="app" ...>` tag in
   `index.html`; the script stops with an error if they are missing.
 
