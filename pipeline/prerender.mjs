@@ -213,6 +213,30 @@ if (SCHEDULES?.teams) {
   }
 }
 
+// Game day preview pages: /gameday (next slate) and /gameday/YYYY-MM-DD, one per day with games
+if (SCHEDULES?.teams) {
+  const etKey = iso => new Date(iso).toLocaleDateString("en-CA", { timeZone: "America/New_York" });
+  const days = [...new Set(Object.values(SCHEDULES.teams).flatMap(sc => sc.games.map(g => etKey(g.date))))].sort();
+  const dayPage = async (urlPath, rel, canonicalDay) => {
+    const r = await render(urlPath);
+    if (!r.gameCount || !r.h1) throw new Error(`Game day page ${urlPath} did not render as expected`);
+    const day = canonicalDay || days.find(d => r.title.includes(new Date(d + "T12:00:00").toLocaleDateString("en-US", { month: "long", day: "numeric" })));
+    write(rel, buildPage({
+      title: r.title,
+      description: clip(`NFL game day preview for ${r.h1}: ${r.gameCount} game${r.gameCount > 1 ? "s" : ""} with kickoff times, TV networks, records, injury notes and what to watch for each team.`),
+      canonical: `${SITE}/gameday/${day}`,
+      image: SITE + "/og/default.png",
+      imageAlt: "NFL game day preview from League In 5",
+      jsonLd: [crumbs([["League In 5", SITE + "/"], [r.h1, `${SITE}/gameday/${day}`]])],
+    }, r.html));
+  };
+  await dayPage("/gameday", "gameday.html");
+  for (const d of days) {
+    await dayPage(`/gameday/${d}`, `gameday/${d}.html`, d);
+    sitemap.push({ loc: `${SITE}/gameday/${d}`, lastmod: schedDay });
+  }
+}
+
 // Playoff bracket (only if standings exist)
 if (readJson("data/standings.json")?.teams) {
   const r = await render("/playoffs");

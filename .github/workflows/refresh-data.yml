@@ -39,7 +39,7 @@ jobs:
           git config user.email "actions@users.noreply.github.com"
           # Stage every file the pre-render step can write (keep this list in step with prerender.yml),
           # so nothing is left unstaged and the pull below can rebase.
-          git add data/ index.html team/ week.html week/ playoffs.html archive.html archive/ story/ league/ feeds/ feed.xml sitemap.xml robots.txt
+          git add data/ index.html team/ week.html week/ gameday.html gameday/ playoffs.html archive.html archive/ story/ league/ feeds/ feed.xml sitemap.xml robots.txt
           if ! git diff --quiet || [ -n "$(git ls-files --others --exclude-standard)" ]; then
             echo "::warning::Pre-render wrote files this job does not commit:"
             git status --short

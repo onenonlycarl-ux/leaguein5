@@ -190,7 +190,7 @@ function gameDayStrip() {
   if (!list.length) return "";
   const wk = list[0].week;
   return `<section class="gameday" aria-labelledby="gd-h"><div class="wrap">
-    <div class="gd-head"><h2 class="eyebrow" id="gd-h">Game day · Week ${wk}</h2><span class="gd-note">${list.length} game${list.length > 1 ? "s" : ""} today · times ET</span><a class="see-all" href="/week/${wk}" data-link>All Week ${wk} games →</a></div>
+    <div class="gd-head"><h2 class="eyebrow" id="gd-h">Game day · Week ${wk}</h2><span class="gd-note">${list.length} game${list.length > 1 ? "s" : ""} today · times ET</span><a class="see-all" href="/gameday/${today}" data-link>Game day previews →</a><a class="see-all" href="/week/${wk}" data-link>All Week ${wk} games →</a></div>
     <div class="gd-row">${list.map(gameCard).join("")}</div>
   </div></section>`;
 }
@@ -223,8 +223,75 @@ function renderWeek(n) {
       ${prev ? `<a class="btn btn-sm" href="/week/${wk - 1}" data-link>← Week ${wk - 1}</a>` : "<span></span>"}
       ${next ? `<a class="btn btn-sm" href="/week/${wk + 1}" data-link>Week ${wk + 1} →</a>` : "<span></span>"}
     </div>
-    ${days.map(x => `<h2 class="day-h">${esc(x.d)}</h2><div class="games">${x.list.map(gameCard).join("")}</div>`).join("")}
+    ${days.map(x => `<h2 class="day-h">${esc(x.d)}${x.list.some(g => !g.done) ? ` <a class="see-all day-prev" href="/gameday/${gdKey(x.list[0])}" data-link>Previews →</a>` : ""}</h2><div class="games">${x.list.map(gameCard).join("")}</div>`).join("")}
     ${bye.length ? `<h2 class="day-h">On bye</h2><div class="picker-row bye-row">${bye.map(a => `<a class="chip chip-dark" href="/team/${slug(a)}" data-link>${badge(a)}${esc(nick(a))}</a>`).join("")}</div>` : ""}
+    ${updatedNote()}${sampleNote()}
+  </div>`;
+  afterRender();
+}
+
+// ---- Game Day page (/gameday, /gameday/2026-12-13): one page per day of games, with a short preview of each ----
+const gdKey = g => etDate(new Date(g.date));
+const gdLabel = (key, long = true) => new Date(key + "T12:00:00").toLocaleDateString("en-US", {weekday: long ? "long" : "short", month: long ? "long" : "short", day: "numeric"});
+function teamStory(abbr, cat) {
+  const t = DATA?.divisions?.flatMap(d => d.teams).find(x => x.abbr === abbr);
+  return t?.stories?.find(s => s.cat === cat) || null;
+}
+// A team's What's Next story covers its next unplayed game, so it only belongs on that game's preview.
+function isNextGame(abbr, g) {
+  const next = (SCHEDULES?.teams?.[abbr]?.games || []).find(x => !x.done);
+  return !!next && next.week === g.week && next.date === g.date;
+}
+function previewSide(abbr, g) {
+  const rec = STANDINGS?.teams?.[abbr] ? `<span class="g-rec">${recStr(STANDINGS.teams[abbr])}</span>` : "";
+  let body = "";
+  if (!g.done && isNextGame(abbr, g)) {
+    const inj = teamStory(abbr, "Injury Report"), nx = teamStory(abbr, "What's Next");
+    const link = (s, txt) => safeUrl(s.source?.url) ? `<a href="${esc(safeUrl(s.source.url))}" target="_blank" rel="noopener nofollow">${esc(txt)} ↗</a>` : esc(txt);
+    if (inj) body += `<p class="pv-lab">Injuries</p><p class="pv-txt">${link(inj, inj.text)}</p>`;
+    if (nx) body += `<p class="pv-lab">What to watch</p><p class="pv-txt">${esc(nx.summary)}</p>`;
+  }
+  return `<div class="pv-side" style="${colorVars(abbr)}"><a class="pv-team" href="/team/${slug(abbr)}" data-link>${badge(abbr)}<span class="g-name">${esc(teamName(abbr))}</span>${rec}</a>${body}</div>`;
+}
+function previewCard(g) {
+  const score = g.done ? `<b class="pv-score">${g.as}-${g.hs} Final</b>` : "";
+  return `<article class="game pv-game${g.done ? " final" : ""}">
+    <div class="pv-top"><span class="pv-time">${g.done ? "Final" : esc(fmtTime(g.date)) + " ET"}</span>${g.network ? `<span>${esc(g.network)}</span>` : ""}${score}</div>
+    <div class="pv-sides">${previewSide(g.away, g)}${previewSide(g.home, g)}</div>
+  </article>`;
+}
+function renderGameDay(key) {
+  const games = leagueGames();
+  if (!games.length) return renderNotFound();
+  const keys = [...new Set(games.map(gdKey))].sort();
+  const today = etDate(new Date());
+  if (!keys.includes(key)) key = keys.find(k => k >= today) || keys[keys.length - 1];
+  const slate = games.filter(g => gdKey(g) === key).sort((a, b) => a.date.localeCompare(b.date) || a.home.localeCompare(b.home));
+  const wk = slate[0].week;
+  const i = keys.indexOf(key), prev = keys[i - 1], next = keys[i + 1];
+  document.title = `NFL Game Day Preview: ${gdLabel(key)} (Week ${wk}) | League In 5`;
+  const slots = [];
+  for (const g of slate) {
+    const t = fmtTime(g.date);
+    (slots.find(x => x.t === t) || (slots.push({t, list: []}), slots[slots.length - 1])).list.push(g);
+  }
+  app.innerHTML = `
+  <section class="team-hero week-hero" style="--c1:#0c0e11;--c2:#15181d">
+    <div class="wrap">
+      <a class="back" href="/" data-link>← All 32 teams</a>
+      <div class="crumb">${key === today ? "Today" : "Game day preview"} · Week ${wk}</div>
+      <h1>${esc(gdLabel(key))}</h1>
+      <div class="sub"><span class="pill">${slate.length} game${slate.length > 1 ? "s" : ""}</span><span>Times ET</span></div>
+    </div>
+  </section>
+  <div class="wrap">
+    <div class="week-nav">
+      ${prev ? `<a class="btn btn-sm" href="/gameday/${prev}" data-link>← ${esc(gdLabel(prev, false))}</a>` : "<span></span>"}
+      <a class="btn btn-sm" href="/week/${wk}" data-link>All Week ${wk}</a>
+      ${next ? `<a class="btn btn-sm" href="/gameday/${next}" data-link>${esc(gdLabel(next, false))} →</a>` : "<span></span>"}
+    </div>
+    ${slots.map(x => `<h2 class="day-h">${esc(x.t)} ET</h2><div class="games previews">${x.list.map(previewCard).join("")}</div>`).join("")}
+    <p class="data-note">Injury and watch notes come from the latest League In 5 edition and link to their sources.</p>
     ${updatedNote()}${sampleNote()}
   </div>`;
   afterRender();
@@ -620,6 +687,8 @@ function route() {
   const ar = location.pathname.match(/^\/archive(?:\/(\d{4}-\d{2}-\d{2}))?\/?$/);
   if (ar) return ar[1] ? renderEdition(ar[1]) : renderArchive();
   if (/^\/playoffs\/?$/.test(location.pathname)) return renderPlayoffs();
+  const gd = location.pathname.match(/^\/gameday(?:\/(\d{4}-\d{2}-\d{2}))?\/?$/);
+  if (gd) return renderGameDay(gd[1] || "");
   const w = location.pathname.match(/^\/week(?:\/(\d+))?\/?$/);
   if (w) return renderWeek(w[1] ? +w[1] : 0);
   const m = location.pathname.match(/^\/team\/([a-z]+)\/?$/);

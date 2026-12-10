@@ -20,7 +20,7 @@ The site draws itself in the browser, so crawlers and social apps used to see an
 `pipeline/prerender.mjs` runs the real `app.js` in a fake browser and saves finished HTML plus
 per-page titles, descriptions, share-card tags and canonical links.
 
-- Generated files, never edit by hand: `league/*.html`, `feeds/*.xml`, `feed.xml`, `story/**/*.html`, `team/*.html`, `week.html`, `week/*.html`, `sitemap.xml`,
+- Generated files, never edit by hand: `league/*.html`, `feeds/*.xml`, `feed.xml`, `story/**/*.html`, `team/*.html`, `week.html`, `week/*.html`, `gameday.html`, `gameday/*.html`, `sitemap.xml`,
   `robots.txt`, and the text between `<main id="app">` and `</main>` and between the
   `<!--seo:start-->` and `<!--seo:end-->` markers in `index.html`.
 - The daily story run does NOT run it. Pushing `stories.json` triggers
@@ -72,3 +72,11 @@ it (the browser loads it live). Each change is one commit to main, which trigger
   story category for all 32 teams (rendered from `stories.json`, pre-rendered to `league/*.html`).
 - **RSS:** `/feed.xml` (top stories) and `/feeds/<abbr>.xml` (each team), covering the last 7 editions. Built by
   `pipeline/prerender.mjs` from `archive/*.json`; items link to `/story/...` or `/archive/DATE#abbr`.
+
+## Game day previews
+
+`/gameday` (next slate) and `/gameday/YYYY-MM-DD` show one day of games (ET) with kickoff, network, records and, for each
+team's next game, its Injury Report headline and What's Next summary from the current `stories.json` edition (links to
+the original sources). Built in `app.js` (`renderGameDay`) from `data/schedules.json`, `data/standings.json` and
+`stories.json`; pre-rendered to `gameday.html` and `gameday/*.html` (generated, never edit by hand). The home page
+game strip and the Week page day headings link to them.
