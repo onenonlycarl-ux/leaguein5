@@ -412,3 +412,8 @@ h1,h2,.conf-title,.brand-word,.top-card h3,.team-body h3,.team-band .abbr{text-t
 .pv-lab{margin:10px 0 2px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .pv-txt{margin:0;font-size:14px;line-height:1.45}
 .pv-txt a{color:inherit}
+.games.previews.wide{grid-template-columns:1fr}
+.wide .pv-sides{grid-template-columns:1fr 1fr}
+.wide .pv-side{border-bottom:0;border-right:1px solid var(--line)}
+.wide .pv-side:last-child{border-right:0}
+@media (max-width:700px){.wide .pv-sides{grid-template-columns:1fr}.wide .pv-side{border-right:0;border-bottom:1px solid var(--line)}.wide .pv-side:last-child{border-bottom:0}}

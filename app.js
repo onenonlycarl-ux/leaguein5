@@ -290,7 +290,7 @@ function renderGameDay(key) {
       <a class="btn btn-sm" href="/week/${wk}" data-link>All Week ${wk}</a>
       ${next ? `<a class="btn btn-sm" href="/gameday/${next}" data-link>${esc(gdLabel(next, false))} →</a>` : "<span></span>"}
     </div>
-    ${slots.map(x => `<h2 class="day-h">${esc(x.t)} ET</h2><div class="games previews">${x.list.map(previewCard).join("")}</div>`).join("")}
+    ${slots.map(x => `<h2 class="day-h">${esc(x.t)} ET</h2><div class="games previews${x.list.length <= 2 ? " wide" : ""}">${x.list.map(previewCard).join("")}</div>`).join("")}
     <p class="data-note">Injury and watch notes come from the latest League In 5 edition and link to their sources.</p>
     ${updatedNote()}${sampleNote()}
   </div>`;
