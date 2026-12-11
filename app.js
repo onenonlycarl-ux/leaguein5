@@ -255,10 +255,43 @@ function previewSide(abbr, g) {
 }
 function previewCard(g) {
   const score = g.done ? `<b class="pv-score">${g.as}-${g.hs} Final</b>` : "";
-  return `<article class="game pv-game${g.done ? " final" : ""}">
-    <div class="pv-top"><span class="pv-time">${g.done ? "Final" : esc(fmtTime(g.date)) + " ET"}</span>${g.network ? `<span>${esc(g.network)}</span>` : ""}${score}</div>
+  return `<article class="game pv-game${g.done ? " final" : ""}" data-home="${esc(g.home)}" data-away="${esc(g.away)}">
+    <div class="pv-top"><span class="pv-live" hidden></span><span class="pv-time">${g.done ? "Final" : esc(fmtTime(g.date)) + " ET"}</span>${g.network ? `<span>${esc(g.network)}</span>` : ""}${score}</div>
     <div class="pv-sides">${previewSide(g.away, g)}${previewSide(g.home, g)}</div>
   </article>`;
+}
+
+// Live scores: while a game day page for today is open, ask /api/live (a Cloudflare Pages Function that
+// caches ESPN's scoreboard for ~20 seconds) and show score + clock on each card. Silent if anything fails.
+let LIVE_TIMER = null;
+function stopLive() { if (LIVE_TIMER) { clearInterval(LIVE_TIMER); LIVE_TIMER = null; } }
+function applyLive(games) {
+  for (const card of app.querySelectorAll(".pv-game[data-home]")) {
+    const g = games.find(x => x.home === card.dataset.home && x.away === card.dataset.away);
+    const el = card.querySelector(".pv-live");
+    if (!g || !el || g.state === "pre") continue;
+    const score = `${esc(g.away)} ${g.as ?? 0}, ${esc(g.home)} ${g.hs ?? 0}`;
+    const live = g.state === "in";
+    el.hidden = false;
+    el.className = "pv-live" + (live ? " on" : "");
+    el.innerHTML = `${live ? `<i class="pv-dot" aria-hidden="true"></i>Live · ${esc(g.detail || "")} · ` : "Final · "}<b>${score}</b>`;
+    card.classList.toggle("final", !live);
+  }
+}
+async function pollLive() {
+  if (document.hidden) return;
+  try {
+    const r = await fetch("/api/live", {cache: "no-store"});
+    if (!r.ok) return;
+    const data = await r.json();
+    if (data && Array.isArray(data.games)) applyLive(data.games);
+  } catch (e) { /* scores are a bonus; keep the page as it is */ }
+}
+function startLive(key) {
+  stopLive();
+  if (/jsdom/i.test(navigator.userAgent || "") || key !== etDate(new Date())) return;
+  pollLive();
+  LIVE_TIMER = setInterval(pollLive, 45000);
 }
 function renderGameDay(key) {
   const games = leagueGames();
@@ -295,6 +328,7 @@ function renderGameDay(key) {
     ${updatedNote()}${sampleNote()}
   </div>`;
   afterRender();
+  startLive(key);
 }
 
 function renderHome() {
@@ -679,6 +713,7 @@ function renderWelcome() {
 }
 
 function route() {
+  stopLive();
   if (/^\/welcome\/?$/.test(location.pathname)) return renderWelcome();
   const lg = location.pathname.match(/^\/league\/([a-z-]+)\/?$/);
   if (lg) return renderHub(lg[1]);

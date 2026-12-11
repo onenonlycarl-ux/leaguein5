@@ -81,3 +81,13 @@ team's next game, its Injury Report headline and What's Next summary from the cu
 the original sources). Built in `app.js` (`renderGameDay`) from `data/schedules.json`, `data/standings.json` and
 `stories.json`; pre-rendered to `gameday.html` and `gameday/*.html` (generated, never edit by hand). The home page
 game strip and the Week page day headings link to them.
+
+## Live scores (game day pages)
+
+`functions/api/live.js` is a Cloudflare Pages Function (the only server code on the site; Pages deploys `functions/`
+automatically from `main`). It fetches ESPN's public NFL scoreboard, trims it with `functions/_lib/espn.js`
+(`parseScoreboard`), and caches the answer at the edge for 20 seconds. `renderGameDay` in `app.js` polls `/api/live`
+every 45 seconds, only on today's `/gameday/<today>` page and only while the tab is visible, and adds a "Live" line
+(quarter, clock, score) or a final score to each card. Any failure leaves the normal preview untouched. The prerender
+step never polls. Pages Functions have a daily request allowance on the free plan; if traffic outgrows it, move the
+function to a Worker. The daily story run never touches any of this.

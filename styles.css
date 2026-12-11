@@ -417,3 +417,9 @@ h1,h2,.conf-title,.brand-word,.top-card h3,.team-body h3,.team-band .abbr{text-t
 .wide .pv-side{border-bottom:0;border-right:1px solid var(--line)}
 .wide .pv-side:last-child{border-right:0}
 @media (max-width:700px){.wide .pv-sides{grid-template-columns:1fr}.wide .pv-side{border-right:0;border-bottom:1px solid var(--line)}.wide .pv-side:last-child{border-bottom:0}}
+.pv-live{font-weight:700;color:var(--ink)}
+.pv-live.on{color:#ff5a4d}
+.pv-live b{color:var(--ink)}
+.pv-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#ff5a4d;margin-right:6px;animation:pvpulse 1.4s ease-in-out infinite}
+@keyframes pvpulse{50%{opacity:.25}}
+@media (prefers-reduced-motion:reduce){.pv-dot{animation:none}}
