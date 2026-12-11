@@ -82,6 +82,14 @@ the original sources). Built in `app.js` (`renderGameDay`) from `data/schedules.
 `stories.json`; pre-rendered to `gameday.html` and `gameday/*.html` (generated, never edit by hand). The home page
 game strip and the Week page day headings link to them.
 
+## Game recaps
+
+`pipeline/fetch_recaps.py` (run by the same refresh-data job, right after `fetch_data.py`; a failure there does not stop the refresh) writes
+`data/recaps.json`: for every finished game, a templated recap (final score, halftime lead, overtime, top passer, rusher and
+receiver) built from ESPN's public scoreboard numbers in our own wording, plus a link to ESPN's game page. It only writes a recap
+whose score matches `data/schedules.json`. `app.js` (`recapBlock`) shows it on finished games on `/week/N` and `/gameday/DATE`;
+the prerender step bakes it into those pages. The daily story run never edits it. Self-test: `python3 pipeline/fetch_recaps.py --selftest`.
+
 ## Live scores (game day pages)
 
 `functions/api/live.js` is a Cloudflare Pages Function (the only server code on the site; Pages deploys `functions/`

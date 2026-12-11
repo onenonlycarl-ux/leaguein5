@@ -23,6 +23,10 @@ jobs:
           python-version: "3.12"
       - name: Fetch standings and schedules
         run: python3 pipeline/fetch_data.py 2026
+      # Game recaps are a bonus: if this step fails, the rest of the refresh still runs.
+      - name: Fetch game recaps
+        continue-on-error: true
+        run: python3 pipeline/fetch_recaps.py 2026
       # Rebuild the static pages so search engines and link previews see the new standings and scores.
       - uses: actions/setup-node@v4
         with:

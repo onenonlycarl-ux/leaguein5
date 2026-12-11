@@ -423,3 +423,11 @@ h1,h2,.conf-title,.brand-word,.top-card h3,.team-body h3,.team-band .abbr{text-t
 .pv-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#ff5a4d;margin-right:6px;animation:pvpulse 1.4s ease-in-out infinite}
 @keyframes pvpulse{50%{opacity:.25}}
 @media (prefers-reduced-motion:reduce){.pv-dot{animation:none}}
+
+.recap{padding:12px 14px;border-top:1px solid var(--line)}
+.recap .pv-lab{margin-top:0}
+.recap-lead{list-style:none;margin:8px 0 0;padding:0;font-size:13px;color:var(--muted);line-height:1.45}
+.recap-lead li{margin:2px 0}
+.recap-lead b{color:var(--ink)}
+.recap-src{margin:8px 0 0;font-size:13px}
+.recap-src a{color:inherit}

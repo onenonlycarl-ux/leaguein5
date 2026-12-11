@@ -98,7 +98,7 @@ function teamCard(t) {
 }
 
 // ---- standings and schedules (data/*.json, refreshed by GitHub Actions) ----
-let STANDINGS = null, SCHEDULES = null, BREAKING = null;
+let STANDINGS = null, SCHEDULES = null, BREAKING = null, RECAPS = null;
 // Breaking strip (data/breaking.json, written by pipeline/fetch_breaking.py). Hidden when switched off, empty or expired.
 function breakingStrip(abbr) {
   if (!BREAKING || BREAKING.enabled === false) return "";
@@ -172,7 +172,19 @@ function currentWeek(games) {
   const open = games.filter(g => !g.done).map(g => g.week);
   return open.length ? Math.min(...open) : Math.max(...games.map(g => g.week));
 }
-function gameCard(g) {
+// Recap for a finished game (data/recaps.json, built by pipeline/fetch_recaps.py from scoreboard numbers).
+const recapFor = g => g.done ? RECAPS?.games?.[`${g.week}-${g.away}-${g.home}`] || null : null;
+function recapBlock(g) {
+  const r = recapFor(g);
+  if (!r) return "";
+  const lead = (r.leaders || []).map(l => {
+    const bits = ["passing", "rushing", "receiving"].filter(k => l[k]).map(k => `${k[0].toUpperCase() + k.slice(1)}: ${esc(l[k])}`);
+    return bits.length ? `<li><b>${esc(l.team)}</b> ${bits.join(" · ")}</li>` : "";
+  }).join("");
+  const url = safeUrl(r.url);
+  return `<div class="recap"><p class="pv-lab">Recap</p><p class="pv-txt">${esc(r.text)}</p>${lead ? `<ul class="recap-lead">${lead}</ul>` : ""}${url ? `<p class="recap-src"><a href="${esc(url)}" target="_blank" rel="noopener nofollow">Box score and full recap on ESPN ↗</a></p>` : ""}</div>`;
+}
+function gameCard(g, withRecap = false) {
   const rec = a => STANDINGS?.teams?.[a] ? `<span class="g-rec">${recStr(STANDINGS.teams[a])}</span>` : "";
   const row = (a, score, win) => `<a class="g-team${win ? " win" : ""}" href="/team/${slug(a)}" data-link style="${colorVars(a)}">
       ${badge(a)}<span class="g-name">${esc(teamName(a))}</span>${rec(a)}<b class="g-score">${g.done ? score : ""}</b></a>`;
@@ -180,6 +192,7 @@ function gameCard(g) {
   return `<article class="game${g.done ? " final" : ""}">
     ${row(g.away, g.as, aw)}${row(g.home, g.hs, hw)}
     <div class="g-foot">${g.done ? "Final" : esc(fmtTime(g.date)) + " ET"}${g.network ? `<span>${esc(g.network)}</span>` : ""}</div>
+    ${withRecap ? recapBlock(g) : ""}
   </article>`;
 }
 // ---- Game day strip on the home page: today's games (ET) from data/schedules.json ----
@@ -223,7 +236,7 @@ function renderWeek(n) {
       ${prev ? `<a class="btn btn-sm" href="/week/${wk - 1}" data-link>← Week ${wk - 1}</a>` : "<span></span>"}
       ${next ? `<a class="btn btn-sm" href="/week/${wk + 1}" data-link>Week ${wk + 1} →</a>` : "<span></span>"}
     </div>
-    ${days.map(x => `<h2 class="day-h">${esc(x.d)}${x.list.some(g => !g.done) ? ` <a class="see-all day-prev" href="/gameday/${gdKey(x.list[0])}" data-link>Previews →</a>` : ""}</h2><div class="games">${x.list.map(gameCard).join("")}</div>`).join("")}
+    ${days.map(x => `<h2 class="day-h">${esc(x.d)}${x.list.some(g => !g.done) ? ` <a class="see-all day-prev" href="/gameday/${gdKey(x.list[0])}" data-link>Previews →</a>` : ""}</h2><div class="games">${x.list.map(g => gameCard(g, true)).join("")}</div>`).join("")}
     ${bye.length ? `<h2 class="day-h">On bye</h2><div class="picker-row bye-row">${bye.map(a => `<a class="chip chip-dark" href="/team/${slug(a)}" data-link>${badge(a)}${esc(nick(a))}</a>`).join("")}</div>` : ""}
     ${updatedNote()}${sampleNote()}
   </div>`;
@@ -258,6 +271,7 @@ function previewCard(g) {
   return `<article class="game pv-game${g.done ? " final" : ""}" data-home="${esc(g.home)}" data-away="${esc(g.away)}">
     <div class="pv-top"><span class="pv-live" hidden></span><span class="pv-time">${g.done ? "Final" : esc(fmtTime(g.date)) + " ET"}</span>${g.network ? `<span>${esc(g.network)}</span>` : ""}${score}</div>
     <div class="pv-sides">${previewSide(g.away, g)}${previewSide(g.home, g)}</div>
+    ${recapBlock(g)}
   </article>`;
 }
 
@@ -816,10 +830,11 @@ Promise.all([
   fetch("/stories.json", {cache:"no-cache"}).then(r => r.json()),
   optional("/data/standings.json"),
   optional("/data/schedules.json"),
-  optional("/data/breaking.json")
+  optional("/data/breaking.json"),
+  optional("/data/recaps.json")
 ])
-  .then(([d, st, sc, br]) => {
-    DATA = d; STANDINGS = st; SCHEDULES = sc; BREAKING = br;
+  .then(([d, st, sc, br, rc]) => {
+    DATA = d; STANDINGS = st; SCHEDULES = sc; BREAKING = br; RECAPS = rc;
     renderScoreStrip();
     document.querySelectorAll("select.team-select[data-fill]").forEach(s => { s.innerHTML = teamOptions(); });
     route();
