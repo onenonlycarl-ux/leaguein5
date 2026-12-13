@@ -252,6 +252,22 @@ if (readJson("data/standings.json")?.teams) {
   sitemap.push({ loc: `${SITE}/playoffs`, lastmod: dataDay });
 }
 
+// About and Privacy pages
+for (const [key, desc] of [["about", "About League In 5: independent daily NFL coverage with five stories for each of the 32 teams, every day."], ["privacy", "League In 5 privacy policy: what we collect, how the weekly email and ads work, and how to reach us."]]) {
+  const r = await render(`/${key}`);
+  const label = key === "about" ? "About" : "Privacy Policy";
+  if (!r.h1.includes(label)) throw new Error(`${key} page did not render as expected`);
+  write(`${key}.html`, buildPage({
+    title: r.title,
+    description: clip(desc),
+    canonical: `${SITE}/${key}`,
+    image: SITE + "/og/default.png",
+    imageAlt: "League In 5",
+    jsonLd: [crumbs([["League In 5", SITE + "/"], [label, `${SITE}/${key}`]])],
+  }, r.html));
+  sitemap.push({ loc: `${SITE}/${key}`, lastmod: dataDay });
+}
+
 // Archive index and one page per past edition
 const archIndex = readJson("archive/index.json");
 if (archIndex?.editions?.length) {

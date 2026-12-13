@@ -431,3 +431,9 @@ h1,h2,.conf-title,.brand-word,.top-card h3,.team-body h3,.team-band .abbr{text-t
 .recap-lead b{color:var(--ink)}
 .recap-src{margin:8px 0 0;font-size:13px}
 .recap-src a{color:inherit}
+
+.prose{max-width:760px;padding-top:32px;padding-bottom:64px;font-size:17px;line-height:1.65}
+.prose h2{font-size:22px;margin:32px 0 8px}
+.prose p{margin:0 0 14px}
+.prose a{text-decoration:underline}
+.prose .prose-date{color:var(--muted);font-size:14px}

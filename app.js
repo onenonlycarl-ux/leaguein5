@@ -726,9 +726,61 @@ function renderWelcome() {
   afterRender();
 }
 
+// ---- About and Privacy pages ----
+function renderInfo(kind) {
+  const about = kind === "about";
+  document.title = about ? "About League In 5 | 32 Teams, Five Stories, One League" : "Privacy Policy | League In 5";
+  const body = about ? `
+      <p>League In 5 covers all 32 NFL teams every day. Each team gets five short stories: its biggest story, an injury report, a player spotlight, a stat of the day and what's next. Add them up and you get 160 stories a day across the league.</p>
+      <h2>How we work</h2>
+      <p>Each edition is researched from news published in the last day or two. Every story links to the original article so you can read the full report. We write our own summaries and we check records, scores and stats against sources, not memory.</p>
+      <p>We do not run betting picks, and we do not present rumors as fact.</p>
+      <h2>The weekly email</h2>
+      <p>Every Wednesday we send a free email that gets you ready for the week's games, with your team's stories first. <a href="/#newsletter" data-link>Join the list</a> and unsubscribe any time.</p>
+      <h2>Independent</h2>
+      <p>League In 5 is an independent publication. It is not affiliated with, endorsed by or sponsored by the NFL or any NFL team. Team names are used only to identify the teams we cover.</p>
+      <h2>Contact</h2>
+      <p>Corrections, questions and tips: <a href="mailto:hello@leaguein5.com">hello@leaguein5.com</a>. If we got something wrong, tell us and we will fix it.</p>`
+  : `
+      <p class="prose-date">Last updated December 12, 2026</p>
+      <p>This policy explains what League In 5 (leaguein5.com) collects when you visit the site or join the weekly email, and what we do with it.</p>
+      <h2>What you give us</h2>
+      <p>If you join the weekly email, you give us your email address and, if you choose, your favorite team. We use them to send the League In 5 email and to put your team first. We do not sell your email address. You can unsubscribe with the link in any email, or write to us at <a href="mailto:hello@leaguein5.com">hello@leaguein5.com</a> and we will remove you.</p>
+      <h2>Our email provider</h2>
+      <p>The signup form sends your details to Kit (kit.com), the service that stores our list and delivers the email. Kit handles that data under its own privacy policy.</p>
+      <h2>What stays on your device</h2>
+      <p>When you pick a favorite team, your browser saves that choice in its local storage so the home page can show your team first. It stays on your device. We do not receive it, and you can clear it in your browser settings.</p>
+      <h2>Server logs and hosting</h2>
+      <p>The site is hosted on Cloudflare Pages. Like most hosts, Cloudflare processes technical data such as your IP address, browser type and the pages requested, to deliver the site and protect it from abuse. Game day pages request live scores from our own server, which fetches them from ESPN. Your browser does not contact ESPN directly for that.</p>
+      <h2>Links to other sites</h2>
+      <p>Each story links to a news source such as ESPN or a team site. Those sites have their own privacy practices.</p>
+      <h2>Advertising</h2>
+      <p>We may show ads on this site, including ads served by Google AdSense. Google and its partners may use cookies and similar technologies to show ads based on your visits to this and other sites. You can manage personalized ads in <a href="https://adssettings.google.com" rel="noopener">Google's Ads Settings</a> and learn more at <a href="https://policies.google.com/technologies/ads" rel="noopener">how Google uses data from sites that use its services</a>. Where the law requires it, we ask for your consent before ads that use cookies appear.</p>
+      <h2>Children</h2>
+      <p>League In 5 is meant for a general audience and is not directed to children under 13. We do not knowingly collect personal information from them.</p>
+      <h2>Changes</h2>
+      <p>If we change this policy, we will update the date at the top of this page.</p>
+      <h2>Contact</h2>
+      <p>Questions about privacy: <a href="mailto:hello@leaguein5.com">hello@leaguein5.com</a>.</p>`;
+  app.innerHTML = `
+  <section class="team-hero week-hero" style="--c1:#0c0e11;--c2:#15181d">
+    <div class="wrap">
+      <a class="back" href="/" data-link>← All 32 teams</a>
+      <div class="crumb">League In 5</div>
+      <h1>${about ? "About League In 5" : "Privacy Policy"}</h1>
+      <div class="sub"><span>${about ? "32 teams, five stories, one league" : "What we collect and why"}</span></div>
+    </div>
+  </section>
+  <div class="wrap prose">${body}
+  </div>`;
+  afterRender();
+}
+
 function route() {
   stopLive();
   if (/^\/welcome\/?$/.test(location.pathname)) return renderWelcome();
+  const info = location.pathname.match(/^\/(about|privacy)\/?$/);
+  if (info) return renderInfo(info[1]);
   const lg = location.pathname.match(/^\/league\/([a-z-]+)\/?$/);
   if (lg) return renderHub(lg[1]);
   const st = location.pathname.match(/^\/story\/(\d{4}-\d{2}-\d{2})\/([a-z0-9-]+)\/?$/);
