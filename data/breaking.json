@@ -1,4 +1,20 @@
 {
  "enabled": true,
- "items": []
+ "items": [
+  {
+   "id": "50787037",
+   "kind": "Roster move",
+   "headline": "Roster move: JK Dobbins (Jaguars and Broncos)",
+   "teams": [
+    "JAX",
+    "DEN"
+   ],
+   "source": {
+    "name": "ESPN",
+    "url": "https://www.espn.com/nfl/story/_/id/50787037/dobbins-says-jaguars-debut-shows-done-dirty-broncos"
+   },
+   "published": "2026-12-15T07:26:57Z",
+   "expires": "2026-12-16T07:26:57Z"
+  }
+ ]
 }
