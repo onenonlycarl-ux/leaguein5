@@ -1,4 +1,19 @@
 {
  "enabled": true,
- "items": []
+ "items": [
+  {
+   "id": "50849816",
+   "kind": "Injury",
+   "headline": "Injury: Cole Van Lanen (Jaguars)",
+   "teams": [
+    "JAX"
+   ],
+   "source": {
+    "name": "ESPN",
+    "url": "https://www.espn.com/nfl/story/_/id/50849816/sources-jaguars-ot-cole-van-lanen-fractured-ankle"
+   },
+   "published": "2026-12-21T20:19:45Z",
+   "expires": "2026-12-22T20:19:45Z"
+  }
+ ]
 }
