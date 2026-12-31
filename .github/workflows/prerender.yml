@@ -9,6 +9,7 @@ on:
     branches: [main]
     paths:
       - stories.json
+      - data/draft.json
       - index.html
       - app.js
       - styles.css
@@ -48,7 +49,7 @@ jobs:
         run: |
           git config user.name "league-in-5-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add index.html team/ week.html week/ gameday.html gameday/ playoffs.html archive.html archive/ story/ og/story/ league/ feeds/ feed.xml email/ sitemap.xml robots.txt
+          git add index.html team/ week.html week/ gameday.html gameday/ playoffs.html draft.html mock-draft.html archive.html archive/ story/ og/story/ league/ feeds/ feed.xml email/ sitemap.xml robots.txt
           if git diff --cached --quiet; then
             echo "No changes"
           else

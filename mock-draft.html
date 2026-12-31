@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+<!--seo:start-->
+  <title>2027 NFL Mock Draft Simulator | League In 5</title>
+  <meta name="description" content="Free 2027 NFL mock draft simulator. Pick your team, get on the clock, draft up to three rounds and get a grade to share.">
+  <link rel="canonical" href="https://leaguein5.com/mock-draft">
+  <meta property="og:site_name" content="League In 5">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="2027 NFL Mock Draft Simulator | League In 5">
+  <meta property="og:description" content="Free 2027 NFL mock draft simulator. Pick your team, get on the clock, draft up to three rounds and get a grade to share.">
+  <meta property="og:url" content="https://leaguein5.com/mock-draft">
+  <meta property="og:image" content="https://leaguein5.com/og/default.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="2027 NFL Mock Draft Simulator from League In 5">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="2027 NFL Mock Draft Simulator | League In 5">
+  <meta name="twitter:description" content="Free 2027 NFL mock draft simulator. Pick your team, get on the clock, draft up to three rounds and get a grade to share.">
+  <meta name="twitter:image" content="https://leaguein5.com/og/default.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"League In 5","item":"https://leaguein5.com/"},{"@type":"ListItem","position":2,"name":"Mock Draft Simulator","item":"https://leaguein5.com/mock-draft"}]}</script>
+  <!--seo:end-->
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="/logo-96.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0a0c0f">
+  <link rel="preload" href="/fonts/barlow-condensed-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/manrope-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/manrope-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles.css?v=20261230a">
+</head>
+<body>
+<a class="skip-link" href="#app">Skip to main content</a>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a href="/" class="brand" data-link>
+      <img class="brand-logo" src="/logo-96.png" alt="" width="44" height="44">
+      <span class="brand-text">
+        <span class="brand-word">League In <b>5</b></span>
+        <span class="brand-tag">32 Teams · 5 Stories · One League</span>
+      </span>
+    </a>
+    <nav class="nav-links">
+      <a href="/#top5" data-link>Today</a>
+      <a href="/week" data-link>This Week</a>
+      <a href="/playoffs" data-link>Playoffs</a>
+      <a href="/draft" data-link>Draft</a>
+      <a href="/mock-draft" data-link>Mock Draft</a>
+      <a href="/archive" data-link>Archive</a>
+      <a href="/#afc" data-link>AFC</a>
+      <a href="/#nfc" data-link>NFC</a>
+    </nav>
+    <a class="btn btn-sm" href="/#newsletter" data-link>Subscribe</a>
+  </div>
+</header>
+<div id="scorestrip" class="scorestrip" aria-live="off"></div>
+
+<main id="app" tabindex="-1">
+
+  <section class="team-hero week-hero" style="--c1:#0c0e11;--c2:#15181d">
+    <div class="wrap">
+      <a class="back" href="/draft" data-link="">← Draft order</a>
+      <div class="crumb">2027 NFL Draft</div>
+      <h1>Mock Draft Simulator</h1>
+      <div class="sub"><span>Pick a team, get on the clock and make the calls. The other teams draft around you.</span></div>
+    </div>
+  </section>
+  <div class="wrap mock" id="mock"><div class="m-setup">
+    <label for="md-team">Your team</label>
+    <select id="md-team" data-md-team=""><option value="ARI">Arizona Cardinals</option><option value="ATL">Atlanta Falcons</option><option value="BAL">Baltimore Ravens</option><option value="BUF">Buffalo Bills</option><option value="CAR">Carolina Panthers</option><option value="CHI">Chicago Bears</option><option value="CIN">Cincinnati Bengals</option><option value="CLE">Cleveland Browns</option><option value="DAL">Dallas Cowboys</option><option value="DEN">Denver Broncos</option><option value="DET">Detroit Lions</option><option value="GB">Green Bay Packers</option><option value="HOU">Houston Texans</option><option value="IND">Indianapolis Colts</option><option value="JAX">Jacksonville Jaguars</option><option value="KC">Kansas City Chiefs</option><option value="LV">Las Vegas Raiders</option><option value="LAC">Los Angeles Chargers</option><option value="LAR">Los Angeles Rams</option><option value="MIA" selected="">Miami Dolphins</option><option value="MIN">Minnesota Vikings</option><option value="NE">New England Patriots</option><option value="NO">New Orleans Saints</option><option value="NYG">New York Giants</option><option value="NYJ">New York Jets</option><option value="PHI">Philadelphia Eagles</option><option value="PIT">Pittsburgh Steelers</option><option value="SF">San Francisco 49ers</option><option value="SEA">Seattle Seahawks</option><option value="TB">Tampa Bay Buccaneers</option><option value="TEN">Tennessee Titans</option><option value="WAS">Washington Commanders</option></select>
+    <p class="m-lab" id="md-r">How many rounds</p>
+    <div class="m-seg" role="group" aria-labelledby="md-r"><button type="button" data-md-rounds="1" aria-pressed="true">1</button><button type="button" data-md-rounds="2" aria-pressed="false">2</button><button type="button" data-md-rounds="3" aria-pressed="false">3</button></div>
+    <p class="m-info" aria-live="polite">You pick at No. 1. Needs: QB, EDGE, WR, OT, CB.</p>
+    <button type="button" class="btn" data-md-start="">Start the draft</button>
+  </div>
+  <h2 class="day-h">Top prospects</h2>
+  <ol class="m-list m-cols"><li><span class="m-no">1</span><span class="m-who"><b>Jeremiah Smith</b><small><i class="m-pos">WR</i> Ohio State</small></span></li><li><span class="m-no">2</span><span class="m-who"><b>Colin Simmons</b><small><i class="m-pos">EDGE</i> Texas</small></span></li><li><span class="m-no">3</span><span class="m-who"><b>Dylan Stewart</b><small><i class="m-pos">EDGE</i> South Carolina</small></span></li><li><span class="m-no">4</span><span class="m-who"><b>Leonard Moore</b><small><i class="m-pos">CB</i> Notre Dame</small></span></li><li><span class="m-no">5</span><span class="m-who"><b>Drew Mestemaker</b><small><i class="m-pos">QB</i> Oklahoma State</small></span></li><li><span class="m-no">6</span><span class="m-who"><b>Charlie Becker</b><small><i class="m-pos">WR</i> Indiana</small></span></li><li><span class="m-no">7</span><span class="m-who"><b>Chris Cole</b><small><i class="m-pos">LB</i> Georgia</small></span></li><li><span class="m-no">8</span><span class="m-who"><b>Ashton Hampton</b><small><i class="m-pos">CB</i> Clemson</small></span></li><li><span class="m-no">9</span><span class="m-who"><b>Jadan Baugh</b><small><i class="m-pos">RB</i> Florida</small></span></li><li><span class="m-no">10</span><span class="m-who"><b>Jordan Seaton</b><small><i class="m-pos">OT</i> LSU</small></span></li><li><span class="m-no">11</span><span class="m-who"><b>Xavier Gilliam</b><small><i class="m-pos">DL</i> Tennessee</small></span></li><li><span class="m-no">12</span><span class="m-who"><b>Will Echoles</b><small><i class="m-pos">DL</i> Ole Miss</small></span></li><li><span class="m-no">13</span><span class="m-who"><b>Ellis Robinson IV</b><small><i class="m-pos">CB</i> Georgia</small></span></li><li><span class="m-no">14</span><span class="m-who"><b>Austin Simmons</b><small><i class="m-pos">QB</i> Missouri</small></span></li><li><span class="m-no">15</span><span class="m-who"><b>CJ Carr</b><small><i class="m-pos">QB</i> Notre Dame</small></span></li><li><span class="m-no">16</span><span class="m-who"><b>Kelley Jones</b><small><i class="m-pos">CB</i> Mississippi State</small></span></li><li><span class="m-no">17</span><span class="m-who"><b>KJ Bolden</b><small><i class="m-pos">S</i> Georgia</small></span></li><li><span class="m-no">18</span><span class="m-who"><b>Darian Mensah</b><small><i class="m-pos">QB</i> Miami (FL)</small></span></li><li><span class="m-no">19</span><span class="m-who"><b>David Stone</b><small><i class="m-pos">DL</i> Oklahoma</small></span></li><li><span class="m-no">20</span><span class="m-who"><b>Trevor Lauck</b><small><i class="m-pos">OT</i> Iowa</small></span></li><li><span class="m-no">21</span><span class="m-who"><b>Trinidad Chambliss</b><small><i class="m-pos">QB</i> Ole Miss</small></span></li><li><span class="m-no">22</span><span class="m-who"><b>Greg Johnson</b><small><i class="m-pos">IOL</i> Minnesota</small></span></li><li><span class="m-no">23</span><span class="m-who"><b>Zereoue Williams</b><small><i class="m-pos">OT</i> Utah</small></span></li><li><span class="m-no">24</span><span class="m-who"><b>Nick Marsh</b><small><i class="m-pos">WR</i> Indiana</small></span></li><li><span class="m-no">25</span><span class="m-who"><b>Trey'Dez Green</b><small><i class="m-pos">TE</i> LSU</small></span></li><li><span class="m-no">26</span><span class="m-who"><b>Trevor Goosby</b><small><i class="m-pos">OT</i> Texas</small></span></li><li><span class="m-no">27</span><span class="m-who"><b>Boubacar Traore</b><small><i class="m-pos">EDGE</i> Notre Dame</small></span></li><li><span class="m-no">28</span><span class="m-who"><b>Reed Harris</b><small><i class="m-pos">WR</i> Arizona State</small></span></li><li><span class="m-no">29</span><span class="m-who"><b>Tae Johnson</b><small><i class="m-pos">S</i> Notre Dame</small></span></li><li><span class="m-no">30</span><span class="m-who"><b>A.J. Holmes Jr.</b><small><i class="m-pos">DL</i> Texas Tech</small></span></li><li><span class="m-no">31</span><span class="m-who"><b>Jamari Johnson</b><small><i class="m-pos">TE</i> Oregon</small></span></li><li><span class="m-no">32</span><span class="m-who"><b>Lance Heard</b><small><i class="m-pos">OT</i> Kentucky</small></span></li><li><span class="m-no">33</span><span class="m-who"><b>Yhonzae Pierre</b><small><i class="m-pos">EDGE</i> Alabama</small></span></li><li><span class="m-no">34</span><span class="m-who"><b>Kyngstonn Viliamu-Asa</b><small><i class="m-pos">LB</i> Notre Dame</small></span></li><li><span class="m-no">35</span><span class="m-who"><b>Jelani McDonald</b><small><i class="m-pos">S</i> Texas</small></span></li><li><span class="m-no">36</span><span class="m-who"><b>Ty Benefield</b><small><i class="m-pos">S</i> LSU</small></span></li><li><span class="m-no">37</span><span class="m-who"><b>A'Mauri Washington</b><small><i class="m-pos">DL</i> Oregon</small></span></li><li><span class="m-no">38</span><span class="m-who"><b>Cam Coleman</b><small><i class="m-pos">WR</i> Texas</small></span></li><li><span class="m-no">39</span><span class="m-who"><b>Carter Smith</b><small><i class="m-pos">OT</i> Indiana</small></span></li><li><span class="m-no">40</span><span class="m-who"><b>Jackson Harris</b><small><i class="m-pos">WR</i> LSU</small></span></li><li><span class="m-no">41</span><span class="m-who"><b>Cayden Green</b><small><i class="m-pos">OT</i> Missouri</small></span></li><li><span class="m-no">42</span><span class="m-who"><b>Kewan Lacy</b><small><i class="m-pos">RB</i> Ole Miss</small></span></li><li><span class="m-no">43</span><span class="m-who"><b>Will Heldt</b><small><i class="m-pos">EDGE</i> Clemson</small></span></li><li><span class="m-no">44</span><span class="m-who"><b>Ryan Coleman-Williams</b><small><i class="m-pos">WR</i> Alabama</small></span></li><li><span class="m-no">45</span><span class="m-who"><b>Ahmad Moten Sr.</b><small><i class="m-pos">DL</i> Miami (FL)</small></span></li><li><span class="m-no">46</span><span class="m-who"><b>KJ Duff</b><small><i class="m-pos">WR</i> Rutgers</small></span></li><li><span class="m-no">47</span><span class="m-who"><b>Devan Thompkins</b><small><i class="m-pos">DL</i> Alabama</small></span></li><li><span class="m-no">48</span><span class="m-who"><b>Luke Reynolds</b><small><i class="m-pos">TE</i> Virginia Tech</small></span></li><li><span class="m-no">49</span><span class="m-who"><b>Elijah Paige</b><small><i class="m-pos">OT</i> USC</small></span></li><li><span class="m-no">50</span><span class="m-who"><b>Matayo Uiagalelei</b><small><i class="m-pos">EDGE</i> Oregon</small></span></li></ol>
+  <p class="data-note">Our board blends public rankings from Draft Gridiron, Drafttek, Pro Football Network, NFL Draft Countdown. Updated December 30, 2026. Some of these players could still go back to school. Draft order follows our <a href="/draft" data-link="">projected order</a>, trades included.</p></div>
+</main>
+
+<section class="cta" id="newsletter">
+  <div class="wrap cta-inner">
+    <div>
+      <p class="eyebrow eyebrow-light">The weekly email · Every Wednesday · Free</p>
+      <h2>Your team. Five stories. Ready for the weekend.</h2>
+      <p class="cta-note">Join the list for the League In 5 newsletter. No spam, unsubscribe anytime.</p>
+    </div>
+    <form class="signup" novalidate>
+      <div class="signup-row">
+        <input type="email" name="email_address" placeholder="Your email address" aria-label="Email address" autocomplete="email" required>
+        <select name="team" class="team-select" data-fill aria-label="Your favorite team"><option value="">Your team (optional)</option></select>
+        <button class="btn" type="submit">Get the weekly email</button>
+      </div>
+      <p class="signup-msg" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <span class="brand-word small">League In <b>5</b></span>
+    <span>Independent NFL coverage. Not affiliated with the NFL or any team.</span>
+    <span><a href="/about" data-link style="text-decoration:underline">About</a> · <a href="/privacy" data-link style="text-decoration:underline">Privacy</a> · <a href="/feed.xml" style="text-decoration:underline">RSS</a> · © <span id="yr">2026</span> League In 5</span>
+  </div>
+</footer>
+
+<script src="/app.js?v=20261230a"></script>
+</body>
+</html>

@@ -99,3 +99,16 @@ every 45 seconds, only on today's `/gameday/<today>` page and only while the tab
 (quarter, clock, score) or a final score to each card. Any failure leaves the normal preview untouched. The prerender
 step never polls. Pages Functions have a daily request allowance on the free plan; if traffic outgrows it, move the
 function to a Worker. The daily story run never touches any of this.
+
+## Draft order and mock draft
+
+`/draft` (order plus every team's picks), the "draft picks" block on team pages and `/mock-draft` (the simulator) are drawn by
+`app.js` and pre-rendered to `draft.html` and `mock-draft.html` (generated, never edit by hand). The order is computed in the
+browser from `data/standings.json` and `data/schedules.json`, so it follows the 3-hourly refresh with no extra work: non-playoff
+teams by record then strength of schedule, playoff teams by projected exit (better record wins), tied teams rotating each round.
+
+`data/draft.json` is edited by hand (or by Claude when Carl asks); the daily story run never edits it. It holds `trades`
+(round -> original team -> current owner), `needs`, the prospect `board` in rank order (a blend of the `boardSources`) and `updated`.
+Refresh it after trades, after the deadline for underclassmen to declare, and after the combine. The playoffs are not in
+`data/schedules.json`, so once they start set `order` to the official 32 original owners in round 1 order; an empty list means
+"use the projection". The simulator runs up to three rounds because compensatory picks change the numbering after that.

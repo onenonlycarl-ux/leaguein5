@@ -457,13 +457,15 @@ function renderTeam(abbr) {
     <div class="sec-head"><div><p class="eyebrow">Standings</p><h2>${esc(t.division)}</h2></div></div>
     ${standingsTable([t.abbr, ...rivals.map(x => x.abbr)], {highlight:t.abbr})}
   </div></section>` : ""}
+  ${teamDraftBlock(t.abbr)}
   <section class="block">
     <div class="wrap">
       <div class="sec-head"><div><p class="eyebrow">Around the division</p><h2>More from the ${esc(t.division)}</h2></div><a class="see-all" href="/" data-link>All teams →</a></div>
       <div class="row">${rivals.map(teamCard).join("")}</div>
     </div>
   </section>`;
-  afterRender();
+  if (location.hash === "#draft" && document.getElementById("draft")) document.getElementById("draft").scrollIntoView();
+  else afterRender();
 }
 
 
@@ -571,6 +573,268 @@ function renderPlayoffs() {
   </div>`;
   afterRender();
 }
+
+// ---- NFL draft: order (/draft), each team's picks (team pages) and the mock draft simulator (/mock-draft) ----
+// The order is worked out here from data/standings.json and data/schedules.json, so it moves with every data refresh.
+// data/draft.json holds what the standings can't tell us: traded picks, team needs and the prospect board.
+let DRAFT = null;
+const DRAFT_HERO = `style="--c1:#0c0e11;--c2:#15181d"`;
+const seasonDone = () => Object.values(SCHEDULES?.teams || {}).every(sc => sc.games.every(g => g.done));
+
+// Strength of schedule: combined record of all of a team's regular-season opponents. Lower picks first in a tie.
+function draftSos(abbr) {
+  let w = 0, n = 0;
+  for (const g of SCHEDULES?.teams?.[abbr]?.games || []) {
+    const s = STANDINGS.teams[g.opp];
+    if (s) { w += s.w + s.t / 2; n += s.w + s.l + s.t; }
+  }
+  return n ? w / n : 0;
+}
+// Where each playoff team would go out if the better record won every game (higher seed breaks a tie).
+// 1 = wild card, 2 = divisional, 3 = conference championship, 4 = lost Super Bowl, 5 = won it.
+function projectedExits() {
+  const T = STANDINGS.teams, exit = {}, champs = [];
+  const win = (a, b) => (pctOf(T[a]) - pctOf(T[b]) || T[b].seed - T[a].seed) >= 0 ? [a, b] : [b, a];
+  for (const conf of [...new Set(DATA.divisions.map(d => d.conf))]) {
+    const s = confSeeds(conf);
+    const play = (a, b, stage) => { const [w, l] = win(a, b); exit[l] = stage; return w; };
+    const left = [s[0], play(s[1], s[6], 1), play(s[2], s[5], 1), play(s[3], s[4], 1)].sort((a, b) => T[a].seed - T[b].seed);
+    champs.push(play(play(left[0], left[3], 2), play(left[1], left[2], 2), 3));
+  }
+  const [a, b] = champs.sort((x, y) => pctOf(T[x]) - pctOf(T[y]) || draftSos(x) - draftSos(y));
+  exit[a] = 4; exit[b] = 5;
+  return exit;
+}
+// Original owners in pick order for one round. Teams tied on record (and playoff exit) rotate from round to round.
+// If data/draft.json has a full 32-team "order" (the official one), that is used for round 1 as is.
+function draftSlots(round) {
+  const T = STANDINGS.teams, exit = projectedExits();
+  const set = DRAFT.order?.length === 32 ? DRAFT.order : null;
+  const sos = Object.fromEntries(Object.keys(T).map(a => [a, draftSos(a)]));
+  const list = set || Object.keys(T).sort((a, b) =>
+    (exit[a] || 0) - (exit[b] || 0) || pctOf(T[a]) - pctOf(T[b]) || sos[a] - sos[b]);
+  const groups = [];
+  for (const a of list) {
+    const k = `${exit[a] || 0}|${pctOf(T[a]).toFixed(5)}`, g = groups[groups.length - 1];
+    if (g && g.k === k) g.t.push(a); else groups.push({k, t: [a]});
+  }
+  return groups.flatMap(({t}) => { const r = (round - 1) % t.length; return [...t.slice(r), ...t.slice(0, r)]; });
+}
+// Every pick in rounds 1 to 7. "overall" is only filled for rounds 1 to 3: the league adds compensatory picks after that.
+function draftPicks() {
+  const out = [];
+  for (let r = 1; r <= 7; r++) draftSlots(r).forEach((from, i) => {
+    out.push({round: r, pick: i + 1, overall: r <= 3 ? (r - 1) * 32 + i + 1 : 0, from, team: DRAFT.trades?.[r]?.[from] || from});
+  });
+  return out;
+}
+const draftReady = () => !!(DRAFT?.board && STANDINGS && SCHEDULES?.teams);
+const draftVia = p => p.from !== p.team ? `<span class="d-via">from ${esc(nick(p.from))}</span>` : "";
+const draftStatus = () => DRAFT.order?.length === 32 ? "Official order" : seasonDone() ? "Picks 1 to 18 set, playoffs decide the rest" : "If the season ended today";
+
+function draftNote() {
+  return `<p class="data-note">Non-playoff teams pick first, worst record to best, with the easier schedule breaking ties. Playoff teams pick by how far they get. Until those games are played, we project the team with the better record to win. Compensatory picks come out in the spring and are not listed. Traded picks checked ${esc(fmtEdition(DRAFT.updated).replace(/^\w+, /, ""))}.</p>${updatedNote()}`;
+}
+function teamDraftBlock(abbr) {
+  if (!draftReady()) return "";
+  const mine = draftPicks().filter(p => p.team === abbr);
+  const gone = draftPicks().filter(p => p.from === abbr && p.team !== abbr);
+  const first = mine.find(p => p.round === 1);
+  return `<section class="block" id="draft"><div class="wrap">
+    <div class="sec-head"><div><p class="eyebrow">${DRAFT.draftYear} NFL Draft · ${esc(draftStatus())}</p><h2>${esc(nick(abbr))} draft picks</h2></div><a class="see-all" href="/draft" data-link>Full draft order →</a></div>
+    <div class="d-picks">${mine.map(p => `<div class="d-pick${p === first ? " top" : ""}"><small>Round ${p.round}</small><b>${p.overall ? "No. " + p.overall : "Pick " + p.pick}</b>${draftVia(p) || `<span class="d-via">own pick</span>`}</div>`).join("")}</div>
+    ${gone.length ? `<p class="d-gone"><b>Traded away:</b> ${gone.map(p => `Round ${p.round} to the ${esc(nick(p.team))}`).join(", ")}</p>` : ""}
+    <p class="d-gone"><b>Biggest needs:</b> ${(DRAFT.needs[abbr] || []).slice(0, 5).map(esc).join(", ")}</p>
+    <p class="d-cta"><a class="btn" href="/mock-draft?team=${slug(abbr)}" data-link>Draft for the ${esc(nick(abbr))}</a></p>
+  </div></section>`;
+}
+function renderDraft() {
+  if (!draftReady()) return renderNotFound();
+  document.title = `${DRAFT.draftYear} NFL Draft Order: Every Team's Picks | League In 5`;
+  const picks = draftPicks(), T = STANDINGS.teams;
+  app.innerHTML = `
+  <section class="team-hero week-hero" ${DRAFT_HERO}>
+    <div class="wrap">
+      <a class="back" href="/" data-link>← All 32 teams</a>
+      <div class="crumb">${DRAFT.draftYear} NFL Draft · ${esc(DRAFT.dates)}</div>
+      <h1>Draft Order</h1>
+      <div class="sub"><span class="pill">${esc(draftStatus())}</span><a class="btn btn-sm" href="/mock-draft" data-link>Run a mock draft</a></div>
+      ${shareBar("/draft", `${DRAFT.draftYear} NFL Draft order: every team's picks`)}
+    </div>
+  </section>
+  <div class="wrap draft-page">
+    <h2 class="day-h">Round 1</h2>
+    <div class="table-wrap"><table class="stand d-table"><thead><tr><th class="n">#</th><th class="l">Team</th><th>Record</th><th class="hide-sm">Sched. strength</th><th class="l hide-sm">Needs</th></tr></thead>
+    <tbody>${picks.filter(p => p.round === 1).map(p => `<tr class="${p.pick === 19 ? "cut" : ""}" style="${colorVars(p.team)}"><td class="n">${p.pick}</td>
+      <td class="l"><a href="/team/${slug(p.team)}" data-link>${badge(p.team)}<span><span class="d-full">${esc(teamName(p.team))}</span><span class="d-nick">${esc(nick(p.team))}</span>${draftVia(p)}</span></a></td>
+      <td>${recStr(T[p.from])}</td><td class="hide-sm">${draftSos(p.from).toFixed(3).replace(/^0/, "")}</td><td class="l hide-sm">${(DRAFT.needs[p.team] || []).slice(0, 3).map(esc).join(", ")}</td></tr>`).join("")}</tbody></table></div>
+    <p class="data-note">Record and schedule strength belong to the team that earned the pick. The dashed line marks where playoff teams start.</p>
+    <h2 class="day-h">Every team's picks</h2>
+    <p class="d-lede">All seven rounds, trades included. Rounds 4 to 7 show the spot within the round.</p>
+    ${DATA.divisions.map(d => `<h3 class="sub-h">${esc(d.name)}</h3><div class="d-teams">${d.teams.map(t => {
+      const mine = picks.filter(p => p.team === t.abbr);
+      return `<article class="d-team" style="${colorVars(t.abbr)}"><a class="hub-team" href="/team/${slug(t.abbr)}#draft" data-link>${badge(t.abbr)}${esc(title(t.name))}<span class="d-count">${mine.length} picks</span></a>
+        <ul>${mine.map(p => `<li><span>Rd ${p.round}</span><b>${p.overall ? "No. " + p.overall : "Pick " + p.pick}</b>${draftVia(p)}</li>`).join("")}</ul></article>`;
+    }).join("")}</div>`).join("")}
+    ${draftNote()}
+  </div>`;
+  if (location.hash) document.querySelector(location.hash)?.scrollIntoView(); else afterRender();
+}
+
+// ---- Mock draft simulator ----
+let MOCK = null, MOCK_TIMER = null;
+const POSITIONS = ["QB", "RB", "WR", "TE", "OT", "IOL", "EDGE", "DL", "LB", "CB", "S"];
+function stopMock() { if (MOCK_TIMER) { clearTimeout(MOCK_TIMER); MOCK_TIMER = null; } }
+const mockTeamPicks = (team, rounds) => draftPicks().filter(p => p.round <= rounds && p.team === team);
+const openNeeds = team => {
+  const got = MOCK.done.filter(d => d.team === team).map(d => d.player.p);
+  return (DRAFT.needs[team] || []).filter(n => !got.includes(n));
+};
+// Computer teams take the player with the lowest score: board rank, pulled up by need, with some randomness.
+function cpuChoice(team) {
+  const needs = DRAFT.needs[team] || [], got = MOCK.done.filter(d => d.team === team).map(d => d.player.p);
+  let best = null, low = Infinity;
+  for (const pl of MOCK.left.slice(0, 40)) {
+    const i = needs.indexOf(pl.p);
+    let s = (pl.r + 2) * (i < 0 ? 1.45 : .7 + i * .07);
+    if (pl.p === "QB") s *= i < 0 ? 5 : i === 0 ? .75 : 1.2;
+    if (got.includes(pl.p)) s *= pl.p === "QB" ? 50 : 1.7;
+    s *= Math.exp((Math.random() + Math.random() - 1) * .4);
+    if (s < low) { low = s; best = pl; }
+  }
+  return best;
+}
+function mockGrade(d) {
+  const room = Math.max(6, d.pick.overall * .35), value = Math.max(-1.5, Math.min(1.2, (d.pick.overall - d.player.r) / room));
+  const score = 84 + value * 10 + (d.need === 0 ? 5 : d.need > 0 ? 3 : -5);
+  return Math.round(Math.max(55, Math.min(99, score)));
+}
+const letter = n => n >= 95 ? "A+" : n >= 90 ? "A" : n >= 86 ? "A-" : n >= 82 ? "B+" : n >= 78 ? "B" : n >= 74 ? "B-" : n >= 70 ? "C+" : n >= 65 ? "C" : "D";
+function mockTake(player, byUser) {
+  const pick = MOCK.picks[MOCK.done.length];
+  const d = {pick, team: pick.team, player, byUser, need: (DRAFT.needs[pick.team] || []).indexOf(player.p)};
+  d.score = mockGrade(d);
+  MOCK.done.push(d);
+  MOCK.left = MOCK.left.filter(x => x !== player);
+}
+const mockOnClock = () => MOCK.picks[MOCK.done.length];
+function mockStep() {
+  stopMock();
+  if (!MOCK) return;
+  const p = mockOnClock();
+  if (!p) { MOCK.stage = "done"; return drawMock(true); }
+  if (p.team === MOCK.team) return drawMock(true);
+  MOCK_TIMER = setTimeout(() => { mockTake(cpuChoice(p.team), false); mockStep(); }, MOCK.fast ? 0 : 650);
+  if (!MOCK.fast) drawMock(false);
+}
+function mockSkip() {
+  stopMock();
+  for (let p = mockOnClock(); p && p.team !== MOCK.team; p = mockOnClock()) mockTake(cpuChoice(p.team), false);
+  mockStep();
+}
+const mockRow = d => `<li class="${d.byUser ? "mine" : ""}" style="${colorVars(d.team)}"><span class="m-no">${d.pick.overall}</span>${badge(d.team)}<span class="m-who"><b>${esc(d.player.n)}</b><small>${esc(d.player.p)} · ${esc(d.player.s)}</small></span></li>`;
+const boardRow = (pl, canPick, needs) => `<li><span class="m-no">${pl.r}</span><span class="m-who"><b>${esc(pl.n)}</b><small><i class="m-pos">${esc(pl.p)}</i> ${esc(pl.s)}${needs.includes(pl.p) ? ` <em>Need</em>` : ""}</small></span>${canPick ? `<button type="button" class="m-draft" data-md-pick="${pl.r}" aria-label="Draft ${esc(pl.n)}">Draft</button>` : ""}</li>`;
+
+function mockSetup() {
+  const picks = mockTeamPicks(MOCK.team, MOCK.rounds), wide = [1, 2, 3].find(r => mockTeamPicks(MOCK.team, r).length);
+  const teams = allTeams().slice().sort((a, b) => title(a.name).localeCompare(title(b.name)));
+  return `<div class="m-setup">
+    <label for="md-team">Your team</label>
+    <select id="md-team" data-md-team>${teams.map(t => `<option value="${t.abbr}"${t.abbr === MOCK.team ? " selected" : ""}>${esc(title(t.name))}</option>`).join("")}</select>
+    <p class="m-lab" id="md-r">How many rounds</p>
+    <div class="m-seg" role="group" aria-labelledby="md-r">${[1, 2, 3].map(r => `<button type="button" data-md-rounds="${r}" aria-pressed="${r === MOCK.rounds}">${r}</button>`).join("")}</div>
+    <p class="m-info" aria-live="polite">${picks.length ? `You pick at ${picks.map(p => "No. " + p.overall).join(", ")}. Needs: ${(DRAFT.needs[MOCK.team] || []).slice(0, 5).join(", ")}.` : `The ${esc(nick(MOCK.team))} traded their first-round pick. Choose ${wide} rounds to get on the clock.`}</p>
+    <button type="button" class="btn" data-md-start${picks.length ? "" : " disabled"}>Start the draft</button>
+  </div>
+  <h2 class="day-h">Top prospects</h2>
+  <ol class="m-list m-cols">${MOCK.left.slice(0, 50).map(pl => boardRow(pl, false, [])).join("")}</ol>
+  ${mockNote()}`;
+}
+const mockNote = () => `<p class="data-note">Our board blends public rankings from ${DRAFT.boardSources.map(esc).join(", ")}. Updated ${esc(fmtEdition(DRAFT.updated).replace(/^\w+, /, ""))}. Some of these players could still go back to school. Draft order follows our <a href="/draft" data-link>projected order</a>, trades included.</p>`;
+function mockLive() {
+  const p = mockOnClock(), you = p.team === MOCK.team, needs = openNeeds(MOCK.team);
+  const next = MOCK.picks.slice(MOCK.done.length).find(x => x.team === MOCK.team);
+  const list = MOCK.left.filter(pl => MOCK.pos === "ALL" || pl.p === MOCK.pos).slice(0, 30);
+  return `<div class="m-clock${you ? " you" : ""}" style="${colorVars(p.team)}" role="status">
+      ${badge(p.team, "badge-xl")}<div><small>Round ${p.round} · No. ${p.overall}</small><b>${you ? "You're on the clock" : esc(teamName(p.team))}</b>
+      <span>${you ? `Needs: ${needs.slice(0, 5).join(", ") || "all filled"}` : next ? `Your next pick: No. ${next.overall}` : "Your picks are in"}</span></div>
+      ${you ? "" : `<button type="button" class="btn btn-sm" data-md-skip>${next ? "Skip to my pick" : "Finish the draft"}</button>`}
+    </div>
+    <div class="m-grid">
+      <section class="m-board"><h2 class="day-h">Best available</h2>
+        <div class="m-filters" role="group" aria-label="Filter by position">${["ALL", ...POSITIONS].map(x => `<button type="button" class="chip chip-dark" data-md-pos="${x}" aria-pressed="${MOCK.pos === x}">${x === "ALL" ? "All" : x}</button>`).join("")}</div>
+        <ol class="m-list">${list.map(pl => boardRow(pl, you, needs)).join("") || "<li>No players left at this position.</li>"}</ol></section>
+      <section class="m-log"><h2 class="day-h">Picks so far</h2>
+        <ol class="m-list">${MOCK.done.slice().reverse().map(mockRow).join("") || "<li>The first pick is coming up.</li>"}</ol></section>
+    </div>`;
+}
+function mockResult() {
+  const mine = MOCK.done.filter(d => d.byUser), avg = Math.round(mine.reduce((s, d) => s + d.score, 0) / mine.length);
+  const rounds = [...new Set(MOCK.picks.map(p => p.round))];
+  return `<div class="m-final" style="${colorVars(MOCK.team)}"><div class="m-grade"><small>Your grade</small><b>${letter(avg)}</b></div>
+      <div><h2>${esc(teamName(MOCK.team))}</h2><ul>${mine.map(d => `<li><span class="m-no">${d.pick.overall}</span><span class="m-who"><b>${esc(d.player.n)}</b><small>${esc(d.player.p)} · ${esc(d.player.s)} · ranked ${d.player.r}${d.need >= 0 ? " · fills a need" : ""}</small></span><b class="m-let">${letter(d.score)}</b></li>`).join("")}</ul></div></div>
+    <div class="m-actions"><button type="button" class="btn" data-md-share><span aria-live="polite">Share my draft</span></button><button type="button" class="btn btn-ghost" data-md-again>Draft again</button></div>
+    <p class="data-note">Grades weigh where you took a player against our board rank, plus whether he fills a team need.</p>
+    ${rounds.map(r => `<h2 class="day-h">Round ${r}</h2><ol class="m-list m-cols">${MOCK.done.filter(d => d.pick.round === r).map(mockRow).join("")}</ol>`).join("")}
+    ${mockNote()}`;
+}
+function drawMock(toTop) {
+  const root = document.getElementById("mock");
+  if (!root || !MOCK) return;
+  const x = root.querySelector(".m-filters")?.scrollLeft || 0;
+  root.innerHTML = MOCK.stage === "setup" ? mockSetup() : MOCK.stage === "done" ? mockResult() : mockLive();
+  const f = root.querySelector(".m-filters"); if (f) f.scrollLeft = x;
+  if (toTop) root.scrollIntoView({block: "start"});
+}
+function mockReset(team, rounds) {
+  stopMock();
+  MOCK = {stage: "setup", team, rounds, pos: "ALL", fast: false, done: [], picks: [], left: DRAFT.board.map((b, i) => ({...b, r: i + 1}))};
+}
+function renderMock() {
+  if (!draftReady()) return renderNotFound();
+  document.title = `${DRAFT.draftYear} NFL Mock Draft Simulator | League In 5`;
+  const want = (new URLSearchParams(location.search).get("team") || "").toUpperCase();
+  const team = [want, savedTeam()].find(a => STANDINGS.teams[a]) || draftPicks()[0].team;
+  mockReset(team, [1, 2, 3].find(r => mockTeamPicks(team, r).length) || 1);
+  app.innerHTML = `
+  <section class="team-hero week-hero" ${DRAFT_HERO}>
+    <div class="wrap">
+      <a class="back" href="/draft" data-link>← Draft order</a>
+      <div class="crumb">${DRAFT.draftYear} NFL Draft</div>
+      <h1>Mock Draft Simulator</h1>
+      <div class="sub"><span>Pick a team, get on the clock and make the calls. The other teams draft around you.</span></div>
+    </div>
+  </section>
+  <div class="wrap mock" id="mock"></div>`;
+  drawMock(false);
+  afterRender();
+}
+document.addEventListener("change", e => {
+  if (!MOCK || !e.target.matches("[data-md-team]")) return;
+  MOCK.team = e.target.value; drawMock(false);
+  document.querySelector("[data-md-team]")?.focus();
+});
+document.addEventListener("click", e => {
+  const b = e.target.closest("#mock button");
+  if (!b || !MOCK) return;
+  const m = b.dataset;
+  if (m.mdRounds) { MOCK.rounds = +m.mdRounds; drawMock(false); document.querySelector(`[data-md-rounds="${m.mdRounds}"]`)?.focus(); }
+  else if ("mdStart" in m) { MOCK.picks = draftPicks().filter(p => p.round <= MOCK.rounds); MOCK.stage = "live"; drawMock(true); mockStep(); }
+  else if (m.mdPos) { MOCK.pos = m.mdPos; drawMock(false); document.querySelector(`[data-md-pos="${m.mdPos}"]`)?.focus({preventScroll: true}); }
+  else if (m.mdPick) {
+    const pl = MOCK.left.find(x => x.r === +m.mdPick);
+    if (pl && mockOnClock()?.team === MOCK.team) { MOCK.pos = "ALL"; mockTake(pl, true); mockStep(); }
+  }
+  else if ("mdSkip" in m) mockSkip();
+  else if ("mdAgain" in m) { mockReset(MOCK.team, MOCK.rounds); drawMock(true); }
+  else if ("mdShare" in m) {
+    const mine = MOCK.done.filter(d => d.byUser), url = `${SITE_URL}/mock-draft`;
+    const text = `My ${DRAFT.draftYear} ${nick(MOCK.team)} mock draft:\n${mine.map(d => `No. ${d.pick.overall}: ${d.player.n}, ${d.player.p}, ${d.player.s}`).join("\n")}`;
+    if (navigator.share) { navigator.share({title: "My mock draft", text, url}).catch(() => {}); return; }
+    const l = b.querySelector("span");
+    copyText(`${text}\n${url}`).then(ok => { l.textContent = ok ? "Copied" : "Copy failed"; setTimeout(() => { l.textContent = "Share my draft"; }, 1800); });
+  }
+});
 
 // ---- archive of past editions (archive/*.json, written by pipeline/archive.py) ----
 const fmtEdition = iso => new Date(iso + "T12:00:00").toLocaleDateString("en-US", {weekday:"long", month:"long", day:"numeric", year:"numeric"});
@@ -778,6 +1042,7 @@ function renderInfo(kind) {
 
 function route() {
   stopLive();
+  stopMock();
   if (/^\/welcome\/?$/.test(location.pathname)) return renderWelcome();
   const info = location.pathname.match(/^\/(about|privacy)\/?$/);
   if (info) return renderInfo(info[1]);
@@ -788,6 +1053,8 @@ function route() {
   const ar = location.pathname.match(/^\/archive(?:\/(\d{4}-\d{2}-\d{2}))?\/?$/);
   if (ar) return ar[1] ? renderEdition(ar[1]) : renderArchive();
   if (/^\/playoffs\/?$/.test(location.pathname)) return renderPlayoffs();
+  if (/^\/draft\/?$/.test(location.pathname)) return renderDraft();
+  if (/^\/mock-draft\/?$/.test(location.pathname)) return renderMock();
   const gd = location.pathname.match(/^\/gameday(?:\/(\d{4}-\d{2}-\d{2}))?\/?$/);
   if (gd) return renderGameDay(gd[1] || "");
   const w = location.pathname.match(/^\/week(?:\/(\d+))?\/?$/);
@@ -840,7 +1107,7 @@ document.addEventListener("click", e => {
     document.querySelector(url.hash)?.scrollIntoView({behavior:"smooth"});
     return;
   }
-  history.pushState(null, "", url.pathname + url.hash);
+  history.pushState(null, "", url.pathname + url.search + url.hash);
   NAVIGATED = true;
   route();
 });
@@ -883,10 +1150,11 @@ Promise.all([
   optional("/data/standings.json"),
   optional("/data/schedules.json"),
   optional("/data/breaking.json"),
-  optional("/data/recaps.json")
+  optional("/data/recaps.json"),
+  optional("/data/draft.json")
 ])
-  .then(([d, st, sc, br, rc]) => {
-    DATA = d; STANDINGS = st; SCHEDULES = sc; BREAKING = br; RECAPS = rc;
+  .then(([d, st, sc, br, rc, dr]) => {
+    DATA = d; STANDINGS = st; SCHEDULES = sc; BREAKING = br; RECAPS = rc; DRAFT = dr;
     renderScoreStrip();
     document.querySelectorAll("select.team-select[data-fill]").forEach(s => { s.innerHTML = teamOptions(); });
     route();
